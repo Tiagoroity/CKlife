@@ -1,0 +1,8 @@
+# imagens da oferta guardadas no celular por 30 dias
+<IfModule mod_mime.c>
+AddType image/webp .webp
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+</IfModule>
