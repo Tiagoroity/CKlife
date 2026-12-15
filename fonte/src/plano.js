@@ -4,12 +4,16 @@
    Toda checagem de recurso passa por pode(recurso). Esconder botão é só conforto: o banco valida o que é importante.
    Nunca bloqueados: privacidade, termos, exportar dados, excluir conta, denunciar, bloquear, segurança, sair. */
 const ENT = { d: null, t: 0, skew: 0, planos: null, cfgVoz: null };
+/* Oferta única de venda (desde 15/12/2026): 12 meses de Pro, pagamento único, sem renovação.
+   Mensal, anual antigo e "condições especiais" com contagem regressiva não aparecem mais para quem vai comprar.
+   Quem já assina continua igual (o servidor é quem diz se ela é Pro). */
+const OFERTA_UNICA = { preco: 67.99, checkout: "https://pay.kiwify.com.br/7O5Kris", meses: 12 };
 window.__ENT = ENT;
 const agoraServ = () => Date.now() + ENT.skew;
 async function carregaPlano(forca){
   if(!NU.ativo || !NU.sb || !NU.uid) return null;
   if(!forca && ENT.d && Date.now() - ENT.t < 300000) return ENT.d;
-  try{ const r = await NU.sb.rpc("meu_plano"); if(!r.error && r.data){ ENT.d = r.data; ENT.t = Date.now(); ENT.skew = new Date(r.data.agora).getTime() - Date.now();
+  try{ const r = await NU.sb.rpc("meu_plano"); if(!r.error && r.data){ if(OFERTA_UNICA) delete r.data.oferta; ENT.d = r.data; ENT.t = Date.now(); ENT.skew = new Date(r.data.agora).getTime() - Date.now();
     try{ localStorage.setItem("ck_ent_vis", JSON.stringify({ u: NU.uid, d: today(), pro: !!r.data.pro, trial: !!r.data.trial, dias_restantes: r.data.dias_restantes, fim: r.data.fim || null })); }catch(e){} } }catch(e){}
   return ENT.d;
 }
@@ -39,7 +43,7 @@ const pagou = () => !!(ENT.d && ENT.d.pro && !ENT.d.trial);
 async function paywall(contexto, preview){
   if(pagou()) return sheet("Você é CK Life Pro", `<div class="card"><b>Sua assinatura está ativa 💚</b><p class="hint" style="margin:6px 0 0">${ENT.d.fim ? "Pro até " + brD(String(ENT.d.fim).slice(0, 10)) + ". " : ""}Todos os recursos Pro estão liberados para você.</p></div>`);
   registraEvento("paywall_viewed", { contexto: contexto || "geral" });
-  if(!souPro() || emTrial()){ try{ const o = await NU.sb.rpc("oferta_ativar", { p_contexto: contexto || "paywall" }); if(o && !o.error && o.data) { ENT.d = { ...(ENT.d || {}), oferta: o.data }; } }catch(e){} }
+  if(!OFERTA_UNICA && (!souPro() || emTrial())){ try{ const o = await NU.sb.rpc("oferta_ativar", { p_contexto: contexto || "paywall" }); if(o && !o.error && o.data) { ENT.d = { ...(ENT.d || {}), oferta: o.data }; } }catch(e){} }
   const P = await carregaPlanos(), of = ENT.d && ENT.d.oferta, men = P.find(p => p.id === "pro_mensal") || {}, anu = P.find(p => p.id === "pro_anual") || {};
   let box = $("pw"); if(!box){ box = document.createElement("div"); box.id = "pw"; box.className = "pw"; document.body.appendChild(box); }
   const parc = (n, v, ok) => ok && n && v ? `<small>ou ${n}x de ${brlP(v)}</small>` : "";
@@ -53,18 +57,18 @@ async function paywall(contexto, preview){
     <span class="eyebrow"><i class='ckc' aria-hidden='true'></i> CK LIFE PRO</span><h2>${of ? esc(of.titulo) : "Sua experiência completa"}</h2><p class="pw-sub">${of ? esc(of.subtitulo || "") : "Mais personalização, profundidade e conveniência."}</p>
     ${of ? `<p class="pw-tempo" id="pw-tempo"></p>` : ""}
     <ul class="pw-ben">${BENEF.map(([i, t]) => `<li><i>${ic(i, 16, 2)}</i>${t}</li>`).join("")}</ul>
-    <div class="pw-plans">${cardP("anual", anu, promoA)}${cardP("mensal", men, promoM)}</div>
+    <div class="pw-plans"${OFERTA_UNICA ? ' style="grid-template-columns:1fr"' : ""}>${OFERTA_UNICA ? `<button class="pw-plan dest" data-pl="unica"><em>PAGAMENTO ÚNICO</em><b>${OFERTA_UNICA.meses} meses de CK Life Pro</b><strong>${brlP(OFERTA_UNICA.preco)}</strong><small>Menos de R$ 0,19 por dia. Sem mensalidade e sem renovação automática.</small></button>` : cardP("anual", anu, promoA) + cardP("mensal", men, promoM)}</div>
     <button class="btn btn-accent btn-block btn-lg" id="pw-go">Continuar</button>
-    <p class="hint pw-nota">Sem fidelidade escondida: você cancela quando quiser e continua Pro até o fim do período pago. Na compra, use o e-mail <b>${esc(ME.email || "da sua conta")}</b> para liberar automaticamente.</p></div>`;
+    <p class="hint pw-nota">${OFERTA_UNICA ? "Você paga uma vez e usa por 12 meses. Depois disso o acesso Pro termina sozinho, sem nenhuma cobrança nova." : "Sem fidelidade escondida: você cancela quando quiser e continua Pro até o fim do período pago."} Na compra, use o e-mail <b>${esc(ME.email || "da sua conta")}</b> para liberar automaticamente.</p></div>`;
   box.hidden = false;
-  let esc0 = "anual";
+  let esc0 = OFERTA_UNICA ? "unica" : "anual";
   const marca = () => box.querySelectorAll("[data-pl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pl === esc0)); marca();
   box.querySelectorAll("[data-pl]").forEach(b => b.onclick = () => { esc0 = b.dataset.pl; marca(); vibra(6); });
   const fecha = () => { box.hidden = true; box.innerHTML = ""; clearInterval(box._t); };
   $("pw-x").onclick = fecha; box.onclick = e => { if(e.target === box) fecha(); };
   if(of){ if(NU.sb) NU.sb.rpc("oferta_evento", { p_id: of.id, p_tipo: "impressao" }).then(() => {}, () => {}); const tick = () => { const e = $("pw-tempo"); if(!e) return clearInterval(box._t); e.textContent = "Condição especial termina em " + tempoRest(of.expira); }; tick(); box._t = setInterval(tick, 1000); }
   $("pw-go").onclick = () => {
-    const url = of ? (esc0 === "anual" ? of.checkout_anual_url : of.checkout_mensal_url) : (esc0 === "anual" ? anu.checkout_url : men.checkout_url);
+    const url = OFERTA_UNICA ? OFERTA_UNICA.checkout : of ? (esc0 === "anual" ? of.checkout_anual_url : of.checkout_mensal_url) : (esc0 === "anual" ? anu.checkout_url : men.checkout_url);
     registraEvento("checkout_started", { plano: esc0, oferta: of ? of.campanha : null }); if(of && NU.sb) NU.sb.rpc("oferta_evento", { p_id: of.id, p_tipo: "checkout" }).then(() => {}, () => {});
     if(!url) return toast("A assinatura será liberada em breve. Fique de olho! 💚");
     ENT.voltouDoCheckout = true; window.open(url, "_blank", "noopener"); };
@@ -105,7 +109,7 @@ const rEvolucaoP = rEvolucao; rEvolucao = function(){ rEvolucaoP.apply(this, arg
   document.querySelectorAll("#t-evolucao [data-pw]").forEach(b => b.onclick = () => exigePro("graficos_avancados", "grafico_pro")); };
 /* fim do treino (Free): pode aparecer uma condição, nunca no meio do treino */
 const fimTreinoPl = fimTreino; fimTreino = function(parcial){ fimTreinoPl.apply(this, arguments); registraEvento("exercise_completed", { treino: PL && PL.T ? PL.T.nome : null });
-  if(parcial || (souPro() && !emTrial()) || !NU.sb) return;
+  if(OFERTA_UNICA || parcial || (souPro() && !emTrial()) || !NU.sb) return;
   NU.sb.rpc("oferta_ativar", { p_contexto: "treino_concluido" }).then(r => { const o = r && r.data; if(!o) return; ENT.d = { ...(ENT.d || {}), oferta: o }; const ok = $("fim-ok"); if(!ok || $("pw-fim")) return;
     ok.insertAdjacentHTML("afterend", `<button class="pw-mini" id="pw-fim"><span><i class='ckc' aria-hidden='true'></i> ${esc(o.titulo)}</span><small>${esc(o.subtitulo || "Ver condição especial")}</small></button>`); $("pw-fim").onclick = () => { NU.sb.rpc("oferta_evento", { p_id: o.id, p_tipo: "clique" }); registraEvento("offer_clicked", { campanha: o.campanha }); paywall("treino_concluido"); }; }, () => {}); };
 
@@ -180,6 +184,6 @@ document.addEventListener("visibilitychange", async () => { if(document.hidden |
   if(pagou() && ENT.d) ENT.d.oferta = null; if(antes !== pagou()){ if(pagou()){ $("pw") && $("pw").remove(); toast("Bem-vinda ao CK Life Pro!"); } if(!$("v-app").hidden) rerender(); atualizaTopo(); } });
 /* ---------- carga inicial ---------- */
 { let n = 0; const t = setInterval(async () => { if(!(NU.ativo && NU.sb && NU.uid)){ if(++n > 300) clearInterval(t); return; } clearInterval(t);
-  await carregaPlano(true); if(pagou()) ENT.d.oferta = null; if(emTrial() && NU.sb){ try{ const r = await NU.sb.rpc("oferta_ativar", { p_contexto: null }); if(r && r.data) ENT.d.oferta = r.data; }catch(e){} }
+  await carregaPlano(true); if(pagou()) ENT.d.oferta = null; if(!OFERTA_UNICA && emTrial() && NU.sb){ try{ const r = await NU.sb.rpc("oferta_ativar", { p_contexto: null }); if(r && r.data) ENT.d.oferta = r.data; }catch(e){} }
   try{ const r = await NU.sb.from("app_config").select("chave,valor").in("chave", ["treino_voz"]); (r.data || []).forEach(c => { if(c.chave === "treino_voz") ENT.cfgVoz = c.valor; }); }catch(e){}
   if(ENT.d && !$("v-app").hidden){ rerender(); atualizaTopo(); } }, 300); }
