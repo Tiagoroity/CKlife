@@ -4,6 +4,7 @@
 // Variáveis na Vercel (Settings > Environment Variables):
 //   KIWIFY_TOKEN               token do webhook cadastrado na Kiwify (obrigatória)
 //   KIWIFY_TOKEN_ANTIGO        opcional: token anterior durante a troca (aceito por ~1 dia)
+//   KIWIFY_TOKENS_EXTRA        opcional: tokens de outros webhooks (ex.: produtos internacionais USD/EUR), separados por vírgula
 //   SUPABASE_SERVICE_ROLE_KEY  chave de serviço do Supabase (nunca vai para o app)
 // O Pro só é liberado pelo banco (função kiwify_processa), nunca por redirecionamento ou pelo app.
 const crypto = require("crypto");
@@ -27,7 +28,8 @@ async function handler(req, res) {
   let corpo;
   try { corpo = await lerCorpo(req); } catch (e) { return res.status(400).json({ ok: false }); }
   const assinatura = (req.query && req.query.signature) || new URL(req.url, "http://x").searchParams.get("signature");
-  if (!confere(corpo, assinatura, token) && !confere(corpo, assinatura, antigo)) { console.log("webhook: assinatura inválida"); return res.status(401).json({ ok: false, erro: "assinatura inválida" }); }
+  const extras = (process.env.KIWIFY_TOKENS_EXTRA || "").split(",").map(t => t.trim()).filter(Boolean);
+  if (![token, antigo, ...extras].some(t => confere(corpo, assinatura, t))) { console.log("webhook: assinatura inválida"); return res.status(401).json({ ok: false, erro: "assinatura inválida" }); }
   let p; try { p = JSON.parse(corpo); } catch (e) { return res.status(400).json({ ok: false, erro: "json inválido" }); }
   if (!p.webhook_event_type) return res.status(200).json({ ok: true, ignorado: "sem webhook_event_type (ex.: carrinho abandonado)" });
   try {
