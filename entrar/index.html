@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CK Life</title>
+<!-- RASCUNHO: entrada internacional. Escolhe a página pelo idioma do celular da pessoa.
+     Brasil/português -> página oficial (não muda nada para o Brasil).
+     Espanhol da Espanha -> /es/oferta/ (euro). Outros espanhóis (Paraguai, Argentina...) -> /es-la/oferta/ (dólar + guarani).
+     Se a pessoa já escolheu um idioma antes, respeita a escolha (?lang=es, ?lang=es-la, ?lang=pt). -->
+<script>
+(function(){
+  var ROTAS = { "pt": "/oferta/", "es": "/es/oferta/", "es-la": "/es-la/oferta/" };
+  var q = new URLSearchParams(location.search), esc = q.get("lang");
+  try{ if(esc && ROTAS[esc]) localStorage.setItem("ck_lang", esc); else esc = localStorage.getItem("ck_lang"); }catch(e){}
+  if(!esc || !ROTAS[esc]){
+    var L = (navigator.languages && navigator.languages[0]) || navigator.language || "pt-BR";
+    L = L.toLowerCase();
+    if(L.indexOf("es") === 0) esc = (L === "es" || L === "es-es") ? "es" : "es-la";
+    else esc = "pt";
+  }
+  q.delete("lang");
+  var resto = q.toString();
+  location.replace(ROTAS[esc] + (resto ? "?" + resto : "") + location.hash);
+})();
+</script>
+</head>
+<body style="background:#0A2A21;color:#fff;font-family:system-ui;text-align:center;padding-top:30vh">
+<p><a style="color:#E8D9AE" href="/oferta/">Português</a> · <a style="color:#E8D9AE" href="/es/oferta/">Español (España)</a> · <a style="color:#E8D9AE" href="/es-la/oferta/">Español (Paraguay y Latinoamérica)</a></p>
+</body>
+</html>
