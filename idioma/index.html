@@ -17,7 +17,7 @@
   if(!esc || !ROTAS[esc]){
     var L = (navigator.languages && navigator.languages[0]) || navigator.language || "pt-BR";
     L = L.toLowerCase();
-    if(L.indexOf("es") === 0) esc = (L === "es" || L === "es-es") ? "es" : "es-la";
+    if(L.indexOf("es") === 0){ var tz = ""; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){} esc = (L === "es-es" || (L === "es" && /^(Europe|Atlantic\/Canary|Africa\/Ceuta)/.test(tz))) ? "es" : "es-la"; }   // "es" sem país: Espanha só se o fuso for da Europa
     else if(L.indexOf("en") === 0) esc = "en";
     else esc = "pt";
   }
