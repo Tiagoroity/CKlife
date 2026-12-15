@@ -5,7 +5,7 @@ AIC.verificacoes = '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9
 SECOES.push(["monetizacao", "Monetização"], ["verificacoes", "Verificações"]);
 GRUPOS.splice(1, 0, ["Monetização", ["monetizacao"]]);
 GRUPOS.forEach(g => { if(g[0] === "Social e moderação" && !g[1].includes("verificacoes")) g[1].push("verificacoes"); });
-const MON_SUB = [["geral","Visão geral"],["planos","Planos"],["assinaturas","Assinaturas"],["trials","Trials"],["ofertas","Ofertas"],["recursos","Recursos Free/Pro"],["receitas","Receitas Free/Pro"],["webhooks","Pagamentos/Webhooks"],["config","Configurações"]];
+const MON_SUB = [["geral","Visão geral"],["planos","Planos"],["assinaturas","Assinaturas"],["trials","Trials"],["ofertas","Ofertas"],["recursos","Recursos Free/Pro"],["receitas","Receitas Free/Pro"],["paises","Vendas por país"],["webhooks","Pagamentos/Webhooks"],["config","Configurações"]];
 let MONA = "geral";
 const ST_ASS = { trialing: "Teste", active: "Ativa", past_due: "Pagamento pendente", grace_period: "Carência", canceled: "Cancelada (até o fim)", expired: "Expirada", refunded: "Reembolsada", chargeback: "Chargeback" };
 const PROV = { trial: "Teste", kiwify: "Kiwify", apple: "Apple", google: "Google", manual: "Manual", promocao: "Promoção", legado: "Legado" };
@@ -15,7 +15,7 @@ function vMonetizacao(){
     <div class="chips scroll seg-sub">${MON_SUB.map(([k, n]) => `<button class="chip" data-mo="${k}" aria-pressed="${MONA === k}">${n}</button>`).join("")}</div><div id="mo-b"><div class="card">Carregando…</div></div>`;
   $("adm-main").querySelectorAll("[data-mo]").forEach(b => b.onclick = () => { MONA = b.dataset.mo; vMonetizacao(); });
   if(!SB2()) return $("mo-b").innerHTML = `<div class="card">Funciona no app oficial, com o banco conectado.</div>`;
-  ({ geral: moGeral, planos: moPlanos, assinaturas: moAssin, trials: moTrials, ofertas: moOfertas, recursos: moRecursos, receitas: moReceitas, webhooks: moWebhooks, config: moConfig })[MONA]().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "monetizacao.sql"); });
+  ({ geral: moGeral, planos: moPlanos, assinaturas: moAssin, trials: moTrials, ofertas: moOfertas, recursos: moRecursos, receitas: moReceitas, paises: moPaises, webhooks: moWebhooks, config: moConfig })[MONA]().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "monetizacao.sql"); });
 }
 const MB = () => $("mo-b");
 async function moGeral(){
@@ -104,6 +104,49 @@ async function moReceitas(){
     <div class="tbl"><table><thead><tr><th>Receita</th><th>Plano</th></tr></thead><tbody>${V.slice(0, 250).map(({ r, i }) => `<tr><td>${esc(r.nome)}</td><td><select class="input needs-edit" data-rp="${esc(r.id)}" style="max-width:120px"><option value="free" ${efetivo(r, i) === "free" ? "selected" : ""}>Free</option><option value="pro" ${efetivo(r, i) === "pro" ? "selected" : ""}>Pro</option></select></td></tr>`).join("")}</tbody></table></div>`;
   let tq; $("mr-q").oninput = e => { clearTimeout(tq); tq = setTimeout(() => { MRQ = e.target.value; moReceitas(); }, 300); };
   MB().querySelectorAll("[data-rp]").forEach(s => s.onchange = () => { pl[s.dataset.rp] = s.value; save(); toast("Salvo"); });
+}
+/* ---------- Vendas por país (painel financeiro internacional) ----------
+   Só mostra o que está gravado. Valor em R$ das vendas em US$/€ é ESTIMADO pela cotação digitada aqui até o saque.
+   Gasto com anúncios é digitado à mão (marcado "fatura" quando é o valor cobrado de verdade pela Meta). */
+let FP = { dias: 30, mercado: "todos" };
+const FP_M = { BR: "🇧🇷 Brasil", LATAM: "🇵🇾 Paraguai/LatAm", EUA: "🇺🇸 EUA", EUROPA: "🇪🇺 Europa" };
+const fpMo = (v, m) => v == null || v === "" ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: m || "BRL" });
+async function moPaises(){
+  const fim = today(), ini = addD(fim, -(FP.dias - 1));
+  const r = await sq(SB2().rpc("admin_fin_paises", { p_ini: ini, p_fim: fim })); if(!r) return MB().innerHTML = `<div class="card">Seu acesso não inclui Monetização.</div>`;
+  const cot = m => { if(m === "BRL" || !m) return 1; const c = (r.cambio || []).find(x => x.moeda === m); return c ? +c.brl : null; };
+  const lin = Object.keys(FP_M).filter(m => FP.mercado === "todos" || FP.mercado === m).map(m => {
+    const V = (r.vendas || []).filter(v => v.mercado === m), ok = V.filter(v => v.status === "aprovada"), moeda = (ok[0] || V[0] || {}).moeda || (m === "BR" ? "BRL" : m === "EUROPA" ? "EUR" : "USD");
+    const soma = k => ok.reduce((s, v) => s + (+v[k] || 0), 0), semTaxa = ok.some(v => v.liquido == null), c = cot(moeda);
+    const liqBRL = ok.length && !semTaxa && c ? ok.reduce((s, v) => s + (+v.liquido || 0) * (cot(v.moeda_liquido || v.moeda) || 0), 0) : null;
+    const G = (r.gastos || []).filter(g => g.mercado === m), gasto = G.reduce((s, g) => s + +g.valor_brl, 0), conta = (r.contas || {})[m] || { cadastros: 0, pro: 0 };
+    return { m, moeda, n: ok.length, reemb: V.length - ok.length, bruto: soma("bruto"), taxa: soma("taxa_kiwify"), liq: soma("liquido"), semTaxa, c, liqBRL, gasto, gReal: G.length && G.every(g => g.cobrado), conta };
+  });
+  const tot = lin.reduce((a, l) => ({ n: a.n + l.n, gasto: a.gasto + l.gasto, liq: l.liqBRL == null || a.liq == null ? null : a.liq + l.liqBRL }), { n: 0, gasto: 0, liq: 0 });
+  MB().innerHTML = `<div class="toolbar">${[7, 30, 90, 365].map(d => `<button class="chip" data-fpd="${d}" aria-pressed="${FP.dias === d}">${d} dias</button>`).join("")}
+      <select class="input" id="fp-m" style="max-width:200px"><option value="todos">Todos os países</option>${Object.entries(FP_M).map(([k, t]) => `<option value="${k}" ${FP.mercado === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    <div class="grid g4">${kpi("Vendas aprovadas", int(tot.n), `${ini.split("-").reverse().join("/")} a hoje`)}${kpi("Líquido em R$", tot.liq == null ? "—" : money(tot.liq), "estimado pela cotação abaixo até o saque")}${kpi("Gasto com anúncios", money(tot.gasto), "digitado à mão")}${kpi("ROAS", tot.gasto && tot.liq != null ? (tot.liq / tot.gasto).toFixed(2).replace(".", ",") + "x" : "—", "líquido ÷ gasto")}</div>
+    <div class="tbl"><table><thead><tr><th>País</th><th>Vendas</th><th>Reemb./CB</th><th>Bruto (moeda)</th><th>Taxa Kiwify</th><th>Líquido (moeda)</th><th>Líquido R$ (est.)</th><th>Cadastros</th><th>Pro</th><th>Cad.→Pro</th><th>Gasto R$</th><th>CPA</th><th>ROAS</th><th>Margem</th></tr></thead><tbody>
+    ${lin.map(l => `<tr><td><b>${FP_M[l.m]}</b></td><td class="num">${int(l.n)}</td><td class="num">${int(l.reemb)}</td><td class="num">${fpMo(l.bruto, l.moeda)}</td><td class="num">${l.semTaxa ? "—" : fpMo(l.taxa, l.moeda)}</td><td class="num">${l.semTaxa ? "—" : fpMo(l.liq, l.moeda)}</td>
+      <td class="num">${l.liqBRL == null ? (l.n && !l.c ? `<small>sem cotação</small>` : "—") : money(l.liqBRL)}</td><td class="num">${int(l.conta.cadastros)}</td><td class="num">${int(l.conta.pro)}</td><td class="num">${l.conta.cadastros ? ngPct(l.conta.pro, l.conta.cadastros) + "%" : "—"}</td>
+      <td class="num">${l.gasto ? money(l.gasto) + (l.gReal ? "" : " <small>(orç.)</small>") : "—"}</td><td class="num">${l.gasto && l.n ? money(l.gasto / l.n) : "—"}</td><td class="num">${l.gasto && l.liqBRL != null ? (l.liqBRL / l.gasto).toFixed(2).replace(".", ",") + "x" : "—"}</td><td class="num">${l.gasto && l.liqBRL != null ? money(l.liqBRL - l.gasto) : "—"}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="hint">"—" = dado que ainda não existe (ex.: vendas antigas sem taxa informada pela Kiwify). Cadastros e Pro por país seguem o idioma da conta (pt = Brasil, es-la = LatAm, en = EUA, es = Europa). Contas de teste entram nesta contagem.</p>
+    <div class="grid g2"><div class="card"><h3>Cotação (estimativa)</h3><p class="muted" style="font-size:13px">Use a cotação do dia. Substitua pelo valor real quando sacar.</p>
+      <div class="toolbar needs-edit"><input class="input" type="date" id="fc-d" value="${today()}"><select class="input" id="fc-m"><option>USD</option><option>EUR</option></select><input class="input num" id="fc-v" placeholder="R$ por 1" inputmode="decimal" style="max-width:110px"><input class="input" id="fc-f" placeholder="fonte (ex.: BCB)" style="max-width:150px"><button class="btn btn-accent btn-sm" id="fc-s">Salvar</button></div>
+      ${(r.cambio || []).slice(0, 8).map(c => `<p style="margin:4px 0">${brD(c.dia)} · 1 ${c.moeda} = <b>${money(c.brl)}</b> <small class="muted">${esc(c.fonte || "")}</small></p>`).join("") || `<p class="muted">Nenhuma cotação lançada.</p>`}</div>
+    <div class="card"><h3>Gasto com anúncios (manual)</h3><p class="muted" style="font-size:13px">Marque "fatura" só quando for o valor cobrado de verdade pela Meta (com impostos).</p>
+      <div class="toolbar needs-edit" style="flex-wrap:wrap"><select class="input" id="fg-m">${Object.entries(FP_M).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select><input class="input" type="date" id="fg-i"><input class="input" type="date" id="fg-f"><input class="input num" id="fg-v" placeholder="R$" inputmode="decimal" style="max-width:100px"><label style="font-size:13px"><input type="checkbox" id="fg-c"> fatura</label><input class="input" id="fg-o" placeholder="obs." style="max-width:160px"><button class="btn btn-accent btn-sm" id="fg-s">Lançar</button></div>
+      ${(r.gastos || []).map(g => `<p style="margin:4px 0">${FP_M[g.mercado]} · ${brD(g.inicio)}–${brD(g.fim)} · <b>${money(g.valor_brl)}</b> <span class="st ${g.cobrado ? "ok" : "warn"}">${g.cobrado ? "fatura" : "orçamento"}</span> <small class="muted">${esc(g.obs || "")}</small> <button class="btn btn-line btn-sm needs-edit" data-fgx="${g.id}">apagar</button></p>`).join("") || `<p class="muted">Nenhum gasto lançado neste período.</p>`}</div></div>
+    <div class="card"><h3>Vendas do período</h3><div class="tbl"><table><thead><tr><th>Quando</th><th>País</th><th>Valor</th><th>Líquido</th><th>Status</th><th>Campanha · anúncio</th></tr></thead><tbody>
+      ${(r.vendas || []).filter(v => FP.mercado === "todos" || v.mercado === FP.mercado).map(v => `<tr><td class="num">${new Date(v.aprovada_em).toLocaleString("pt-BR")}</td><td>${FP_M[v.mercado] || v.mercado}${v.pais ? ` <small>${esc(v.pais)}</small>` : ""}</td><td class="num">${fpMo(v.bruto, v.moeda)}</td><td class="num">${fpMo(v.liquido, v.moeda_liquido || v.moeda)}</td><td><span class="st ${v.status === "aprovada" ? "ok" : "bad"}">${v.status}</span></td><td><small>${esc([v.utm_campaign, v.utm_content].filter(Boolean).join(" · ") || "—")}</small></td></tr>`).join("") || `<tr><td colspan="6" class="empty">Nenhuma venda no período.</td></tr>`}
+    </tbody></table></div></div>`;
+  MB().querySelectorAll("[data-fpd]").forEach(b => b.onclick = () => { FP.dias = +b.dataset.fpd; moPaises(); });
+  $("fp-m").onchange = e => { FP.mercado = e.target.value; moPaises(); };
+  const num = id => +String(val(id)).replace(",", ".");
+  $("fc-s").onclick = async () => { const v = num("fc-v"); if(!(v > 0)) return toast("Digite a cotação"); try{ await sq(SB2().from("fin_cambio").upsert({ dia: val("fc-d"), moeda: val("fc-m"), brl: v, fonte: val("fc-f") || null })); toast("Cotação salva"); moPaises(); }catch(e){ toast("Sem permissão"); } };
+  $("fg-s").onclick = async () => { const v = num("fg-v"); if(!(v >= 0) || !val("fg-i") || !val("fg-f")) return toast("Preencha datas e valor"); try{ await sq(SB2().from("fin_gastos_ads").insert({ mercado: val("fg-m"), inicio: val("fg-i"), fim: val("fg-f"), valor_brl: v, cobrado: $("fg-c").checked, obs: val("fg-o") || null })); toast("Gasto lançado"); moPaises(); }catch(e){ toast("Sem permissão"); } };
+  MB().querySelectorAll("[data-fgx]").forEach(b => b.onclick = async () => { if(!confirm("Apagar este lançamento de gasto?")) return; try{ await sq(SB2().from("fin_gastos_ads").delete().eq("id", b.dataset.fgx)); moPaises(); }catch(e){ toast("Sem permissão"); } });
 }
 async function moWebhooks(){
   const L = await sq(SB2().from("webhook_eventos").select("id,provider,evento,order_id,external_id,email,status,erro,valor,criado,processado").order("criado", { ascending: false }).limit(150));

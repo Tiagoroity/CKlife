@@ -37,6 +37,8 @@ async function handler(req, res) {
     const j = await r.json().catch(() => null);
     console.log("webhook:", p.webhook_event_type, p.order_id, r.status, JSON.stringify(j));
     if (!r.ok || (j && j.ok === false)) return res.status(500).json({ ok: false });   // a Kiwify tenta de novo
+    // painel financeiro por país: guarda valor original, taxas, país e UTMs (sem dados pessoais). Se falhar, a venda já foi processada.
+    try { await fetch(`${SUPA}/rest/v1/rpc/fin_registra`, { method: "POST", headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json" }, body: JSON.stringify({ p }) }); } catch (e) { console.log("fin_registra:", e && e.message); }
     return res.status(200).json({ ok: true });
   } catch (e) { console.log("webhook erro:", e && e.message); return res.status(500).json({ ok: false }); }
 }
