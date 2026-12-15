@@ -9540,7 +9540,7 @@ const abrirPerfilEq = abrirPerfil; abrirPerfil = async function(u){
    Quem deixa o CK Life aberto (ou instalado na tela inicial) fica com a versão antiga até recarregar.
    O app confere a versão publicada ao abrir, ao voltar do segundo plano e a cada 5 minutos.
    Se houver versão nova, mostra a faixa "ATUALIZAR": um toque e pronto. Nunca aparece no meio do treino. */
-const CK_VER = "20261215140402";
+const CK_VER = "20261215140953";
 let CK_VER_NOVA = null;
 const ATU_K = "ck_atu";
 const atuTentou = () => { try{ return JSON.parse(localStorage.getItem(ATU_K) || "null"); }catch(e){ return null; } };
@@ -15126,48 +15126,87 @@ async function moReceitas(){
   let tq; $("mr-q").oninput = e => { clearTimeout(tq); tq = setTimeout(() => { MRQ = e.target.value; moReceitas(); }, 300); };
   MB().querySelectorAll("[data-rp]").forEach(s => s.onchange = () => { pl[s.dataset.rp] = s.value; save(); toast("Salvo"); });
 }
-/* ---------- Vendas por país (painel financeiro internacional) ----------
-   Só mostra o que está gravado. Valor em R$ das vendas em US$/€ é ESTIMADO pela cotação digitada aqui até o saque.
-   Gasto com anúncios é digitado à mão (marcado "fatura" quando é o valor cobrado de verdade pela Meta). */
+/* ---------- Vendas por país (painel financeiro internacional) · v2 16/12/2026 ----------
+   País = o que a Kiwify informa na venda; se não vier, o país escolhido no cadastro. Idioma não conta.
+   Câmbio: "confirmado" quando há saque com valor recebido em R$; senão "estimado" pela cotação digitada.
+   Mídia, encargos, impostos, reembolsos e saques são digitados à mão (marcados como manuais). */
 let FP = { dias: 30, mercado: "todos" };
-const FP_M = { BR: "🇧🇷 Brasil", LATAM: "🇵🇾 Paraguai/LatAm", EUA: "🇺🇸 EUA", EUROPA: "🇪🇺 Europa" };
-const fpMo = (v, m) => v == null || v === "" ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: m || "BRL" });
+const FP_M = { BR: "🇧🇷 Brasil (R$)", LATAM: "🇵🇾 Paraguai/LatAm (US$)", EUA: "🇺🇸 EUA (US$)", EUROPA: "🇪🇺 Europa (€)" };
+const FP_P = { BR: "Brasil", PY: "Paraguai", US: "EUA", ES: "Espanha", AR: "Argentina", UY: "Uruguai", BO: "Bolívia", CL: "Chile", PE: "Peru", CO: "Colômbia", EC: "Equador", VE: "Venezuela", MX: "México", CA: "Canadá", GB: "Reino Unido", AU: "Austrália", IE: "Irlanda", NZ: "Nova Zelândia", PT: "Portugal", XX: "Outro país", "??": "Sem país informado" };
+const fpMo = (v, m) => v == null || v === "" || isNaN(v) ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: m || "BRL" });
+const fpX = v => v == null || !isFinite(v) ? "—" : v.toFixed(2).replace(".", ",") + "x";
 async function moPaises(){
   const fim = today(), ini = addD(fim, -(FP.dias - 1));
   const r = await sq(SB2().rpc("admin_fin_paises", { p_ini: ini, p_fim: fim })); if(!r) return MB().innerHTML = `<div class="card">Seu acesso não inclui Monetização.</div>`;
-  const cot = m => { if(m === "BRL" || !m) return 1; const c = (r.cambio || []).find(x => x.moeda === m); return c ? +c.brl : null; };
+  /* câmbio: confirmado pelos saques (recebido em R$ ÷ valor líquido sacado) ou estimado pela cotação */
+  const cot = m => { if(m === "BRL" || !m) return { v: 1, ok: true };
+    const S = (r.saques_todos || []).filter(s => s.moeda === m && +s.recebido_brl > 0), base = S.reduce((a, s) => a + (+s.valor - +s.taxa), 0);
+    if(base > 0) return { v: S.reduce((a, s) => a + +s.recebido_brl, 0) / base, ok: true };
+    const c = (r.cambio || []).find(x => x.moeda === m); return c ? { v: +c.brl, ok: false } : { v: null, ok: false }; };
+  const V = (r.vendas || []), okV = v => v.status === "aprovada";
+  /* custo de saque em R$, repartido entre os mercados da mesma moeda pelo líquido de cada um */
+  const saqueBRL = m => (r.saques || []).filter(s => s.moeda === m).reduce((a, s) => a + +s.taxa * (cot(m).v || 0), 0);
   const lin = Object.keys(FP_M).filter(m => FP.mercado === "todos" || FP.mercado === m).map(m => {
-    const V = (r.vendas || []).filter(v => v.mercado === m), ok = V.filter(v => v.status === "aprovada"), moeda = (ok[0] || V[0] || {}).moeda || (m === "BR" ? "BRL" : m === "EUROPA" ? "EUR" : "USD");
+    const L = V.filter(v => v.mercado === m), ok = L.filter(okV), moeda = (ok[0] || L[0] || {}).moeda || (m === "BR" ? "BRL" : m === "EUROPA" ? "EUR" : "USD");
     const soma = k => ok.reduce((s, v) => s + (+v[k] || 0), 0), semTaxa = ok.some(v => v.liquido == null), c = cot(moeda);
-    const liqBRL = ok.length && !semTaxa && c ? ok.reduce((s, v) => s + (+v.liquido || 0) * (cot(v.moeda_liquido || v.moeda) || 0), 0) : null;
-    const G = (r.gastos || []).filter(g => g.mercado === m), gasto = G.reduce((s, g) => s + +g.valor_brl, 0), conta = (r.contas || {})[m] || { cadastros: 0, pro: 0 };
-    return { m, moeda, n: ok.length, reemb: V.length - ok.length, bruto: soma("bruto"), taxa: soma("taxa_kiwify"), liq: soma("liquido"), semTaxa, c, liqBRL, gasto, gReal: G.length && G.every(g => g.cobrado), conta };
+    const bruto = soma("bruto"), liq = soma("liquido"), brutoBRL = !ok.length ? 0 : c.v ? bruto * c.v : null, liqBRL = ok.length && !semTaxa && c.v ? liq * c.v : (ok.length ? null : 0);
+    const mesmaMoeda = V.filter(v => okV(v) && (v.moeda_liquido || v.moeda) === moeda).reduce((s, v) => s + (+v.liquido || 0), 0);
+    const saque = moeda === "BRL" ? 0 : (mesmaMoeda ? saqueBRL(moeda) * (liq / mesmaMoeda) : 0);
+    const G = (r.gastos || []).filter(g => g.mercado === m), midia = G.reduce((s, g) => s + +g.valor_brl, 0), enc = G.reduce((s, g) => s + (+g.encargos_brl || 0), 0);
+    const A = (r.ajustes || []).filter(j => j.mercado === m), aj = t => A.filter(j => j.tipo === t).reduce((s, j) => s + +j.valor_brl, 0);
+    const imp = aj("imposto"), reemb = aj("reembolso"), outro = aj("outro"), custoMidia = midia + enc;
+    const margem = liqBRL == null ? null : liqBRL - saque - imp - reemb - outro - custoMidia;
+    return { m, moeda, n: ok.length, reembN: L.length - ok.length, bruto, liq, semTaxa, c, brutoBRL, liqBRL, saque, midia, enc, imp, reemb, outro, custoMidia, margem, gReal: G.length && G.every(g => g.cobrado) };
   });
-  const tot = lin.reduce((a, l) => ({ n: a.n + l.n, gasto: a.gasto + l.gasto, liq: l.liqBRL == null || a.liq == null ? null : a.liq + l.liqBRL }), { n: 0, gasto: 0, liq: 0 });
+  const T = lin.reduce((a, l) => ({ n: a.n + l.n, midia: a.midia + l.midia, enc: a.enc + l.enc, bruto: a.bruto == null || l.brutoBRL == null ? null : a.bruto + l.brutoBRL, liq: a.liq == null || l.liqBRL == null ? null : a.liq + l.liqBRL, margem: a.margem == null || l.margem == null ? null : a.margem + l.margem }), { n: 0, midia: 0, enc: 0, bruto: 0, liq: 0, margem: 0 });
+  const tc = T.midia + T.enc;
+  /* clientes por país real */
+  const paisV = v => v.pais || v.pais_conta || "??";
+  const P = {}; Object.entries(r.contas || {}).forEach(([p, c]) => P[p] = { cad: +c.cadastros, pro: +c.pro, vendas: 0 });
+  V.filter(okV).forEach(v => { const p = paisV(v); (P[p] = P[p] || { cad: 0, pro: 0, vendas: 0 }).vendas++; });
+  const est = l => l.c.ok ? "" : ` <small title="câmbio estimado">est.</small>`;
   MB().innerHTML = `<div class="toolbar">${[7, 30, 90, 365].map(d => `<button class="chip" data-fpd="${d}" aria-pressed="${FP.dias === d}">${d} dias</button>`).join("")}
-      <select class="input" id="fp-m" style="max-width:200px"><option value="todos">Todos os países</option>${Object.entries(FP_M).map(([k, t]) => `<option value="${k}" ${FP.mercado === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-    <div class="grid g4">${kpi("Vendas aprovadas", int(tot.n), `${ini.split("-").reverse().join("/")} a hoje`)}${kpi("Líquido em R$", tot.liq == null ? "—" : money(tot.liq), "estimado pela cotação abaixo até o saque")}${kpi("Gasto com anúncios", money(tot.gasto), "digitado à mão")}${kpi("ROAS", tot.gasto && tot.liq != null ? (tot.liq / tot.gasto).toFixed(2).replace(".", ",") + "x" : "—", "líquido ÷ gasto")}</div>
-    <div class="tbl"><table><thead><tr><th>País</th><th>Vendas</th><th>Reemb./CB</th><th>Bruto (moeda)</th><th>Taxa Kiwify</th><th>Líquido (moeda)</th><th>Líquido R$ (est.)</th><th>Cadastros</th><th>Pro</th><th>Cad.→Pro</th><th>Gasto R$</th><th>CPA</th><th>ROAS</th><th>Margem</th></tr></thead><tbody>
-    ${lin.map(l => `<tr><td><b>${FP_M[l.m]}</b></td><td class="num">${int(l.n)}</td><td class="num">${int(l.reemb)}</td><td class="num">${fpMo(l.bruto, l.moeda)}</td><td class="num">${l.semTaxa ? "—" : fpMo(l.taxa, l.moeda)}</td><td class="num">${l.semTaxa ? "—" : fpMo(l.liq, l.moeda)}</td>
-      <td class="num">${l.liqBRL == null ? (l.n && !l.c ? `<small>sem cotação</small>` : "—") : money(l.liqBRL)}</td><td class="num">${int(l.conta.cadastros)}</td><td class="num">${int(l.conta.pro)}</td><td class="num">${l.conta.cadastros ? ngPct(l.conta.pro, l.conta.cadastros) + "%" : "—"}</td>
-      <td class="num">${l.gasto ? money(l.gasto) + (l.gReal ? "" : " <small>(orç.)</small>") : "—"}</td><td class="num">${l.gasto && l.n ? money(l.gasto / l.n) : "—"}</td><td class="num">${l.gasto && l.liqBRL != null ? (l.liqBRL / l.gasto).toFixed(2).replace(".", ",") + "x" : "—"}</td><td class="num">${l.gasto && l.liqBRL != null ? money(l.liqBRL - l.gasto) : "—"}</td></tr>`).join("")}
+      <select class="input" id="fp-m" style="max-width:220px"><option value="todos">Todas as ofertas</option>${Object.entries(FP_M).map(([k, t]) => `<option value="${k}" ${FP.mercado === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    <div class="grid g4">${kpi("Vendas aprovadas", int(T.n), `${brD(ini)} a hoje`)}${kpi("Receita bruta em R$", T.bruto == null ? "—" : money(T.bruto), "antes das taxas")}${kpi("Líquido Kiwify em R$", T.liq == null ? "—" : money(T.liq), "depois das taxas da Kiwify")}${kpi("Margem de contribuição", T.margem == null ? "—" : money(T.margem), "líquido − saques − impostos − reembolsos − mídia com encargos")}</div>
+    <div class="grid g4">${kpi("Mídia", money(T.midia), "valor dos anúncios (manual)")}${kpi("Mídia com encargos", money(tc), "mídia + impostos/IOF da Meta")}${kpi("ROAS bruto", fpX(tc && T.bruto != null ? T.bruto / tc : null), "receita bruta ÷ mídia com encargos")}${kpi("Retorno após taxas", fpX(tc && T.liq != null ? T.liq / tc : null), "líquido Kiwify ÷ mídia com encargos")}</div>
+    <h3 style="margin:14px 0 6px">Por oferta (moeda da venda)</h3>
+    <div class="tbl"><table><thead><tr><th>Oferta</th><th>Vendas</th><th>Reemb./CB</th><th>Bruto (moeda)</th><th>Líquido (moeda)</th><th>Bruto R$</th><th>Líquido R$</th><th>Saques R$</th><th>Impostos</th><th>Reembolsos</th><th>Mídia</th><th>Encargos</th><th>CPA mídia</th><th>CPA c/ encargos</th><th>ROAS bruto</th><th>Retorno após taxas</th><th>Margem</th></tr></thead><tbody>
+    ${lin.map(l => `<tr><td><b>${FP_M[l.m]}</b></td><td class="num">${int(l.n)}</td><td class="num">${int(l.reembN)}</td><td class="num">${fpMo(l.bruto, l.moeda)}</td><td class="num">${l.semTaxa ? "—" : fpMo(l.liq, l.moeda)}</td>
+      <td class="num">${l.brutoBRL == null ? (l.n ? "<small>sem cotação</small>" : "—") : money(l.brutoBRL) + est(l)}</td><td class="num">${l.liqBRL == null ? "—" : money(l.liqBRL) + est(l)}</td><td class="num">${l.saque ? money(l.saque) : "—"}</td><td class="num">${l.imp ? money(l.imp) : "—"}</td><td class="num">${l.reemb ? money(l.reemb) : "—"}</td>
+      <td class="num">${l.midia ? money(l.midia) + (l.gReal ? "" : " <small>(orç.)</small>") : "—"}</td><td class="num">${l.enc ? money(l.enc) : "—"}</td><td class="num">${l.midia && l.n ? money(l.midia / l.n) : "—"}</td><td class="num">${l.custoMidia && l.n ? money(l.custoMidia / l.n) : "—"}</td>
+      <td class="num">${fpX(l.custoMidia && l.brutoBRL != null ? l.brutoBRL / l.custoMidia : null)}</td><td class="num">${fpX(l.custoMidia && l.liqBRL != null ? l.liqBRL / l.custoMidia : null)}</td><td class="num">${l.margem == null ? "—" : money(l.margem)}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="hint">"—" = dado que ainda não existe (ex.: vendas antigas sem taxa informada pela Kiwify). Cadastros e Pro por país seguem o idioma da conta (pt = Brasil, es-la = LatAm, en = EUA, es = Europa). Contas de teste entram nesta contagem.</p>
-    <div class="grid g2"><div class="card"><h3>Cotação (estimativa)</h3><p class="muted" style="font-size:13px">Use a cotação do dia. Substitua pelo valor real quando sacar.</p>
+    <h3 style="margin:14px 0 6px">Clientes por país (país real)</h3>
+    <div class="tbl"><table><thead><tr><th>País</th><th>Cadastros no período</th><th>Viraram Pro</th><th>Cadastro → Pro</th><th>Vendas no período</th></tr></thead><tbody>
+    ${Object.entries(P).sort((a, b) => (b[1].vendas - a[1].vendas) || (b[1].cad - a[1].cad)).map(([p, x]) => `<tr><td>${esc(FP_P[p] || p)}</td><td class="num">${int(x.cad)}</td><td class="num">${int(x.pro)}</td><td class="num">${x.cad ? ngPct(x.pro, x.cad) + "%" : "—"}</td><td class="num">${int(x.vendas)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">Sem cadastros ou vendas no período.</td></tr>`}
+    </tbody></table></div>
+    <p class="hint">"—" = dado que ainda não existe (ex.: vendas antigas sem taxa informada). "est." = convertido pela cotação digitada; vira confirmado quando você lança um saque com o valor recebido em R$. País: o da venda (Kiwify) ou, se não vier, o escolhido no cadastro; contas de teste entram na contagem.</p>
+    <div class="grid g2">
+    <div class="card"><h3>Gasto com anúncios (manual)</h3><p class="muted" style="font-size:13px">Mídia = valor dos anúncios. Encargos = impostos/IOF que a Meta soma na fatura. Marque "fatura" só para valores cobrados de verdade.</p>
+      <div class="toolbar needs-edit" style="flex-wrap:wrap"><select class="input" id="fg-m">${Object.entries(FP_M).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select><input class="input" type="date" id="fg-i" title="início"><input class="input" type="date" id="fg-f" title="fim"><input class="input num" id="fg-v" placeholder="mídia R$" inputmode="decimal" style="max-width:100px"><input class="input num" id="fg-e" placeholder="encargos R$" inputmode="decimal" style="max-width:110px"><label style="font-size:13px"><input type="checkbox" id="fg-c"> fatura</label><input class="input" id="fg-o" placeholder="obs." style="max-width:140px"><button class="btn btn-accent btn-sm" id="fg-s">Lançar</button></div>
+      ${(r.gastos || []).map(g => `<p style="margin:4px 0">${FP_M[g.mercado]} · ${brD(g.inicio)}–${brD(g.fim)} · <b>${money(g.valor_brl)}</b>${+g.encargos_brl ? ` + ${money(g.encargos_brl)} encargos` : ""} <span class="st ${g.cobrado ? "ok" : "warn"}">${g.cobrado ? "fatura" : "orçamento"}</span> <small class="muted">${esc(g.obs || "")}</small> <button class="btn btn-line btn-sm needs-edit" data-fgx="${g.id}">apagar</button></p>`).join("") || `<p class="muted">Nenhum gasto lançado neste período.</p>`}</div>
+    <div class="card"><h3>Impostos, reembolsos e outros (manual)</h3><p class="muted" style="font-size:13px">Reembolsos feitos na Kiwify já saem das vendas sozinhos; use aqui só custos extras (ex.: tarifa de chargeback).</p>
+      <div class="toolbar needs-edit" style="flex-wrap:wrap"><select class="input" id="fa-m">${Object.entries(FP_M).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select><select class="input" id="fa-t"><option value="imposto">Imposto</option><option value="reembolso">Reembolso/chargeback</option><option value="outro">Outro custo</option></select><input class="input" type="date" id="fa-i"><input class="input" type="date" id="fa-f"><input class="input num" id="fa-v" placeholder="R$" inputmode="decimal" style="max-width:100px"><input class="input" id="fa-o" placeholder="obs." style="max-width:140px"><button class="btn btn-accent btn-sm" id="fa-s">Lançar</button></div>
+      ${(r.ajustes || []).map(j => `<p style="margin:4px 0">${FP_M[j.mercado]} · ${j.tipo} · ${brD(j.inicio)}–${brD(j.fim)} · <b>${money(j.valor_brl)}</b> <small class="muted">${esc(j.obs || "")}</small> <button class="btn btn-line btn-sm needs-edit" data-fax="${j.id}">apagar</button></p>`).join("") || `<p class="muted">Nada lançado neste período.</p>`}</div>
+    <div class="card"><h3>Saques da Kiwify</h3><p class="muted" style="font-size:13px">Lance cada saque: valor sacado, taxa (internacional: US$ 1) e quanto caiu em R$. Isso confirma o câmbio real.</p>
+      <div class="toolbar needs-edit" style="flex-wrap:wrap"><input class="input" type="date" id="fs-d" value="${today()}"><select class="input" id="fs-m"><option>USD</option><option>EUR</option><option>BRL</option></select><input class="input num" id="fs-v" placeholder="valor sacado" inputmode="decimal" style="max-width:110px"><input class="input num" id="fs-t" placeholder="taxa" value="1" inputmode="decimal" style="max-width:70px"><input class="input num" id="fs-r" placeholder="recebido R$" inputmode="decimal" style="max-width:110px"><button class="btn btn-accent btn-sm" id="fs-s">Lançar</button></div>
+      ${(r.saques || []).map(q => `<p style="margin:4px 0">${brD(q.dia)} · ${fpMo(q.valor, q.moeda)} (taxa ${fpMo(q.taxa, q.moeda)}) → <b>${q.recebido_brl ? money(q.recebido_brl) : "—"}</b> <button class="btn btn-line btn-sm needs-edit" data-fsx="${q.id}">apagar</button></p>`).join("") || `<p class="muted">Nenhum saque lançado neste período.</p>`}</div>
+    <div class="card"><h3>Cotação (estimativa)</h3><p class="muted" style="font-size:13px">Usada só enquanto não houver saque com valor recebido.</p>
       <div class="toolbar needs-edit"><input class="input" type="date" id="fc-d" value="${today()}"><select class="input" id="fc-m"><option>USD</option><option>EUR</option></select><input class="input num" id="fc-v" placeholder="R$ por 1" inputmode="decimal" style="max-width:110px"><input class="input" id="fc-f" placeholder="fonte (ex.: BCB)" style="max-width:150px"><button class="btn btn-accent btn-sm" id="fc-s">Salvar</button></div>
-      ${(r.cambio || []).slice(0, 8).map(c => `<p style="margin:4px 0">${brD(c.dia)} · 1 ${c.moeda} = <b>${money(c.brl)}</b> <small class="muted">${esc(c.fonte || "")}</small></p>`).join("") || `<p class="muted">Nenhuma cotação lançada.</p>`}</div>
-    <div class="card"><h3>Gasto com anúncios (manual)</h3><p class="muted" style="font-size:13px">Marque "fatura" só quando for o valor cobrado de verdade pela Meta (com impostos).</p>
-      <div class="toolbar needs-edit" style="flex-wrap:wrap"><select class="input" id="fg-m">${Object.entries(FP_M).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select><input class="input" type="date" id="fg-i"><input class="input" type="date" id="fg-f"><input class="input num" id="fg-v" placeholder="R$" inputmode="decimal" style="max-width:100px"><label style="font-size:13px"><input type="checkbox" id="fg-c"> fatura</label><input class="input" id="fg-o" placeholder="obs." style="max-width:160px"><button class="btn btn-accent btn-sm" id="fg-s">Lançar</button></div>
-      ${(r.gastos || []).map(g => `<p style="margin:4px 0">${FP_M[g.mercado]} · ${brD(g.inicio)}–${brD(g.fim)} · <b>${money(g.valor_brl)}</b> <span class="st ${g.cobrado ? "ok" : "warn"}">${g.cobrado ? "fatura" : "orçamento"}</span> <small class="muted">${esc(g.obs || "")}</small> <button class="btn btn-line btn-sm needs-edit" data-fgx="${g.id}">apagar</button></p>`).join("") || `<p class="muted">Nenhum gasto lançado neste período.</p>`}</div></div>
-    <div class="card"><h3>Vendas do período</h3><div class="tbl"><table><thead><tr><th>Quando</th><th>País</th><th>Valor</th><th>Líquido</th><th>Status</th><th>Campanha · anúncio</th></tr></thead><tbody>
-      ${(r.vendas || []).filter(v => FP.mercado === "todos" || v.mercado === FP.mercado).map(v => `<tr><td class="num">${new Date(v.aprovada_em).toLocaleString("pt-BR")}</td><td>${FP_M[v.mercado] || v.mercado}${v.pais ? ` <small>${esc(v.pais)}</small>` : ""}</td><td class="num">${fpMo(v.bruto, v.moeda)}</td><td class="num">${fpMo(v.liquido, v.moeda_liquido || v.moeda)}</td><td><span class="st ${v.status === "aprovada" ? "ok" : "bad"}">${v.status}</span></td><td><small>${esc([v.utm_campaign, v.utm_content].filter(Boolean).join(" · ") || "—")}</small></td></tr>`).join("") || `<tr><td colspan="6" class="empty">Nenhuma venda no período.</td></tr>`}
+      ${(r.cambio || []).slice(0, 6).map(c => `<p style="margin:4px 0">${brD(c.dia)} · 1 ${c.moeda} = <b>${money(c.brl)}</b> <small class="muted">${esc(c.fonte || "")}</small></p>`).join("") || `<p class="muted">Nenhuma cotação lançada.</p>`}</div></div>
+    <div class="card"><h3>Vendas do período</h3><div class="tbl"><table><thead><tr><th>Quando</th><th>Oferta</th><th>País</th><th>Valor</th><th>Taxa Kiwify</th><th>Líquido</th><th>Status</th><th>Campanha · anúncio</th></tr></thead><tbody>
+      ${V.filter(v => FP.mercado === "todos" || v.mercado === FP.mercado).map(v => `<tr><td class="num">${new Date(v.aprovada_em).toLocaleString("pt-BR")}</td><td>${FP_M[v.mercado] || v.mercado}</td><td>${esc(FP_P[paisV(v)] || paisV(v))}${v.pais ? "" : v.pais_conta ? ` <small>(cadastro)</small>` : ""}</td><td class="num">${fpMo(v.bruto, v.moeda)}</td><td class="num">${fpMo(v.taxa_kiwify, v.moeda_taxa || v.moeda)}</td><td class="num">${fpMo(v.liquido, v.moeda_liquido || v.moeda)}</td><td><span class="st ${v.status === "aprovada" ? "ok" : "bad"}">${v.status}</span></td><td><small>${esc([v.utm_campaign, v.utm_content].filter(Boolean).join(" · ") || "—")}</small></td></tr>`).join("") || `<tr><td colspan="8" class="empty">Nenhuma venda no período.</td></tr>`}
     </tbody></table></div></div>`;
   MB().querySelectorAll("[data-fpd]").forEach(b => b.onclick = () => { FP.dias = +b.dataset.fpd; moPaises(); });
   $("fp-m").onchange = e => { FP.mercado = e.target.value; moPaises(); };
-  const num = id => +String(val(id)).replace(",", ".");
-  $("fc-s").onclick = async () => { const v = num("fc-v"); if(!(v > 0)) return toast("Digite a cotação"); try{ await sq(SB2().from("fin_cambio").upsert({ dia: val("fc-d"), moeda: val("fc-m"), brl: v, fonte: val("fc-f") || null })); toast("Cotação salva"); moPaises(); }catch(e){ toast("Sem permissão"); } };
-  $("fg-s").onclick = async () => { const v = num("fg-v"); if(!(v >= 0) || !val("fg-i") || !val("fg-f")) return toast("Preencha datas e valor"); try{ await sq(SB2().from("fin_gastos_ads").insert({ mercado: val("fg-m"), inicio: val("fg-i"), fim: val("fg-f"), valor_brl: v, cobrado: $("fg-c").checked, obs: val("fg-o") || null })); toast("Gasto lançado"); moPaises(); }catch(e){ toast("Sem permissão"); } };
-  MB().querySelectorAll("[data-fgx]").forEach(b => b.onclick = async () => { if(!confirm("Apagar este lançamento de gasto?")) return; try{ await sq(SB2().from("fin_gastos_ads").delete().eq("id", b.dataset.fgx)); moPaises(); }catch(e){ toast("Sem permissão"); } });
+  const num = id => { const t = String(val(id)).trim(); return t === "" ? NaN : +t.replace(/\./g, t.includes(",") ? "" : ".").replace(",", "."); };
+  const grava = async (p, msg) => { try{ await sq(p); toast(msg); moPaises(); }catch(e){ toast("Sem permissão"); } };
+  $("fc-s").onclick = () => { const v = num("fc-v"); if(!(v > 0)) return toast("Digite a cotação"); grava(SB2().from("fin_cambio").upsert({ dia: val("fc-d"), moeda: val("fc-m"), brl: v, fonte: val("fc-f") || null }), "Cotação salva"); };
+  $("fg-s").onclick = () => { const v = num("fg-v"), e = num("fg-e"); if(!(v >= 0) || !val("fg-i") || !val("fg-f")) return toast("Preencha datas e valor"); grava(SB2().from("fin_gastos_ads").insert({ mercado: val("fg-m"), inicio: val("fg-i"), fim: val("fg-f"), valor_brl: v, encargos_brl: e >= 0 ? e : 0, cobrado: $("fg-c").checked, obs: val("fg-o") || null }), "Gasto lançado"); };
+  $("fa-s").onclick = () => { const v = num("fa-v"); if(!(v >= 0) || !val("fa-i") || !val("fa-f")) return toast("Preencha datas e valor"); grava(SB2().from("fin_ajustes").insert({ mercado: val("fa-m"), tipo: val("fa-t"), inicio: val("fa-i"), fim: val("fa-f"), valor_brl: v, obs: val("fa-o") || null }), "Lançado"); };
+  $("fs-s").onclick = () => { const v = num("fs-v"), t = num("fs-t"), rb = num("fs-r"); if(!(v > 0)) return toast("Digite o valor sacado"); grava(SB2().from("fin_saques").insert({ dia: val("fs-d"), moeda: val("fs-m"), valor: v, taxa: t >= 0 ? t : 0, recebido_brl: rb > 0 ? rb : null }), "Saque lançado"); };
+  const apaga = (sel, tab) => MB().querySelectorAll(`[${sel}]`).forEach(b => b.onclick = async () => { if(!confirm("Apagar este lançamento?")) return; grava(SB2().from(tab).delete().eq("id", b.getAttribute(sel)), "Apagado"); });
+  apaga("data-fgx", "fin_gastos_ads"); apaga("data-fax", "fin_ajustes"); apaga("data-fsx", "fin_saques");
 }
 async function moWebhooks(){
   const L = await sq(SB2().from("webhook_eventos").select("id,provider,evento,order_id,external_id,email,status,erro,valor,criado,processado").order("criado", { ascending: false }).limit(150));
