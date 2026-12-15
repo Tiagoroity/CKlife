@@ -16,9 +16,15 @@ self.addEventListener("push", e => {
     return Promise.all([self.registration.showNotification(d.title || "CK Life", op), confirma(d, "recebido")]);
   }));
 });
+const base = () => caches.open("ck-pref").then(c => c.match("/__base")).then(r => r ? r.text() : "/").catch(() => "/");
 self.addEventListener("notificationclick", e => {
-  e.notification.close(); const dd = e.notification.data || {}; let url = dd.url || "/";
+  e.notification.close(); const dd = e.notification.data || {};
+  e.waitUntil(base().then(b => abre(dd, b)));
+});
+function abre(dd, b){
+  let url = dd.url || "/";
+  if (/^\/(es|es-la|en)\/$/.test(b) && url.startsWith("/") && !/^\/(es|es-la|en)\//.test(url)) url = b + url.slice(1);   // app em espanhol/inglês abre no mesmo idioma
   try { const u = new URL(url, self.location.origin); url = u.href; } catch (er) { url = "/"; }
   const mesmo = url.startsWith(self.location.origin);
-  e.waitUntil(Promise.all([confirma(dd, "clique"), mesmo ? self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(L => { const c = L.find(x => x.url.startsWith(self.location.origin)); if (c) { const outra = new URL(c.url).pathname.replace(/\/$/, "") !== new URL(url).pathname.replace(/\/$/, ""); if (outra && c.navigate) return c.navigate(url).then(w => w && w.focus()).catch(() => self.clients.openWindow(url)); c.focus(); c.postMessage({ tipo: "push", url }); return; } return self.clients.openWindow(url); }) : self.clients.openWindow(url)]));
-});
+  return (Promise.all([confirma(dd, "clique"), mesmo ? self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(L => { const c = L.find(x => x.url.startsWith(self.location.origin)); if (c) { const outra = new URL(c.url).pathname.replace(/\/$/, "") !== new URL(url).pathname.replace(/\/$/, ""); if (outra && c.navigate) return c.navigate(url).then(w => w && w.focus()).catch(() => self.clients.openWindow(url)); c.focus(); c.postMessage({ tipo: "push", url }); return; } return self.clients.openWindow(url); }) : self.clients.openWindow(url)]));
+}

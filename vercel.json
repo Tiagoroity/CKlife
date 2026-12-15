@@ -5,11 +5,11 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:m(es|es-la)/:d(img|som|ml)/:p*",
+      "source": "/:m(es|es-la|en)/:d(img|som|ml)/:p*",
       "destination": "/:d/:p*"
     },
     {
-      "source": "/:m(es|es-la)/:f(favicon.ico|cidades-br.json)",
+      "source": "/:m(es|es-la|en)/:f(favicon.ico|cidades-br.json)",
       "destination": "/:f"
     }
   ],
@@ -160,6 +160,33 @@
     },
     {
       "source": "/es-la/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/en/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/en/versao.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/en/manifest.webmanifest",
       "headers": [
         {
           "key": "Cache-Control",

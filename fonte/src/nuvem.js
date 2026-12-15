@@ -47,6 +47,11 @@ function fotografa(DB){
   SNAP = s;
 }
 
+/* idioma do app (raiz = português; /es/, /es-la/, /en/ = versões de fora): avisos do celular e e-mails da conta seguem esse idioma */
+const CK_BASE = (/^\/(es|es-la|en)\//.exec(location.pathname) || ["/"])[0];
+const CK_IDIOMA = CK_BASE === "/" ? "pt" : CK_BASE.slice(1, -1);
+try{ caches.open("ck-pref").then(c => c.put("/__base", new Response(CK_BASE))).catch(() => {}); }catch(e){}
+const marcaIdioma = u => { const atual = (u && u.user_metadata || {}).idioma || "pt"; if(u && atual !== CK_IDIOMA) sb.auth.updateUser({ data: { idioma: CK_IDIOMA } }).catch(() => {}); };
 /* entrada */
 N.iniciar = async (DB, modoAdm, aoRecuperar) => {
   sb.auth.onAuthStateChange((ev) => { if(ev === "PASSWORD_RECOVERY" && aoRecuperar) aoRecuperar(); });
@@ -55,6 +60,7 @@ N.iniciar = async (DB, modoAdm, aoRecuperar) => {
   try{ N.existeAdmin = !!(await q(sb.rpc("existe_admin"))); }catch(e){}
   const { data: { session } } = await sb.auth.getSession();
   if(session){
+    if(!modoAdm) marcaIdioma(session.user);
     // internet oscilou ao abrir: tenta de novo antes de mandar para a tela de entrada
     for(let t = 0; t < 3; t++){
       try{ await N.carregar(DB, session.user, modoAdm); break; }
@@ -90,11 +96,11 @@ N.carregar = async (DB, user, modoAdm) => {
   fotografa(DB);
 };
 N.cadastrar = async (email, senha) => {
-  const { data, error } = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: location.origin + location.pathname } });
+  const { data, error } = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: location.origin + location.pathname, data: { idioma: CK_IDIOMA } } });
   if(error) return { erro: traduz(error) };
   return { id: data.user && data.user.id, confirmar: !data.session };
 };
-N.entrar = async (email, senha) => { const { data, error } = await sb.auth.signInWithPassword({ email, password: senha }); return error ? { erro: traduz(error) } : { user: data.user }; };
+N.entrar = async (email, senha) => { const { data, error } = await sb.auth.signInWithPassword({ email, password: senha }); if(!error) marcaIdioma(data.user); return error ? { erro: traduz(error) } : { user: data.user }; };
 N.sair = async () => { try{ await sb.auth.signOut(); }catch(e){} };
 N.reset = async email => { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); return error ? traduz(error) : null; };
 N.novaSenha = async senha => { const { error } = await sb.auth.updateUser({ password: senha }); return error ? traduz(error) : null; };
