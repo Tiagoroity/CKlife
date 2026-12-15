@@ -309,7 +309,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <article class="plano top unico tilt rv"><h3>CK Life PRO · 12 meses</h3><p class="desc">Alimentación, entrenamiento y evolución en una sola aplicación.</p>
     <p class="hoje">El año entero por</p><div class="preco"><b><i>US$</i>15<i>,49</i></b><small>≈ ₲ 97.000</small></div><p class="dia">Solo US$ 0,04 al día. Paga una vez y úsala 12 meses.</p>
     <ul><li>Acceso completo durante 12 meses</li><li>200 recetas y menú según tu meta</li><li>Entrenamientos en casa guiados por voz</li><li>Seguimiento de peso, medidas y agua</li><li>Coach y comunidad</li><li>Sin cuotas mensuales y sin renovación automática</li></ul>
-    <a class="btn btn-ouro brilho checkout" href="#oferta" data-plano="pro_anual_67" data-valor="67.99" target="_blank" rel="noopener" style="min-height:60px;font-size:17px">QUIERO EMPEZAR AHORA →</a></article>
+    <a class="btn btn-ouro brilho checkout" href="#oferta" data-plano="pro_anual_67" data-valor="15.49" target="_blank" rel="noopener" style="min-height:60px;font-size:17px">QUIERO EMPEZAR AHORA →</a></article>
   <div class="selos rv"><span>Pago seguro con Kiwify</span><span>7 días de derecho de desistimiento</span></div>
   <p class="nota rv">Al comprar, aceptas los <a href="/es-la/termos/" style="color:var(--champ)">Términos de uso</a> e a <a href="/es-la/privacidade/" style="color:var(--champ)">Política de privacidad</a>. Dudas: <a href="mailto:suporte@cklife.com.br" style="color:var(--champ)">suporte@cklife.com.br</a>.</p>
 </div></section>
@@ -382,7 +382,7 @@ addEventListener("pageshow", () => $$(".cta.indo").forEach(a => { a.classList.re
 const linkCheckout = () => { if(!CHECKOUT_URL) return ""; const u = new URL(CHECKOUT_URL); if(utm) new URLSearchParams(utm).forEach((v, k) => { if(/^(utm_|src$|sck$)/.test(k)) u.searchParams.set(k, v); }); return u.toString(); };
 if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_blank"; a.rel = "noopener"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_67"; a.dataset.valor = a.dataset.valor || "67.99"; });
 else $$(".checkout").forEach(a => a.removeAttribute("target"));
-$$(".checkout").forEach(a => a.addEventListener("click", () => ev("InitiateCheckout", { content_name: a.dataset.plano, value: +a.dataset.valor, currency: "BRL" })));
+$$(".checkout").forEach(a => a.addEventListener("click", () => ev("InitiateCheckout", { content_name: a.dataset.plano, value: +a.dataset.valor, currency: "USD" })));
 let viuPlanos = false; new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && !viuPlanos){ viuPlanos = true; ev("ViewContent", { content_name: "Oferta US$ 15,49", value: 15.49, currency: "USD" }); } }), { threshold: .3 }).observe($("#oferta"));
 /* ===== Topo, barra fixa e revelar ao rolar ===== */
 const nav = $("#nav"), barra = $("#barra");
