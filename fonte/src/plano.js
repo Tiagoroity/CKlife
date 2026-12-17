@@ -7,7 +7,7 @@ const ENT = { d: null, t: 0, skew: 0, planos: null, cfgVoz: null };
 /* Oferta única de venda (desde 15/12/2026): 12 meses de Pro, pagamento único, sem renovação.
    Mensal, anual antigo e "condições especiais" com contagem regressiva não aparecem mais para quem vai comprar.
    Quem já assina continua igual (o servidor é quem diz se ela é Pro). */
-const OFERTA_UNICA = { preco: 67.99, checkout: "https://pay.kiwify.com.br/7O5Kris", meses: 12 };
+const OFERTA_UNICA = { preco: 47.99, checkout: "https://pay.kiwify.com.br/7O5Kris", meses: 12 };
 window.__ENT = ENT;
 const agoraServ = () => Date.now() + ENT.skew;
 async function carregaPlano(forca){
@@ -57,7 +57,7 @@ async function paywall(contexto, preview){
     <span class="eyebrow"><i class='ckc' aria-hidden='true'></i> CK LIFE PRO</span><h2>${of ? esc(of.titulo) : "Sua experiência completa"}</h2><p class="pw-sub">${of ? esc(of.subtitulo || "") : "Mais personalização, profundidade e conveniência."}</p>
     ${of ? `<p class="pw-tempo" id="pw-tempo"></p>` : ""}
     <ul class="pw-ben">${BENEF.map(([i, t]) => `<li><i>${ic(i, 16, 2)}</i>${t}</li>`).join("")}</ul>
-    <div class="pw-plans"${OFERTA_UNICA ? ' style="grid-template-columns:1fr"' : ""}>${OFERTA_UNICA ? `<button class="pw-plan dest" data-pl="unica"><em>PAGAMENTO ÚNICO</em><b>${OFERTA_UNICA.meses} meses de CK Life Pro</b><strong>${brlP(OFERTA_UNICA.preco)}</strong><small>Menos de R$ 0,19 por dia. Sem mensalidade e sem renovação automática.</small></button>` : cardP("anual", anu, promoA) + cardP("mensal", men, promoM)}</div>
+    <div class="pw-plans"${OFERTA_UNICA ? ' style="grid-template-columns:1fr"' : ""}>${OFERTA_UNICA ? `<button class="pw-plan dest" data-pl="unica"><em>PAGAMENTO ÚNICO</em><b>${OFERTA_UNICA.meses} meses de CK Life Pro</b><strong>${brlP(OFERTA_UNICA.preco)}</strong><small>Menos de R$ 0,14 por dia. Sem mensalidade e sem renovação automática.</small></button>` : cardP("anual", anu, promoA) + cardP("mensal", men, promoM)}</div>
     <button class="btn btn-accent btn-block btn-lg" id="pw-go">Continuar</button>
     <p class="hint pw-nota">${OFERTA_UNICA ? "Você paga uma vez e usa por 12 meses. Depois disso o acesso Pro termina sozinho, sem nenhuma cobrança nova." : "Sem fidelidade escondida: você cancela quando quiser e continua Pro até o fim do período pago."} Na compra, use o e-mail <b>${esc(ME.email || "da sua conta")}</b> para liberar automaticamente.</p></div>`;
   box.hidden = false;

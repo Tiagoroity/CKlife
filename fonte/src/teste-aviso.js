@@ -19,7 +19,7 @@ function taCard(){
     : "Ainda dá tempo de aproveitar tudo: que tal um treino de 5 minutos hoje?";
   return `<div class="ta-card" id="ta-card"><span class="eyebrow"><i class='ckc' aria-hidden='true'></i> Seu teste Pro termina em ${falta} dias</span>
     <p>${feito}</p>
-    <p class="ta-sub">Se quiser continuar com tudo liberado, são 12 meses de Pro por R$ 67,99, pagamento único. Se preferir, você segue no gratuito e não perde nada: conta, histórico, amigas e conquistas continuam.</p>
+    <p class="ta-sub">Se quiser continuar com tudo liberado, são 12 meses de Pro por R$ 47,99, pagamento único. Se preferir, você segue no gratuito e não perde nada: conta, histórico, amigas e conquistas continuam.</p>
     <div class="ta-bt"><button class="btn btn-accent btn-sm" id="ta-pro">Continuar no Pro</button><button class="link" id="ta-nao">Agora não</button></div></div>`;
 }
 const taVisto = () => { try{ localStorage.setItem(TA_K, today()); }catch(e){} try{ if(ME && !ME.testeAviso){ ME.testeAviso = today(); save(); } }catch(e){} };
