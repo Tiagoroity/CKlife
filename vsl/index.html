@@ -315,6 +315,33 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .v-confia div+div{border-left:1px solid var(--line)}
 .v-confia b{font-size:14px;color:var(--ink);white-space:nowrap}.v-confia b s{color:var(--muted);font-weight:500;font-size:12px}
 .v-confia small{font-size:11.5px;color:var(--muted)}
+
+/* ===== VSL v4 ===== */
+.v-eb{margin:0 auto 12px;font-size:11px}
+.v-hero h1{font-size:clamp(34px,10vw,64px);line-height:1.02;max-width:11em;letter-spacing:-.03em}
+.v-hero h1 em{display:inline;color:var(--champ)}
+.v-sub2{margin:10px auto 0;font-size:clamp(18px,5vw,24px);font-weight:700;color:#F4EEDF;font-family:var(--disp)}
+.vsl .vsl-som{z-index:3;white-space:nowrap}
+.vsl iframe{pointer-events:none}
+.vsl.som iframe{pointer-events:auto}
+
+/* ===== VSL v4: distâncias no celular ===== */
+@media (max-width:980px){
+ .v-virada .v-dupla>.palco{height:520px;margin:4px auto 8px}
+ .v-virada .v-dupla .celular{width:min(230px,60vw);scale:1}
+}
+@media (max-width:560px){
+ .sec{padding-block:30px}
+ .v-hero{padding-bottom:6px}
+ .sec-h{margin-bottom:14px}.sec-h h2{margin:8px 0 10px}
+ #oferta .sec-h{margin-bottom:30px}
+ .ctas{margin-top:16px}
+ .garante{margin-top:12px}
+ .final{padding-block:40px}
+ .carrossel{height:470px;margin-top:0}
+ .v-dupla{gap:16px}
+ .faq details summary{padding-block:14px}
+}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
@@ -330,12 +357,14 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <main id="topo">
 <!-- 1. ABERTURA + VSL -->
 <section class="v-hero"><div class="wrap">
-  <p class="v-kicker">Você já se prometeu isso tantas vezes.</p>
-  <h1>Dessa vez, você <em>não vai estar sozinha.</em></h1>
+  <span class="eyebrow v-eb"><i></i>Para a mulher que vive prometendo que vai começar</span>
+  <h1>Você já se prometeu isso <em>tantas vezes.</em></h1>
+  <p class="v-sub2">Dessa vez, você não vai estar sozinha.</p>
   <p class="v-dica"><span class="pulso"></span>Aperte o play: pode ser seu último recomeço.</p>
   <div class="vsl" id="vsl" data-yt="YE7VzlLtp-4">
     <img src="https://i.ytimg.com/vi/YE7VzlLtp-4/hqdefault.jpg" alt="Assista ao vídeo" fetchpriority="high">
     <button class="vsl-play" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
+    <button class="vsl-som fora" id="vsl-som" type="button"><span>🔊</span>Toque para ouvir do início</button>
   </div>
   <div class="ctas c"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
   <div class="v-confia">
@@ -453,7 +482,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <h3>CK Life PRO · 12 meses</h3>
     <ul><li>Treinos em casa de 5 a 45 min, guiados por voz</li><li>Plano do Ano com 52 semanas</li><li>200 receitas e cardápio pela sua meta</li><li>Peso, medidas, água e sua jornada</li><li>Coach todos os dias</li><li>Comunidade e desafios só de mulheres</li><li>Sem mensalidade e sem renovação automática</li></ul>
     <p class="de">12 meses no plano mensal: <s>R$ 239,88</s></p><p class="hoje">Hoje, pagamento único de</p><div class="preco"><b><i>R$</i>47<i>,99</i></b></div><p class="dia">Pix ou cartão. Acesso liberado na hora.</p>
-    <a class="btn btn-ouro brilho checkout grande" href="#oferta" data-plano="pro_anual_47" data-valor="47.99" target="_blank" rel="noopener">QUERO MEU ACESSO AGORA →</a>
+    <a class="btn btn-ouro brilho checkout grande" href="#oferta" data-plano="pro_anual_47" data-valor="47.99" target="_blank" rel="noopener">QUERO MEU ACESSO →</a>
     <p class="garante">🛡️ 7 dias de garantia · 🔒 Pagamento seguro pela Kiwify</p></article>
 </div></section>
 
@@ -612,16 +641,18 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const t0 = performance.now(), passo = innerWidth < 981 ? 60 : 0; let ult = -1e3; (function q(){ const ag = performance.now(); if(!document.hidden && ag - ult >= passo){ ult = ag; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (performance.now() - t0) / 1000); gl.uniform1f(uS, Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(q); })();
 })();
 
-/* ===== VSL: capa do YouTube; o player só carrega no toque (página leve) e mede quanto foi assistido ===== */
-(function(){ const box=$("#vsl"); if(!box) return; let foi=false, pl=null;
-  const cria=()=>{ const d=document.createElement("div"); box.innerHTML=""; box.appendChild(d);
-    pl=new YT.Player(d,{ videoId:box.dataset.yt, host:"https://www.youtube-nocookie.com", playerVars:{ autoplay:1, rel:0, modestbranding:1, playsinline:1 },
-      events:{ onReady:e=>e.target.playVideo() } });
-    setInterval(()=>{ try{ if(pl && pl.getPlayerState && pl.getPlayerState()===1 && window.ckMedir) ckMedir.video(pl.getCurrentTime(), pl.getDuration()); }catch(e){} },1000); };
-  const abre=()=>{ if(foi) return; foi=true; ev("ViewContent",{content_name:"VSL play"});
-    if(window.YT && YT.Player) return cria(); window.onYouTubeIframeAPIReady=cria;
-    const t=document.createElement("script"); t.src="https://www.youtube.com/iframe_api"; document.head.appendChild(t); };
-  box.addEventListener("click",abre);
+/* ===== VSL: começa sozinho e mudo (regra dos navegadores); o toque liga o som e volta ao início ===== */
+(function(){ const box=$("#vsl"), som=$("#vsl-som"); if(!box) return; let pl=null, comSom=false, iniciou=false;
+  const cria=()=>{ if(iniciou) return; iniciou=true; const d=document.createElement("div"); box.querySelector("img").replaceWith(d); $("#vsl-play").remove();
+    pl=new YT.Player(d,{ videoId:box.dataset.yt, host:"https://www.youtube-nocookie.com", playerVars:{ autoplay:1, mute:1, rel:0, modestbranding:1, playsinline:1, controls:0 },
+      events:{ onReady:e=>{ e.target.mute(); e.target.playVideo(); som.classList.remove("fora"); } } });
+    setInterval(()=>{ try{ if(comSom && pl.getPlayerState()===1 && window.ckMedir) ckMedir.video(pl.getCurrentTime(), pl.getDuration()); }catch(e){} },1000); };
+  const ligaSom=()=>{ if(!pl || !pl.unMute) return; comSom=true; pl.unMute(); pl.setVolume(100); pl.seekTo(0,true); pl.playVideo(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
+  som.addEventListener("click",e=>{ e.stopPropagation(); ligaSom(); });
+  box.addEventListener("click",()=>{ if(!iniciou) carrega(); else if(!comSom) ligaSom(); });
+  const carrega=()=>{ if(window.YT && YT.Player) return cria(); window.onYouTubeIframeAPIReady=cria; if(document.getElementById("yt-api")) return;
+    const t=document.createElement("script"); t.id="yt-api"; t.src="https://www.youtube.com/iframe_api"; document.head.appendChild(t); };
+  if(document.readyState==="complete") carrega(); else addEventListener("load",carrega);
 })();
 </script>
 <script src="/assets/medir.js" data-pagina="vsl" defer></script>
