@@ -349,11 +349,26 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .v-dupla{gap:16px}
  .faq details summary{padding-block:14px}
 }
+
+/* ===== VSL v5: barrinha do vídeo + oferta travada até 1:40 ===== */
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18);z-index:4;pointer-events:none;opacity:0;transition:opacity .3s}
+.vsl-bar.on{opacity:1}
+.vsl-bar i{display:block;height:100%;width:0;background:#E10600;box-shadow:0 0 10px rgba(225,6,0,.7);transition:width .25s linear}
+.v-trava{display:none;margin:0 auto 4px;max-width:460px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px dashed rgba(232,217,174,.45);text-align:center}
+.v-trava b{display:block;font-family:var(--disp);font-size:16.5px;color:var(--champ)}
+.v-trava small{display:block;margin-top:4px;font-size:13px;color:#DCE7E0;line-height:1.35}
+.v-trava .t{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(225,6,0,.16);color:#fff;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+body.trava .v-trava{display:block}
+body.trava main>section:not(.v-hero),body.trava .v-hero .ctas,body.trava .barra,body.trava .nav .compra{display:none!important}
+body.solta main>section:not(.v-hero),body.solta .v-hero .ctas{animation:surge .7s ease both}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
 </head>
 <body>
+<script>/* oferta travada até 1:40 do vídeo; quem já liberou antes (ou ?livre=1) vê tudo direto */
+try{if(!/[?&]livre=1/.test(location.search)&&!localStorage.getItem("ck_vsl_livre"))document.body.classList.add("trava")}catch(e){}</script>
 <canvas id="luz" aria-hidden="true"></canvas><div class="grao" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -372,7 +387,9 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <img src="https://i.ytimg.com/vi/l_Ad_KavG2w/hqdefault.jpg" alt="Assista ao vídeo" fetchpriority="high">
     <button class="vsl-play" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
     <button class="vsl-som fora" id="vsl-som" type="button"><span>🔊</span>Toque para ouvir do início</button>
+    <div class="vsl-bar" id="vsl-bar" aria-hidden="true"><i></i></div>
   </div>
+  <div class="v-trava" id="v-trava" aria-live="polite"><b>🔒 Tem uma condição especial guardada pra você</b><small>Ela aparece aqui embaixo enquanto você assiste. Não sai do vídeo.</small><span class="t" id="v-trava-t">Libera em 1:40</span></div>
   <div class="ctas c"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
   <div class="v-confia">
     <div><b>🛡️ 7 dias</b><small>de garantia</small></div>
@@ -649,11 +666,20 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
 })();
 
 /* ===== VSL: começa sozinho e mudo (regra dos navegadores); o toque liga o som e volta ao início ===== */
-(function(){ const box=$("#vsl"), som=$("#vsl-som"); if(!box) return; let pl=null, comSom=false, iniciou=false;
+(function(){ const box=$("#vsl"), som=$("#vsl-som"); if(!box) return; let pl=null, comSom=false, iniciou=false, visto=0; const TRAVA=100;
+  const solta=()=>{ const b=document.body; if(!b.classList.contains("trava")) return; b.classList.remove("trava"); b.classList.add("solta"); try{ localStorage.setItem("ck_vsl_livre","1"); }catch(e){} };
+  /* segurança: se o YouTube não carregar (bloqueado, rede ruim), a oferta aparece em 15 s para ninguém ficar presa */
+  setTimeout(()=>{ if(!(window.YT && YT.Player)) solta(); },15000);
   const cria=()=>{ if(iniciou) return; iniciou=true; const d=document.createElement("div"); box.querySelector("img").replaceWith(d); $("#vsl-play").remove();
     pl=new YT.Player(d,{ videoId:box.dataset.yt, host:"https://www.youtube-nocookie.com", playerVars:{ autoplay:1, mute:1, rel:0, modestbranding:1, playsinline:1, controls:0 },
-      events:{ onReady:e=>{ e.target.mute(); e.target.playVideo(); som.classList.remove("fora"); } } });
-    setInterval(()=>{ try{ if(comSom && pl.getPlayerState()===1 && window.ckMedir) ckMedir.video(pl.getCurrentTime(), pl.getDuration()); }catch(e){} },1000); };
+      events:{ onReady:e=>{ e.target.mute(); e.target.playVideo(); som.classList.remove("fora"); }, onError:()=>solta() } });
+    setInterval(()=>{ try{ if(comSom && pl.getPlayerState()===1 && window.ckMedir) ckMedir.video(pl.getCurrentTime(), pl.getDuration()); }catch(e){} },1000);
+    /* barrinha: anda mais rápido no começo e mais devagar no fim (não mostra o tempo real) + conta o tempo assistido para liberar a oferta */
+    const bar=$("#vsl-bar"), bi=bar.querySelector("i"), tt=$("#v-trava-t");
+    setInterval(()=>{ try{ const t=pl.getCurrentTime()||0, d=pl.getDuration()||0; if(pl.getPlayerState()===1) visto=Math.max(visto,t);
+      if(comSom && d>0){ bar.classList.add("on"); bi.style.width=(100*Math.pow(Math.min(1,t/d),.55)).toFixed(2)+"%"; }
+      if(document.body.classList.contains("trava")){ const lim=d>0?Math.min(TRAVA,Math.max(10,d-5)):TRAVA, falta=Math.max(0,Math.ceil(lim-visto));
+        if(!falta) solta(); else tt.textContent="Libera em "+Math.floor(falta/60)+":"+String(falta%60).padStart(2,"0"); } }catch(e){} },250); };
   const ligaSom=()=>{ if(!pl || !pl.unMute) return; comSom=true; pl.unMute(); pl.setVolume(100); pl.seekTo(0,true); pl.playVideo(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
   som.addEventListener("click",e=>{ e.stopPropagation(); ligaSom(); });
   box.addEventListener("click",()=>{ if(!iniciou) carrega(); else if(!comSom) ligaSom(); });
