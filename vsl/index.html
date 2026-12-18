@@ -370,8 +370,8 @@ body.trava .v-confia,body.trava footer,body.trava .nav nav{display:none!importan
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
 </head>
 <body>
-<script>/* oferta travada até 1:40 do vídeo; quem já liberou antes (ou ?livre=1) vê tudo direto */
-try{if(!/[?&]livre=1/.test(location.search)&&!localStorage.getItem("ck_vsl_livre"))document.body.classList.add("trava")}catch(e){}</script>
+<script>/* oferta travada até o tempo do painel; quem já liberou antes (ou ?livre=1) vê tudo direto. No modo teste começa SEMPRE travada */
+try{if(window.CK_TESTE)localStorage.removeItem("ck_vsl_livre");if(!/[?&]livre=1/.test(location.search)&&!localStorage.getItem("ck_vsl_livre"))document.body.classList.add("trava")}catch(e){}</script>
 <canvas id="luz" aria-hidden="true"></canvas><div class="grao" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -673,7 +673,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   /* tempo da trava vem do painel (Anúncios Meta › trava); se não responder, fica 1:40 */
   try{ fetch("https://psxmyiudtuozasbqzvnu.supabase.co/rest/v1/app_config?chave=eq.vsl&select=valor",{ headers:{ apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzeG15aXVkdHVvemFzYnF6dm51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MDcxOTEsImV4cCI6MjEwODI4MzE5MX0.-uSUzK80Eh43YJzjLGh_yUN4tsw7DtejWiHqzQefPv8" } })
     .then(r=>r.json()).then(a=>{ const t=a && a[0] && a[0].valor && a[0].valor.trava_seg; if(t!=null && isFinite(t)){ TRAVA=Math.max(0,+t); if(!TRAVA) document.body.classList.remove("trava"); } }).catch(()=>{}); }catch(e){}
-  const solta=(viu)=>{ const b=document.body; if(!b.classList.contains("trava")) return; b.classList.remove("trava"); b.classList.add("solta"); try{ localStorage.setItem("ck_vsl_livre","1"); }catch(e){} if(viu) try{ window.ckMedir && ckMedir.ev("libera", TRAVA); }catch(e){} };
+  const solta=(viu)=>{ const b=document.body; if(!b.classList.contains("trava")) return; b.classList.remove("trava"); b.classList.add("solta"); try{ if(!window.CK_TESTE) localStorage.setItem("ck_vsl_livre","1"); }catch(e){} if(viu) try{ window.ckMedir && ckMedir.ev("libera", TRAVA); }catch(e){} };
   const med=(tipo,valor)=>{ try{ window.ckMedir && ckMedir.ev(tipo, valor); }catch(e){} };
   /* carregamento: quanto tempo (ms) da abertura da página até a primeira imagem do vídeo andar; e quantas vezes travou pra carregar */
   v.addEventListener("playing",()=>{ play.classList.add("fora"); if(!mediu){ mediu=true; const ms=Math.round(performance.now()-t0); med("carrega", Math.min(60000, ms)); } });
