@@ -34,7 +34,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta name="twitter:title" content="CK Life · Treinos em casa + 200 receitas por R$ 47,99">
 <meta name="twitter:description" content="12 meses de CK Life PRO por R$ 47,99: treinos em casa, 200 receitas, Coach e comunidade só de mulheres.">
 <meta name="twitter:image" content="https://cklife.com.br/assets/og-ck-life.jpg">
-<link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://aws-assets.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/vsl/img/vsl-capa.jpg?v=2" as="image" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
@@ -364,6 +364,7 @@ body.solta main>section:not(.v-hero),body.solta .v-hero .ctas{animation:surge .7
 @keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .vsl video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vsl-play.fora{display:none}
+.checkout.indo{opacity:.92;pointer-events:none}.roda{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;margin-right:6px;animation:gira .7s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
 .vsl .vsl-som{z-index:7;font-size:15px;padding:13px 22px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 .vsl .vsl-som.fora{display:none}
 body.trava .v-confia,body.trava footer,body.trava .nav nav{display:none!important}
@@ -601,10 +602,19 @@ $$(".cta").forEach(a => a.addEventListener("click", e => {
 addEventListener("pageshow", () => $$(".cta.indo").forEach(a => { a.classList.remove("indo"); if(a.dataset.txt) a.textContent = a.dataset.txt; }));
 /* checkout: leva os parâmetros do anúncio (utm) para a Kiwify */
 const linkCheckout = () => { if(!CHECKOUT_URL) return ""; const u = new URL(CHECKOUT_URL); if(utm) new URLSearchParams(utm).forEach((v, k) => { if(/^(utm_|src$|sck$)/.test(k)) u.searchParams.set(k, v); }); return u.toString(); };
-if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_blank"; a.rel = "noopener"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_47"; a.dataset.valor = a.dataset.valor || "47.99"; });
+if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_self"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_47"; a.dataset.valor = a.dataset.valor || "47.99"; });
 else $$(".checkout").forEach(a => a.removeAttribute("target"));
 let icUlt = 0; /* evita InitiateCheckout repetido por toque duplo */
 $$(".checkout").forEach(a => a.addEventListener("click", () => (Date.now() - icUlt > 15000) && (icUlt = Date.now()) && ev("InitiateCheckout", { content_name: a.dataset.plano, value: +a.dataset.valor, currency: "BRL" })));
+/* clique no checkout: resposta na hora (texto + rodinha) e abre na MESMA aba (mais rapido no celular e no navegador do Instagram) */
+$$(".checkout").forEach(a => a.addEventListener("click", e => {
+  if(!CHECKOUT_URL || !/^https:\/\/pay\.kiwify/.test(a.href) || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); if(a.classList.contains("indo")) return;
+  a.dataset.txt = a.dataset.txt || a.innerHTML; a.innerHTML = '<span class="roda"></span> ABRINDO PAGAMENTO SEGURO…'; a.classList.add("indo");
+  const href = a.href; setTimeout(() => location.href = href, 120);
+  setTimeout(() => { a.classList.remove("indo"); a.innerHTML = a.dataset.txt; }, 9000);
+}));
+addEventListener("pageshow", e => { if(e.persisted) $$(".checkout.indo").forEach(a => { a.classList.remove("indo"); a.innerHTML = a.dataset.txt; }); });
 let viuPlanos = false; new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && !viuPlanos){ viuPlanos = true; ev("ViewContent", { content_name: "VSL Oferta R$ 47,99", value: 47.99, currency: "BRL" }); } }), { threshold: .3 }).observe($("#oferta"));
 /* ===== Topo, barra fixa e revelar ao rolar ===== */
 const nav = $("#nav"), barra = $("#barra");
@@ -702,7 +712,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
 <script src="/assets/medir.js?v=2" data-pagina="vsl" defer></script>
 <script id="ck-pre">/* pré-carrega o checkout: depois que a página carrega e a pessoa rola ou encosta num botão */
 (function(){let f=0;const pre=()=>{if(f)return;f=1;const l=document.createElement("link");l.rel="prefetch";const b=document.querySelector("a.checkout[href^='https://pay.kiwify']");l.href=b?b.href:"https://pay.kiwify.com.br/7O5Kris";l.as="document";document.head.appendChild(l);
- ["https://assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};
+ ["https://assets.kiwify.com.br","https://aws-assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};
  const arma=()=>{addEventListener("scroll",pre,{once:true,passive:true});addEventListener("pointerdown",pre,{once:true});addEventListener("touchstart",pre,{once:true,passive:true});document.addEventListener("mouseover",e=>{if(e.target.closest&&e.target.closest(".compra,.checkout"))pre()});setTimeout(pre,6000)};
  if(document.readyState==="complete")arma();else addEventListener("load",arma);})();</script>
 </body>
