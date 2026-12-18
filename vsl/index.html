@@ -36,7 +36,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta name="twitter:image" content="https://cklife.com.br/assets/og-ck-life.jpg">
 <link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="/vsl/img/vsl-capa.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/vsl/img/vsl-capa.jpg?v=2" as="image" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"CK Life PRO · 1 ano","url":"https://cklife.com.br/oferta/","offers":{"@type":"Offer","price":"47.99","priceCurrency":"BRL"}}</script>
 <style>
@@ -351,7 +351,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 }
 
 /* ===== VSL v5: barrinha do vídeo + oferta travada até 1:40 ===== */
-.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18);z-index:4;pointer-events:none;opacity:0;transition:opacity .3s}
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.35);z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;transform:translateZ(0)}
 .vsl-bar.on{opacity:1}
 .vsl-bar i{display:block;height:100%;width:0;background:#E10600;box-shadow:0 0 10px rgba(225,6,0,.7);transition:width .25s linear}
 .v-trava{display:none;margin:0 auto 4px;max-width:460px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px dashed rgba(232,217,174,.45);text-align:center}
@@ -387,7 +387,7 @@ try{if(window.CK_TESTE)localStorage.removeItem("ck_vsl_livre");if(!/[?&]livre=1/
   <p class="v-sub2">Dessa vez, você não vai estar sozinha.</p>
   <p class="v-dica"><span class="pulso"></span>Aperte o play: pode ser seu último recomeço.</p>
   <div class="vsl" id="vsl">
-    <video id="vsl-v" src="/vsl/video/vsl.mp4" poster="/vsl/img/vsl-capa.jpg" muted autoplay playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+    <video id="vsl-v" src="/vsl/video/vsl.mp4?v=2" poster="/vsl/img/vsl-capa.jpg?v=2" muted autoplay playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
     <button class="vsl-play fora" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
     <button class="vsl-som fora" id="vsl-som" type="button"><span>🔊</span>Toque para ouvir do início</button>
     <div class="vsl-bar" id="vsl-bar" aria-hidden="true"><i></i></div>
@@ -690,7 +690,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const bar=$("#vsl-bar"), bi=bar.querySelector("i"), tt=$("#v-trava-t");
   setInterval(()=>{ const t=v.currentTime||0, d=isFinite(v.duration)?v.duration:0; if(!v.paused) visto=Math.max(visto,t);
     if(comSom && !v.paused && window.ckMedir && d) ckMedir.video(t, d);
-    if(comSom && d>0){ bar.classList.add("on"); bi.style.width=(100*Math.pow(Math.min(1,t/d),.55)).toFixed(2)+"%"; }
+    if(d>0 && t>0){ bar.classList.add("on"); bi.style.width=(100*Math.pow(Math.min(1,t/d),.55)).toFixed(2)+"%"; }
     if(document.body.classList.contains("trava")){ const lim=d>0?Math.min(TRAVA,Math.max(10,d-5)):TRAVA, falta=Math.max(0,Math.ceil(lim-visto));
       if(!falta) solta(1); else tt.textContent="Libera em "+Math.floor(falta/60)+":"+String(falta%60).padStart(2,"0"); } },250);
 })();
