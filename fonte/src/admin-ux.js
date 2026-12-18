@@ -143,3 +143,18 @@ function vDashboard(){
   if(SB2() && Date.now() - DASH_T > 60000){ DASH_T = Date.now(); SB2().rpc("admin_painel_resumo").then(r => { if(r.data){ DASH = r.data; if(SEC === "resumo") vDashboard(); } }, () => {}); }
 }
 VIEWS.resumo = comVendas(vDashboard);
+/* ---------- Anúncios Meta: atalho direto no menu (antes ficava escondido em Financeiro › Assinaturas › Página de vendas) · 18/12/2026 ---------- */
+AIC.trafego = '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
+SECOES.push(["trafego", "Anúncios Meta"]);
+MENU_NOME.trafego = "Anúncios Meta"; MENU_NOME.metricas = "Anúncios dentro do app";
+MENU.forEach(c => { if(c[0] === "Marketing" && !c[1].some(g => g[1] === "trafego")) c[1].unshift(["Anúncios Meta", "trafego", ["trafego"]]); });
+const montaMenuTrf = montaMenu; montaMenu = function(){ try{ if(PERM && !PERM.total && PERM.trafego == null){ const v = PERM.monetizacao || PERM.financeiro || PERM.metricas; if(v) PERM.trafego = "ver"; } }catch(e){} return montaMenuTrf.apply(this, arguments); };
+let TRF = "pagina";
+function vTrafego(){
+  $("adm-main").innerHTML = `<div class="head"><div><h1>Anúncios Meta</h1><p class="muted">Quem chegou pelos anúncios do Facebook e Instagram: visitas, play no vídeo e cliques em comprar, por campanha e anúncio. Ligar, pausar e quanto gastou ficam no Gerenciador de Anúncios.</p></div><a class="btn btn-line btn-sm" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=542569994498739" target="_blank" rel="noopener">Abrir Gerenciador da Meta</a></div>
+    <div class="chips scroll seg-sub">${[["pagina", "Visitas e cliques por anúncio"], ["paises", "Vendas"]].map(([k, n]) => `<button class="chip" data-trf="${k}" aria-pressed="${TRF === k}">${n}</button>`).join("")}</div><div id="mo-b"><div class="card">Carregando…</div></div>`;
+  $("adm-main").querySelectorAll("[data-trf]").forEach(b => b.onclick = () => { TRF = b.dataset.trf; vTrafego(); });
+  if(!SB2()) return $("mo-b").innerHTML = `<div class="card">Funciona no app oficial, com o banco conectado.</div>`;
+  (TRF === "paises" ? moPaises : moPagina)().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "pagina-metricas.sql"); });
+}
+VIEWS.trafego = vTrafego;

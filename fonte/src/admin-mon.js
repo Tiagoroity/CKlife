@@ -337,6 +337,14 @@ const pgBarras = (L, total, rot) => L.map(x => { const w = total ? Math.round(10
   return `<div style="display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px"><span>${rot(x)}</span>
     <div style="height:12px;border-radius:99px;background:var(--line,#e6e6e6);overflow:hidden"><div style="height:100%;width:${w}%;border-radius:99px;background:var(--acc,#3BAE74)"></div></div>
     <b class="num" style="text-align:right">${int(x.n)} <small class="muted">${w}%</small></b></div>`; }).join("");
+/* nomes das campanhas e anúncios da Meta (a página recebe só o número/ID pelos UTMs) */
+const NOMES_META = {
+  "120249831067920574": "V03 · VSL · Micaela", "120249831068070574": "Vídeo cozinha (Micaela)", "120249831068090574": "Vídeo parede (Micaela)",
+  "120249815479380574": "V02 · Micaela", "120249815479390574": "Imagem toalha branca", "120249815639180574": "Imagem toalha verde", "120249815716960574": "Vídeo frontal (Micaela)", "120249815804060574": "Vídeo de costas (Micaela)",
+  "120249814404530574": "V02 · Dez 2026", "120249814404540574": "Imagem treinos em casa", "120249814629660574": "Imagem 200 alunas", "120249814940290574": "Vídeo IMG_9505", "120249815297650574": "Vídeo IMG_9506",
+  "120249785442030574": "Paraguai · Validação 01", "120249785673980574": "EUA · Validação 01"
+};
+const nomeMeta = id => { if(!id) return id; const s = String(id); if(NOMES_META[s]) return NOMES_META[s]; return /^\d{10,}$/.test(s) ? "Nova (ID " + s.slice(-6) + ")" : s; };
 async function moPagina(){
   const fim = today(), ini = addD(fim, -(PG.dias - 1));
   const r = await sq(SB2().rpc("admin_pagina_metricas", { p_ini: ini, p_fim: fim, p_pagina: PG.pagina }));
@@ -356,7 +364,7 @@ async function moPagina(){
       <div class="card"><h3>Botões mais clicados</h3><p class="muted" style="font-size:13px">Visitas que tocaram em cada botão de compra.</p>${(r.botoes || []).length ? pgBarras((r.botoes || []).map(b => ({ n: b.n, b: b.botao })), V, x => esc(x.b || "—")) : `<p class="muted">Nenhum clique ainda.</p>`}</div>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(c.campanha)}${c.anuncio ? `<br><small class="muted">${esc(c.anuncio)}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
+      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(nomeMeta(c.campanha))}${c.anuncio ? `<br><small class="muted">${esc(nomeMeta(c.anuncio))}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
       <div class="card"><h3>Por dia</h3><div class="tbl"><table><thead><tr><th>Dia</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.dias || []).map(d => `<tr><td>${esc(String(d.dia).split("-").reverse().join("/"))}</td><td class="num">${int(d.visitas)}</td><td class="num">${int(d.plays)}</td><td class="num">${int(d.cliques)} <small class="muted">${pgPct(d.cliques, d.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
     </div>
     <p class="muted" style="font-size:12.5px">Medição anônima: sem nome, e-mail ou IP. "Clicaram em comprar" conta quem tocou num botão; a venda em si aparece em Vendas por país e na Kiwify.</p>`;

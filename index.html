@@ -15360,6 +15360,14 @@ const pgBarras = (L, total, rot) => L.map(x => { const w = total ? Math.round(10
   return `<div style="display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px"><span>${rot(x)}</span>
     <div style="height:12px;border-radius:99px;background:var(--line,#e6e6e6);overflow:hidden"><div style="height:100%;width:${w}%;border-radius:99px;background:var(--acc,#3BAE74)"></div></div>
     <b class="num" style="text-align:right">${int(x.n)} <small class="muted">${w}%</small></b></div>`; }).join("");
+/* nomes das campanhas e anúncios da Meta (a página recebe só o número/ID pelos UTMs) */
+const NOMES_META = {
+  "120249831067920574": "V03 · VSL · Micaela", "120249831068070574": "Vídeo cozinha (Micaela)", "120249831068090574": "Vídeo parede (Micaela)",
+  "120249815479380574": "V02 · Micaela", "120249815479390574": "Imagem toalha branca", "120249815639180574": "Imagem toalha verde", "120249815716960574": "Vídeo frontal (Micaela)", "120249815804060574": "Vídeo de costas (Micaela)",
+  "120249814404530574": "V02 · Dez 2026", "120249814404540574": "Imagem treinos em casa", "120249814629660574": "Imagem 200 alunas", "120249814940290574": "Vídeo IMG_9505", "120249815297650574": "Vídeo IMG_9506",
+  "120249785442030574": "Paraguai · Validação 01", "120249785673980574": "EUA · Validação 01"
+};
+const nomeMeta = id => { if(!id) return id; const s = String(id); if(NOMES_META[s]) return NOMES_META[s]; return /^\d{10,}$/.test(s) ? "Nova (ID " + s.slice(-6) + ")" : s; };
 async function moPagina(){
   const fim = today(), ini = addD(fim, -(PG.dias - 1));
   const r = await sq(SB2().rpc("admin_pagina_metricas", { p_ini: ini, p_fim: fim, p_pagina: PG.pagina }));
@@ -15379,7 +15387,7 @@ async function moPagina(){
       <div class="card"><h3>Botões mais clicados</h3><p class="muted" style="font-size:13px">Visitas que tocaram em cada botão de compra.</p>${(r.botoes || []).length ? pgBarras((r.botoes || []).map(b => ({ n: b.n, b: b.botao })), V, x => esc(x.b || "—")) : `<p class="muted">Nenhum clique ainda.</p>`}</div>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(c.campanha)}${c.anuncio ? `<br><small class="muted">${esc(c.anuncio)}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
+      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(nomeMeta(c.campanha))}${c.anuncio ? `<br><small class="muted">${esc(nomeMeta(c.anuncio))}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
       <div class="card"><h3>Por dia</h3><div class="tbl"><table><thead><tr><th>Dia</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.dias || []).map(d => `<tr><td>${esc(String(d.dia).split("-").reverse().join("/"))}</td><td class="num">${int(d.visitas)}</td><td class="num">${int(d.plays)}</td><td class="num">${int(d.cliques)} <small class="muted">${pgPct(d.cliques, d.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
     </div>
     <p class="muted" style="font-size:12.5px">Medição anônima: sem nome, e-mail ou IP. "Clicaram em comprar" conta quem tocou num botão; a venda em si aparece em Vendas por país e na Kiwify.</p>`;
@@ -15780,6 +15788,21 @@ function vDashboard(){
   if(SB2() && Date.now() - DASH_T > 60000){ DASH_T = Date.now(); SB2().rpc("admin_painel_resumo").then(r => { if(r.data){ DASH = r.data; if(SEC === "resumo") vDashboard(); } }, () => {}); }
 }
 VIEWS.resumo = comVendas(vDashboard);
+/* ---------- Anúncios Meta: atalho direto no menu (antes ficava escondido em Financeiro › Assinaturas › Página de vendas) · 18/12/2026 ---------- */
+AIC.trafego = '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
+SECOES.push(["trafego", "Anúncios Meta"]);
+MENU_NOME.trafego = "Anúncios Meta"; MENU_NOME.metricas = "Anúncios dentro do app";
+MENU.forEach(c => { if(c[0] === "Marketing" && !c[1].some(g => g[1] === "trafego")) c[1].unshift(["Anúncios Meta", "trafego", ["trafego"]]); });
+const montaMenuTrf = montaMenu; montaMenu = function(){ try{ if(PERM && !PERM.total && PERM.trafego == null){ const v = PERM.monetizacao || PERM.financeiro || PERM.metricas; if(v) PERM.trafego = "ver"; } }catch(e){} return montaMenuTrf.apply(this, arguments); };
+let TRF = "pagina";
+function vTrafego(){
+  $("adm-main").innerHTML = `<div class="head"><div><h1>Anúncios Meta</h1><p class="muted">Quem chegou pelos anúncios do Facebook e Instagram: visitas, play no vídeo e cliques em comprar, por campanha e anúncio. Ligar, pausar e quanto gastou ficam no Gerenciador de Anúncios.</p></div><a class="btn btn-line btn-sm" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=542569994498739" target="_blank" rel="noopener">Abrir Gerenciador da Meta</a></div>
+    <div class="chips scroll seg-sub">${[["pagina", "Visitas e cliques por anúncio"], ["paises", "Vendas"]].map(([k, n]) => `<button class="chip" data-trf="${k}" aria-pressed="${TRF === k}">${n}</button>`).join("")}</div><div id="mo-b"><div class="card">Carregando…</div></div>`;
+  $("adm-main").querySelectorAll("[data-trf]").forEach(b => b.onclick = () => { TRF = b.dataset.trf; vTrafego(); });
+  if(!SB2()) return $("mo-b").innerHTML = `<div class="card">Funciona no app oficial, com o banco conectado.</div>`;
+  (TRF === "paises" ? moPaises : moPagina)().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "pagina-metricas.sql"); });
+}
+VIEWS.trafego = vTrafego;
 
 /* ===================== Painel · MÓDULOS DO APP, PERMISSÕES DOS ADMINS e PRO GRÁTIS ===================== */
 AIC.modulos = '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>';
