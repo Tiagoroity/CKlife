@@ -292,9 +292,9 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{white-space:normal;text-align:center;line-height:1.2;padding:12px 24px}
 .btn.grande{min-height:58px;font-size:16.5px}
 .ctas .btn,.final .btn{width:min(100%,460px)}
-.v-tela.gira img{width:min(230px,60vw);animation:gira 7s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes gira{0%,100%{transform:perspective(900px) rotateY(-14deg) rotateX(4deg) translateY(0)}50%{transform:perspective(900px) rotateY(12deg) rotateX(-2deg) translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.v-tela.gira img{animation:none}}
+.v-tela.gira img{width:min(230px,60vw);transform:perspective(900px) rotateY(-18deg) scale(.92);opacity:.6;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
+.v-tela.gira.on img{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.v-tela.gira img{transform:none;opacity:1}}
 @media (max-width:980px){
  .v-virada .v-dupla>.palco{order:-1;margin:-10px auto 0}
  .v-virada .v-dupla>div:first-child{display:contents}
