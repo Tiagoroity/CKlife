@@ -29,6 +29,7 @@
 <meta name="twitter:title" content="CK Life · Treinos em casa + 200 receitas por R$ 47,99">
 <meta name="twitter:description" content="12 meses de CK Life PRO por R$ 47,99: treinos em casa, 200 receitas, Coach e comunidade só de mulheres.">
 <meta name="twitter:image" content="https://cklife.com.br/assets/og-ck-life.jpg">
+<link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
@@ -657,5 +658,10 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
 })();
 </script>
 <script src="/assets/medir.js" data-pagina="vsl" defer></script>
+<script id="ck-pre">/* pré-carrega o checkout: depois que a página carrega e a pessoa rola ou encosta num botão */
+(function(){let f=0;const pre=()=>{if(f)return;f=1;const l=document.createElement("link");l.rel="prefetch";const b=document.querySelector("a.checkout[href^='https://pay.kiwify']");l.href=b?b.href:"https://pay.kiwify.com.br/7O5Kris";l.as="document";document.head.appendChild(l);
+ ["https://assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};
+ const arma=()=>{addEventListener("scroll",pre,{once:true,passive:true});addEventListener("pointerdown",pre,{once:true});addEventListener("touchstart",pre,{once:true,passive:true});document.addEventListener("mouseover",e=>{if(e.target.closest&&e.target.closest(".compra,.checkout"))pre()});setTimeout(pre,6000)};
+ if(document.readyState==="complete")arma();else addEventListener("load",arma);})();</script>
 </body>
 </html>
