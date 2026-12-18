@@ -2,6 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script id="ck-teste">/* modo teste: abra qualquer página com ?teste=1 (desliga com ?teste=0). Nesse aparelho o Pixel e a medição não disparam. */
+(function(){try{var t=new URLSearchParams(location.search).get("teste");if(t==="1")localStorage.setItem("ck_teste","1");if(t==="0")localStorage.removeItem("ck_teste");window.CK_TESTE=localStorage.getItem("ck_teste")==="1";}catch(e){}
+if(!window.CK_TESTE)return;document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="MODO TESTE · não conta no Pixel";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99999;background:#c0392b;color:#fff;font:700 11px/1 sans-serif;padding:6px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="app.cklife.com.br"]');if(a){try{var u=new URL(a.href);u.searchParams.set("teste","1");a.href=u.toString()}catch(_){}}},true)})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CK Life · Dessa vez você não vai estar sozinha</title>
 <meta name="description" content="CK Life PRO por 1 ano: treinos em casa, 200 receitas com foto, Coach todos os dias e comunidade só de mulheres. R$ 47,99 por 12 meses de acesso, pagamento único.">
@@ -558,7 +563,7 @@ const atualizaLinks = () => { $$(".cta").forEach(a => a.href = linkApp("/", true
 atualizaLinks();
 /* ===== Pixel só com consentimento (LGPD) ===== */
 const CK = "ck_cookies";
-function pixel(){ if(window.fbq) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); fbq('track', 'PageView'); }
+function pixel(){ if(window.fbq || window.CK_TESTE) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); fbq('track', 'PageView'); }
 const ev = (n, d) => { try{ window.fbq && fbq('track', n, d || {}, { eventID: n + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) }); }catch(e){} };
 let ck = null; try{ ck = localStorage.getItem(CK); }catch(e){}
 /* pixel liga na entrada (interesse legitimo, com aviso e opcao de recusa); quem recusou nao e medido */
@@ -657,7 +662,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   if(document.readyState==="complete") carrega(); else addEventListener("load",carrega);
 })();
 </script>
-<script src="/assets/medir.js" data-pagina="vsl" defer></script>
+<script src="/assets/medir.js?v=2" data-pagina="vsl" defer></script>
 <script id="ck-pre">/* pré-carrega o checkout: depois que a página carrega e a pessoa rola ou encosta num botão */
 (function(){let f=0;const pre=()=>{if(f)return;f=1;const l=document.createElement("link");l.rel="prefetch";const b=document.querySelector("a.checkout[href^='https://pay.kiwify']");l.href=b?b.href:"https://pay.kiwify.com.br/7O5Kris";l.as="document";document.head.appendChild(l);
  ["https://assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};

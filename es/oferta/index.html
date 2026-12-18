@@ -2,6 +2,11 @@
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
+<script id="ck-teste">/* modo teste: abra qualquer página com ?teste=1 (desliga com ?teste=0). Nesse aparelho o Pixel e a medição não disparam. */
+(function(){try{var t=new URLSearchParams(location.search).get("teste");if(t==="1")localStorage.setItem("ck_teste","1");if(t==="0")localStorage.removeItem("ck_teste");window.CK_TESTE=localStorage.getItem("ck_teste")==="1";}catch(e){}
+if(!window.CK_TESTE)return;document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="MODO TESTE · não conta no Pixel";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99999;background:#c0392b;color:#fff;font:700 11px/1 sans-serif;padding:6px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="app.cklife.com.br"]');if(a){try{var u=new URL(a.href);u.searchParams.set("teste","1");a.href=u.toString()}catch(_){}}},true)})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CK Life · Tu rutina saludable por 0,08 € al día</title>
 <meta name="description" content="CK Life PRO durante 1 año: entrenamientos en casa, 200 recetas con foto, Coach todos los días y comunidad solo de mujeres. 29,99 € al año, unos 0,08 € al día.">
@@ -365,7 +370,7 @@ const atualizaLinks = () => { $$(".cta").forEach(a => a.href = linkApp("/", true
 atualizaLinks();
 /* ===== Pixel só com consentimento (LGPD) ===== */
 const CK = "ck_cookies";
-function pixel(){ if(window.fbq) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); fbq('track', 'PageView'); }
+function pixel(){ if(window.fbq || window.CK_TESTE) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); fbq('track', 'PageView'); }
 const ev = (n, d) => { try{ window.fbq && fbq('track', n, d || {}); }catch(e){} };
 let ck = null; try{ ck = localStorage.getItem(CK); }catch(e){}
 if(ck === "sim") pixel(); else if(ck !== "nao") setTimeout(() => $("#cookies").classList.add("on"), 1800);

@@ -2,6 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script id="ck-teste">/* modo teste: abra qualquer página com ?teste=1 (desliga com ?teste=0). Nesse aparelho o Pixel e a medição não disparam. */
+(function(){try{var t=new URLSearchParams(location.search).get("teste");if(t==="1")localStorage.setItem("ck_teste","1");if(t==="0")localStorage.removeItem("ck_teste");window.CK_TESTE=localStorage.getItem("ck_teste")==="1";}catch(e){}
+if(!window.CK_TESTE)return;document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="MODO TESTE · não conta no Pixel";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99999;background:#c0392b;color:#fff;font:700 11px/1 sans-serif;padding:6px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="app.cklife.com.br"]');if(a){try{var u=new URL(a.href);u.searchParams.set("teste","1");a.href=u.toString()}catch(_){}}},true)})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CK 21 Dias Juntas · Desafio de treino em casa para mulheres</title>
 <meta name="description" content="21 dias de treino em casa, em turma, com a Micaela. Todas começam juntas. Normal, Hard ou Supreme. Plano B de 10 minutos. Grátis no CK Life.">
@@ -84,7 +89,7 @@ const ckEscolha = () => { try{ const v = localStorage.getItem("ck_cookies"); ret
 /* link do app: leva as utm (anúncio ou convite de amiga), a escolha de cookies e abre direto a página do desafio */
 function link(){ const u = new URL(APP + "/"); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); u.searchParams.set("d21", "conhecer"); if(!u.searchParams.get("utm_campaign")) u.searchParams.set("utm_campaign", "desafio21"); if(!u.searchParams.get("utm_source")) u.searchParams.set("utm_source", "site"); const c = ckEscolha(); if(c) u.searchParams.set("ck", c); return u.toString(); }
 const poeLink = () => $("#cta").href = link(); poeLink();
-function pixel(){ if(window.fbq) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'CK 21 Dias Juntas' }); }
+function pixel(){ if(window.fbq || window.CK_TESTE) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'CK 21 Dias Juntas' }); }
 let ck = null; try{ ck = localStorage.getItem("ck_cookies"); }catch(e){}
 if(ck === "sim") pixel(); else if(ck !== "nao") setTimeout(() => $("#cookies").classList.add("on"), 1500);
 $("#ck-sim").onclick = () => { try{ localStorage.setItem("ck_cookies", "sim"); }catch(e){} $("#cookies").classList.remove("on"); pixel(); poeLink(); };

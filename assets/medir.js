@@ -1,6 +1,7 @@
 /* CK Life · medição anônima das páginas de venda (sem nome, e-mail ou IP; só um código aleatório por visita).
    Guarda: abriu a página, quanto rolou, quanto tempo ficou, quais botões tocou e quanto do vídeo assistiu. */
 (function(){
+  try{ if(localStorage.getItem("ck_teste") === "1") return; }catch(e){}   /* modo teste: não mede */
   var SUPA = "https://psxmyiudtuozasbqzvnu.supabase.co", ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzeG15aXVkdHVvemFzYnF6dm51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MDcxOTEsImV4cCI6MjEwODI4MzE5MX0.-uSUzK80Eh43YJzjLGh_yUN4tsw7DtejWiHqzQefPv8";
   var PAG = (document.currentScript && document.currentScript.dataset.pagina) || "pagina", fila = [], vistos = {};
   var ses; try{ ses = sessionStorage.getItem("ck_ses"); if(!ses){ ses = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); sessionStorage.setItem("ck_ses", ses); } }catch(e){ ses = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
