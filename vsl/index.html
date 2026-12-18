@@ -325,6 +325,10 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width:560px){.v-eb{font-size:clamp(8.4px,2.45vw,11px);letter-spacing:.03em;padding:6px 10px;gap:6px}}
 .v-hero h1{font-size:clamp(34px,10vw,64px);line-height:1.02;max-width:11em;letter-spacing:-.03em}
 .v-hero h1 em{display:inline;color:var(--champ)}
+/* titulo em 2 linhas fixas, que cabem em qualquer celular */
+.v-hero h1{max-width:none;font-size:min(64px,calc((100vw - 36px) / 12.6))}.v-hero h1 .l{display:block;white-space:nowrap}
+.v-hero .v-sub2{white-space:nowrap;font-size:min(24px,calc((100vw - 36px) / 19.2))}
+.v-dica{white-space:nowrap;max-width:calc(100vw - 24px);font-size:min(13.5px,calc((100vw - 64px) / 27));padding:7px 12px;gap:7px}
 .v-sub2{margin:10px auto 0;font-size:clamp(18px,5vw,24px);font-weight:700;color:#F4EEDF;font-family:var(--disp)}
 .vsl .vsl-som{z-index:3;white-space:nowrap}
 .vsl iframe{pointer-events:none}
@@ -384,9 +388,9 @@ try{if(window.CK_TESTE)localStorage.removeItem("ck_vsl_livre");if(!/[?&]livre=1/
 <!-- 1. ABERTURA + VSL -->
 <section class="v-hero"><div class="wrap">
   <span class="eyebrow v-eb"><i></i>Para a mulher que vive prometendo que vai começar</span>
-  <h1>Você já se prometeu <em>emagrecer</em> quantas vezes?</h1>
+  <h1><span class="l">Você já se prometeu</span> <span class="l"><em>emagrecer</em> quantas vezes?</span></h1>
   <p class="v-sub2">Dessa vez, você não vai estar sozinha.</p>
-  <p class="v-dica"><span class="pulso"></span>Aperte o play: pode ser seu último recomeço, 2027 é nosso.</p>
+  <p class="v-dica"><span class="pulso"></span><span>Aperte o play: pode ser seu último recomeço, 2027 é nosso.</span></p>
   <div class="vsl" id="vsl">
     <video id="vsl-v" src="/vsl/video/vsl.mp4?v=2" poster="/vsl/img/vsl-capa.jpg?v=2" muted autoplay playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
     <button class="vsl-play fora" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
