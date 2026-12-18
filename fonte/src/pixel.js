@@ -4,7 +4,9 @@
    SubmitApplication + EntrouNoDesafio (tocou em Quero participar no CK 21 Dias Juntas).
    Nenhum dado de saúde, ciclo, peso ou e-mail é enviado. */
 const PX_ID = "1874194974017339", PX_K = "ck_cookies";
-const pxModoAdm = () => /#admin|\/admin/.test(location.href);
+try{ const t = new URL(location.href).searchParams.get("teste"); if(t === "1") localStorage.setItem("ck_teste", "1"); if(t === "0") localStorage.removeItem("ck_teste"); }catch(e){}
+const pxTeste = () => { try{ return localStorage.getItem("ck_teste") === "1"; }catch(e){ return false; } };   /* modo teste: Pixel desligado nesse aparelho */
+const pxModoAdm = () => /#admin|\/admin/.test(location.href) || pxTeste();
 let PX_FILA = [];
 function pxCarrega(){ if(window.fbq || pxModoAdm()) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PX_ID); fbq('track', 'PageView'); PX_FILA.forEach(([t, n, d]) => fbq(t, n, d || {})); PX_FILA = []; }
