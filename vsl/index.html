@@ -302,6 +302,19 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .sec-h{margin-bottom:18px}
  .final h2{font-size:28px}.final{padding-block:56px}.final .garante{font-size:13.5px}
 }
+
+/* ===== VSL v3: hierarquia da primeira tela ===== */
+.v-kicker{margin:0 auto 6px;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.v-hero h1{font-size:clamp(30px,8.4vw,58px);line-height:1.04;max-width:12em}
+.v-hero h1 em{display:block;color:var(--champ)}
+.v-dica{display:inline-flex;align-items:center;gap:8px;margin:14px auto 12px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13.5px;font-weight:600;color:#DCE7E0}
+.pulso{width:8px;height:8px;border-radius:50%;background:#E10600;box-shadow:0 0 0 0 rgba(225,6,0,.6);animation:bip 1.6s infinite;flex:none}
+@keyframes bip{70%{box-shadow:0 0 0 8px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}
+.v-confia{display:grid;grid-template-columns:repeat(3,1fr);margin:14px auto 0;max-width:460px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
+.v-confia div{padding:10px 6px;display:flex;flex-direction:column;gap:2px}
+.v-confia div+div{border-left:1px solid var(--line)}
+.v-confia b{font-size:14px;color:var(--ink);white-space:nowrap}.v-confia b s{color:var(--muted);font-weight:500;font-size:12px}
+.v-confia small{font-size:11.5px;color:var(--muted)}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
@@ -317,15 +330,19 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <main id="topo">
 <!-- 1. ABERTURA + VSL -->
 <section class="v-hero"><div class="wrap">
-  <h1>Você já se prometeu isso <em>tantas vezes.</em><br>Dessa vez, você não vai estar sozinha.</h1>
-  <p class="v-sub">Aperte o play e veja até o fim. Pode ser o último recomeço da sua vida.</p>
+  <p class="v-kicker">Você já se prometeu isso tantas vezes.</p>
+  <h1>Dessa vez, você <em>não vai estar sozinha.</em></h1>
+  <p class="v-dica"><span class="pulso"></span>Aperte o play: pode ser seu último recomeço.</p>
   <div class="vsl" id="vsl" data-yt="YE7VzlLtp-4">
     <img src="https://i.ytimg.com/vi/YE7VzlLtp-4/hqdefault.jpg" alt="Assista ao vídeo" fetchpriority="high">
     <button class="vsl-play" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
   </div>
   <div class="ctas c"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
-  <p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
-  <p class="v-preco">12 meses de acesso por <s>R$ 239,88</s> <b>R$ 47,99</b> · pagamento único, sem mensalidade</p>
+  <div class="v-confia">
+    <div><b>🛡️ 7 dias</b><small>de garantia</small></div>
+    <div><b>💚 +230</b><small>mulheres no app</small></div>
+    <div><b><s>R$ 239</s> R$ 47,99</b><small>12 meses, à vista</small></div>
+  </div>
 </div></section>
 
 <!-- 2. DOR -->
@@ -595,14 +612,18 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const t0 = performance.now(), passo = innerWidth < 981 ? 60 : 0; let ult = -1e3; (function q(){ const ag = performance.now(); if(!document.hidden && ag - ult >= passo){ ult = ag; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (performance.now() - t0) / 1000); gl.uniform1f(uS, Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(q); })();
 })();
 
-/* ===== VSL: capa do YouTube; o player só carrega no toque (página leve) ===== */
-(function(){ const box=$("#vsl"); if(!box) return; let foi=false;
-  const abre=()=>{ if(foi) return; foi=true; const f=document.createElement("iframe");
-    f.src="https://www.youtube-nocookie.com/embed/"+box.dataset.yt+"?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title="Vídeo CK Life";
-    box.innerHTML=""; box.appendChild(f); ev("ViewContent",{content_name:"VSL play"}); };
+/* ===== VSL: capa do YouTube; o player só carrega no toque (página leve) e mede quanto foi assistido ===== */
+(function(){ const box=$("#vsl"); if(!box) return; let foi=false, pl=null;
+  const cria=()=>{ const d=document.createElement("div"); box.innerHTML=""; box.appendChild(d);
+    pl=new YT.Player(d,{ videoId:box.dataset.yt, host:"https://www.youtube-nocookie.com", playerVars:{ autoplay:1, rel:0, modestbranding:1, playsinline:1 },
+      events:{ onReady:e=>e.target.playVideo() } });
+    setInterval(()=>{ try{ if(pl && pl.getPlayerState && pl.getPlayerState()===1 && window.ckMedir) ckMedir.video(pl.getCurrentTime(), pl.getDuration()); }catch(e){} },1000); };
+  const abre=()=>{ if(foi) return; foi=true; ev("ViewContent",{content_name:"VSL play"});
+    if(window.YT && YT.Player) return cria(); window.onYouTubeIframeAPIReady=cria;
+    const t=document.createElement("script"); t.src="https://www.youtube.com/iframe_api"; document.head.appendChild(t); };
   box.addEventListener("click",abre);
 })();
 </script>
+<script src="/assets/medir.js" data-pagina="vsl" defer></script>
 </body>
 </html>

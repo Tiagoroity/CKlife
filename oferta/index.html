@@ -452,5 +452,6 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const t0 = performance.now(), passo = innerWidth < 981 ? 60 : 0; let ult = -1e3; (function q(){ const ag = performance.now(); if(!document.hidden && ag - ult >= passo){ ult = ag; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (performance.now() - t0) / 1000); gl.uniform1f(uS, Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(q); })();
 })();
 </script>
+<script src="/assets/medir.js" data-pagina="oferta" defer></script>
 </body>
 </html>
