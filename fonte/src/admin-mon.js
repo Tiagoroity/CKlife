@@ -5,7 +5,7 @@ AIC.verificacoes = '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9
 SECOES.push(["monetizacao", "Monetização"], ["verificacoes", "Verificações"]);
 GRUPOS.splice(1, 0, ["Monetização", ["monetizacao"]]);
 GRUPOS.forEach(g => { if(g[0] === "Social e moderação" && !g[1].includes("verificacoes")) g[1].push("verificacoes"); });
-const MON_SUB = [["geral","Visão geral"],["planos","Planos"],["assinaturas","Assinaturas"],["trials","Trials"],["ofertas","Ofertas"],["recursos","Recursos Free/Pro"],["receitas","Receitas Free/Pro"],["paises","Vendas por país"],["webhooks","Pagamentos/Webhooks"],["config","Configurações"]];
+const MON_SUB = [["geral","Visão geral"],["planos","Planos"],["assinaturas","Assinaturas"],["trials","Trials"],["ofertas","Ofertas"],["recursos","Recursos Free/Pro"],["receitas","Receitas Free/Pro"],["paises","Vendas por país"],["pagina","Página de vendas"],["webhooks","Pagamentos/Webhooks"],["config","Configurações"]];
 let MONA = "geral";
 const ST_ASS = { trialing: "Teste", active: "Ativa", past_due: "Pagamento pendente", grace_period: "Carência", canceled: "Cancelada (até o fim)", expired: "Expirada", refunded: "Reembolsada", chargeback: "Chargeback" };
 const PROV = { trial: "Teste", kiwify: "Kiwify", apple: "Apple", google: "Google", manual: "Manual", promocao: "Promoção", legado: "Legado" };
@@ -15,7 +15,7 @@ function vMonetizacao(){
     <div class="chips scroll seg-sub">${MON_SUB.map(([k, n]) => `<button class="chip" data-mo="${k}" aria-pressed="${MONA === k}">${n}</button>`).join("")}</div><div id="mo-b"><div class="card">Carregando…</div></div>`;
   $("adm-main").querySelectorAll("[data-mo]").forEach(b => b.onclick = () => { MONA = b.dataset.mo; vMonetizacao(); });
   if(!SB2()) return $("mo-b").innerHTML = `<div class="card">Funciona no app oficial, com o banco conectado.</div>`;
-  ({ geral: moGeral, planos: moPlanos, assinaturas: moAssin, trials: moTrials, ofertas: moOfertas, recursos: moRecursos, receitas: moReceitas, paises: moPaises, webhooks: moWebhooks, config: moConfig })[MONA]().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "monetizacao.sql"); });
+  ({ geral: moGeral, planos: moPlanos, assinaturas: moAssin, trials: moTrials, ofertas: moOfertas, recursos: moRecursos, receitas: moReceitas, paises: moPaises, pagina: moPagina, webhooks: moWebhooks, config: moConfig })[MONA]().catch(e => { const b = $("mo-b"); if(b) b.innerHTML = semBanco(e).replace("seguranca.sql", "monetizacao.sql"); });
 }
 const MB = () => $("mo-b");
 async function moGeral(){
@@ -326,3 +326,41 @@ function blocoVendas(){
 }
 VIEWS.resumo = comVendas(VIEWS.resumo); VIEWS.alunos = comVendas(VIEWS.alunos); VIEWS.financeiro = comVendas(VIEWS.financeiro);
 VIEWS.monetizacao = vMonetizacao; VIEWS.verificacoes = vVerificacoes; VIEWS.exercicios = vExerciciosVoz; VIEWS.cidades = vCidadesIBGE;
+
+/* ---------- Página de vendas (cklife.com.br/vsl e /oferta) · 18/12/2026 ----------
+   Medição anônima feita pela própria página (assets/medir.js do site): visitas, play e quanto do vídeo,
+   rolagem, tempo e botões. Uma visita = um código aleatório por aba aberta. Banco: sql/pagina-metricas.sql */
+let PG = { dias: 1, pagina: "vsl" };
+const pgPct = (n, d) => d ? Math.round(100 * n / d) + "%" : "—";
+const pgMin = s => { s = Math.round(s || 0); return s >= 60 ? Math.floor(s / 60) + "min " + String(s % 60).padStart(2, "0") + "s" : s + "s"; };
+const pgBarras = (L, total, rot) => L.map(x => { const w = total ? Math.round(100 * x.n / total) : 0;
+  return `<div style="display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px"><span>${rot(x)}</span>
+    <div style="height:12px;border-radius:99px;background:var(--line,#e6e6e6);overflow:hidden"><div style="height:100%;width:${w}%;border-radius:99px;background:var(--acc,#3BAE74)"></div></div>
+    <b class="num" style="text-align:right">${int(x.n)} <small class="muted">${w}%</small></b></div>`; }).join("");
+async function moPagina(){
+  const fim = today(), ini = addD(fim, -(PG.dias - 1));
+  const r = await sq(SB2().rpc("admin_pagina_metricas", { p_ini: ini, p_fim: fim, p_pagina: PG.pagina }));
+  if(!r) return MB().innerHTML = `<div class="card">Seu acesso não inclui Monetização.</div>`;
+  const V = +r.visitas || 0, P = +r.plays || 0, dur = +r.duracao || 0;
+  const filtros = `<div class="toolbar">${[["vsl", "Página VSL"], ["oferta", "Página /oferta"]].map(([k, n]) => `<button class="chip" data-pgp="${k}" aria-pressed="${PG.pagina === k}">${n}</button>`).join("")}
+    <span style="width:12px"></span>${[[1, "Hoje"], [2, "Ontem e hoje"], [7, "7 dias"], [30, "30 dias"]].map(([d, n]) => `<button class="chip" data-pgd="${d}" aria-pressed="${PG.dias === d}">${n}</button>`).join("")}</div>`;
+  if(!V){ MB().innerHTML = filtros + `<div class="card"><h3>Nenhuma visita medida nesse período</h3><p class="muted">A medição começa a contar a partir da primeira visita depois que o arquivo pagina-metricas.sql foi rodado no banco.</p></div>`; return liga(); }
+  MB().innerHTML = filtros + `
+    <div class="grid g4">${kpi("Visitas", int(V), `${pgPct(r.celular, V)} no celular`, "metricas", 1)}${kpi("Deram play no vídeo", int(P), `${pgPct(P, V)} das visitas`)}${kpi("Clicaram em comprar", int(r.cliques), `${pgPct(r.cliques, V)} das visitas`)}${kpi("Tempo médio na página", pgMin(r.tempo_medio), "com a aba aberta")}</div>
+    <div class="grid g2">
+      <div class="card"><h3>Vídeo: até onde assistem</h3><p class="muted" style="font-size:13px">De quem deu play (${int(P)}). ${dur ? `Vídeo de ${pgMin(dur)}.` : ""}</p>${P ? pgBarras(r.video || [], P, x => `${x.p}%${dur ? ` · ${pgMin(dur * x.p / 100)}` : ""}`) : `<p class="muted">Ninguém deu play ainda.</p>`}</div>
+      <div class="card"><h3>Até onde rolam a página</h3><p class="muted" style="font-size:13px">De todas as visitas (${int(V)}).</p>${pgBarras(r.scroll || [], V, x => `${x.p}% da página`)}</div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Quanto tempo ficam</h3><p class="muted" style="font-size:13px">Visitas que ficaram pelo menos esse tempo.</p>${pgBarras(r.tempo || [], V, x => pgMin(x.s))}</div>
+      <div class="card"><h3>Botões mais clicados</h3><p class="muted" style="font-size:13px">Visitas que tocaram em cada botão de compra.</p>${(r.botoes || []).length ? pgBarras((r.botoes || []).map(b => ({ n: b.n, b: b.botao })), V, x => esc(x.b || "—")) : `<p class="muted">Nenhum clique ainda.</p>`}</div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(c.campanha)}${c.anuncio ? `<br><small class="muted">${esc(c.anuncio)}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
+      <div class="card"><h3>Por dia</h3><div class="tbl"><table><thead><tr><th>Dia</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.dias || []).map(d => `<tr><td>${esc(String(d.dia).split("-").reverse().join("/"))}</td><td class="num">${int(d.visitas)}</td><td class="num">${int(d.plays)}</td><td class="num">${int(d.cliques)} <small class="muted">${pgPct(d.cliques, d.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
+    </div>
+    <p class="muted" style="font-size:12.5px">Medição anônima: sem nome, e-mail ou IP. "Clicaram em comprar" conta quem tocou num botão; a venda em si aparece em Vendas por país e na Kiwify.</p>`;
+  liga();
+  function liga(){ MB().querySelectorAll("[data-pgp]").forEach(b => b.onclick = () => { PG.pagina = b.dataset.pgp; moPagina(); });
+    MB().querySelectorAll("[data-pgd]").forEach(b => b.onclick = () => { PG.dias = +b.dataset.pgd; moPagina(); }); }
+}
