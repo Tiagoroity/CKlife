@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="12 meses de CK Life PRO por R$ 47,99: treinos em casa, 200 receitas, Coach e comunidade só de mulheres.">
 <meta name="twitter:image" content="https://cklife.com.br/assets/og-ck-life.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/vsl/video/capa.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"CK Life PRO · 1 ano","url":"https://cklife.com.br/oferta/","offers":{"@type":"Offer","price":"47.99","priceCurrency":"BRL"}}</script>
 <style>
@@ -271,6 +271,37 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .v-garantia h3{font-size:22px;margin-bottom:6px}.v-garantia p{margin:0;color:#DCE7E0;font-size:15.5px}
 @media (max-width:980px){.v-dupla{grid-template-columns:1fr;gap:28px}.v-dupla.inv>figure{order:2}.v-dupla .sec-h{text-align:left}}
 @media (max-width:560px){.v-hero{padding-top:84px}.vs{grid-template-columns:1fr}.v-garantia{flex-direction:column;text-align:center}.sec{padding-block:56px}}
+
+/* ===== VSL v2: primeira dobra, YouTube 16:9, botões ===== */
+.v-hero{padding:76px 0 26px}
+.v-hero h1{font-size:clamp(27px,7.2vw,56px);line-height:1.08;margin:0 auto}
+.v-sub{margin:10px auto 14px;font-size:15.5px;line-height:1.4}
+.vsl{width:min(100%,860px);aspect-ratio:16/9;border-radius:16px;margin:0 auto 14px;cursor:pointer}
+.vsl img{width:100%;height:100%;object-fit:cover}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-play{position:absolute;inset:0;margin:auto;width:76px;height:54px;border:0;border-radius:16px;background:#E10600;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulsa2 1.6s ease-in-out infinite}
+.vsl-play span{display:block;margin:auto;width:0;height:0;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;transform:translateX(3px)}
+@keyframes pulsa2{50%{transform:scale(1.08)}}
+.v-hero .garante{margin-top:8px}.v-hero .v-preco{margin-top:4px}
+.btn{white-space:normal;text-align:center;line-height:1.2;padding:12px 24px}
+.btn.grande{min-height:58px;font-size:16.5px}
+.ctas .btn,.final .btn{width:min(100%,460px)}
+.v-tela.gira img{width:min(230px,60vw);animation:gira 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes gira{0%,100%{transform:perspective(900px) rotateY(-14deg) rotateX(4deg) translateY(0)}50%{transform:perspective(900px) rotateY(12deg) rotateX(-2deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.v-tela.gira img{animation:none}}
+@media (max-width:980px){
+ .v-virada .v-dupla>.palco{order:-1;margin:-10px auto 0}
+ .v-virada .v-dupla>div:first-child{display:contents}
+ .v-virada .sec-h{order:-2}
+ .v-virada .v-dupla{gap:12px}.v-virada p{margin:0}.v-lista{margin:4px 0 14px}
+ .v-virada .palco{height:470px}.v-virada .celular{scale:.8}
+}
+@media (max-width:560px){
+ .sec{padding-block:44px}
+ .v-hero{padding-top:70px}
+ .sec-h{margin-bottom:18px}
+ .final h2{font-size:28px}.final{padding-block:56px}.final .garante{font-size:13.5px}
+}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
@@ -286,16 +317,15 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <main id="topo">
 <!-- 1. ABERTURA + VSL -->
 <section class="v-hero"><div class="wrap">
-  <span class="eyebrow rv"><i></i>Para a mulher que vive prometendo que vai começar</span>
-  <h1 class="rv d1">Você já se prometeu isso <em>tantas vezes.</em><br>Dessa vez, você não vai estar sozinha.</h1>
-  <p class="v-sub rv d2">Aperte o play e veja até o fim. Pode ser o último recomeço da sua vida.</p>
-  <div class="vsl rv d2" id="vsl">
-    <video id="vsl-v" src="/vsl/video/vsl.mp4" poster="/vsl/video/capa.jpg" playsinline muted autoplay loop preload="metadata"></video>
-    <button class="vsl-som" id="vsl-som" type="button"><span>🔊</span>Toque para ouvir</button>
+  <h1>Você já se prometeu isso <em>tantas vezes.</em><br>Dessa vez, você não vai estar sozinha.</h1>
+  <p class="v-sub">Aperte o play e veja até o fim. Pode ser o último recomeço da sua vida.</p>
+  <div class="vsl" id="vsl" data-yt="YE7VzlLtp-4">
+    <img src="https://i.ytimg.com/vi/YE7VzlLtp-4/hqdefault.jpg" alt="Assista ao vídeo" fetchpriority="high">
+    <button class="vsl-play" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
   </div>
-  <div class="ctas c rv d3"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
+  <div class="ctas c"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
   <p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
-  <p class="v-preco rv">12 meses de acesso por <s>R$ 239,88</s> <b>R$ 47,99</b> · pagamento único, sem mensalidade</p>
+  <p class="v-preco">12 meses de acesso por <s>R$ 239,88</s> <b>R$ 47,99</b> · pagamento único, sem mensalidade</p>
 </div></section>
 
 <!-- 2. DOR -->
@@ -310,7 +340,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <li>Olha no espelho e pensa: <i>“eu já fui mais eu”</i>.</li>
   </ul>
   <div class="verdade rv"><b>O problema nunca foi você.</b> Foi tentar sozinha, sem um plano, sem ninguém do seu lado nos dias em que a vontade some.</div>
-  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-dor">EU NÃO QUERO MAIS RECOMEÇAR SOZINHA →</a></div>
+  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-dor">NÃO QUERO MAIS ESTAR SOZINHA →</a></div>
   <p class="garante">🛡️ 7 dias de garantia · 💚 Mais de 230 mulheres já estão no CK Life</p>
 </div></section>
 
@@ -318,8 +348,8 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <section class="sec v-virada"><div class="wrap">
   <div class="v-dupla">
     <div>
-      <div class="sec-h rv"><span class="eb">A virada</span><h2>Um app que pensa na sua rotina <span class="ouro">por você.</span></h2></div>
-      <p class="rv">Você abre o CK Life e ele já sabe o que você faz hoje: o treino, o que comer, quanta água beber. Sem academia, sem equipamento, sem precisar pensar.</p>
+      <div class="sec-h rv"><span class="eb">A virada</span><h2>Um app que <span class="ouro">pensa em você.</span></h2></div>
+      <p class="rv">Você abre e ele já diz o que fazer hoje: o treino, o que comer, quanta água beber. Sem academia e sem equipamento.</p>
       <ul class="v-lista rv">
         <li><b>Treino de 5 a 45 minutos em casa,</b> guiado por voz do começo ao fim.</li>
         <li><b>Cardápio do dia pela sua meta,</b> com 200 receitas com foto.</li>
@@ -344,7 +374,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <!-- 4. DIAS DIFÍCEIS -->
 <section class="sec v-dificil"><div class="wrap">
   <div class="v-dupla inv">
-    <figure class="v-tela rv"><img src="/oferta/img/app-dificil.webp" alt="Tela Hoje tá difícil? do CK Life" loading="lazy"></figure>
+    <figure class="v-tela gira rv"><img src="/oferta/img/app-dificil.webp" alt="Tela Hoje tá difícil? do CK Life" loading="lazy"></figure>
     <div>
       <div class="sec-h rv"><span class="eb">Os dias sem vontade</span><h2>Todo app funciona quando você está animada. <span class="ouro">O CK Life foi feito pros outros dias.</span></h2></div>
       <p class="rv">Acordou cansada? Toque em <b>“Hoje tá difícil?”</b> e o app troca o treino por uma versão curta, possível pra hoje. Não é tudo ou nada. É não desistir de você.</p>
@@ -362,10 +392,10 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <div class="sec-h rv"><span class="eb">Você não está sozinha</span><h2>Aqui ninguém te julga. <span class="ouro">Todo mundo te entende.</span></h2></div>
       <p class="rv">Uma comunidade só de mulheres, dentro do app. Gente que também tem filho, trabalho, pouco tempo e um dia ruim de vez em quando. Você posta seu treino, recebe apoio e apoia quem está começando.</p>
       <p class="rv">E tem os <b>desafios em turma</b>: todo mundo começa no mesmo dia e uma puxa a outra.</p>
-      <div class="ctas rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-comu">QUERO ENTRAR PRA COMUNIDADE →</a></div>
+      <div class="ctas rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-comu">QUERO ENTRAR PRA TURMA →</a></div>
       <p class="garante esq">💚 Mais de 230 mulheres já se cadastraram no CK Life</p>
     </div>
-    <figure class="v-tela rv"><img src="/oferta/img/app-comunidade.webp" alt="Comunidade do CK Life" loading="lazy"></figure>
+    <figure class="v-tela gira rv"><img src="/oferta/img/app-comunidade.webp" alt="Comunidade do CK Life" loading="lazy"></figure>
   </div>
 </div></section>
 
@@ -394,7 +424,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="vs-col nao"><h3>Sozinha</h3><ul><li>Não sabe por onde começar</li><li>Treino solto da internet</li><li>Dieta que ninguém aguenta</li><li>Um dia ruim e você larga tudo</li><li>Ninguém percebe quando você some</li></ul></div>
     <div class="vs-col sim"><h3>Com o CK Life</h3><ul><li>O app diz o que fazer hoje</li><li>Plano do ano pelo seu nível e tempo</li><li>Cardápio com comida de verdade</li><li>“Hoje tá difícil?” e você segue</li><li>Coach e comunidade do seu lado</li></ul></div>
   </div>
-  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-vs">EU ESCOLHO NÃO ESTAR SOZINHA →</a></div>
+  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-vs">EU QUERO COM O CK LIFE →</a></div>
   <p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta</p>
 </div></section>
 
@@ -443,7 +473,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <details><summary>Vocês prometem que eu vou emagrecer?</summary><p>Não prometemos resultado mágico. A gente entrega o plano, a rotina e as pessoas do seu lado pra você manter a constância. A constância é sua, e a gente segura sua mão.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias. Pediu dentro do prazo, recebe o valor de volta. Suporte: suporte@cklife.com.br</p></details>
   </div>
-  <div class="ctas c rv" style="margin-top:22px"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-faq">TIREI MINHAS DÚVIDAS, QUERO ENTRAR →</a></div>
+  <div class="ctas c rv" style="margin-top:22px"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-faq">QUERO ENTRAR AGORA →</a></div>
 </div></section>
 
 <!-- 12. FECHAMENTO -->
@@ -565,10 +595,13 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const t0 = performance.now(), passo = innerWidth < 981 ? 60 : 0; let ult = -1e3; (function q(){ const ag = performance.now(); if(!document.hidden && ag - ult >= passo){ ult = ag; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (performance.now() - t0) / 1000); gl.uniform1f(uS, Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(q); })();
 })();
 
-/* ===== VSL: começa mudo; toque liga o som do início ===== */
-(function(){ const v=$("#vsl-v"), b=$("#vsl-som"); if(!v) return; let viu=false;
-  const liga=()=>{ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; v.play().catch(()=>{}); b.classList.add("fora"); if(!viu){ viu=true; ev("ViewContent",{content_name:"VSL play"}); } };
-  b.onclick=liga; v.addEventListener("click",()=>{ if(v.muted) liga(); });
+/* ===== VSL: capa do YouTube; o player só carrega no toque (página leve) ===== */
+(function(){ const box=$("#vsl"); if(!box) return; let foi=false;
+  const abre=()=>{ if(foi) return; foi=true; const f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+box.dataset.yt+"?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title="Vídeo CK Life";
+    box.innerHTML=""; box.appendChild(f); ev("ViewContent",{content_name:"VSL play"}); };
+  box.addEventListener("click",abre);
 })();
 </script>
 </body>
