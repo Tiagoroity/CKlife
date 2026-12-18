@@ -326,7 +326,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .v-hero h1{font-size:clamp(34px,10vw,64px);line-height:1.02;max-width:11em;letter-spacing:-.03em}
 .v-hero h1 em{display:inline;color:var(--champ)}
 /* titulo em 2 linhas fixas, que cabem em qualquer celular */
-.v-hero h1{max-width:none;font-size:min(64px,calc((100vw - 36px) / 12.6))}.v-hero h1 .l{display:block;white-space:nowrap}
+.v-hero h1{max-width:none;font-size:min(64px,calc((100vw - 36px) / 12.6))}.v-hero h1 .l{display:block;white-space:nowrap;line-height:1.05}
 .v-hero .v-sub2{white-space:nowrap;font-size:min(24px,calc((100vw - 36px) / 19.2))}
 .v-dica{white-space:nowrap;max-width:calc(100vw - 24px);font-size:min(13.5px,calc((100vw - 64px) / 27));padding:7px 12px;gap:7px}
 .v-sub2{margin:10px auto 0;font-size:clamp(18px,5vw,24px);font-weight:700;color:#F4EEDF;font-family:var(--disp)}
@@ -387,8 +387,11 @@ try{if(window.CK_TESTE)localStorage.removeItem("ck_vsl_livre");if(!/[?&]livre=1/
 <main id="topo">
 <!-- 1. ABERTURA + VSL -->
 <section class="v-hero"><div class="wrap">
-  <span class="eyebrow v-eb"><i></i>Para a mulher que vive prometendo que vai começar</span>
-  <h1><span class="l">Você já se prometeu</span> <span class="l"><em>emagrecer</em> quantas vezes?</span></h1>
+  
+  <h1 class="bloco"><span class="l">Você, mulher, já se prometeu</span> <span class="l"><em>emagrecer</em> quantas vezes?</span></h1>
+  <script>(function(){const h=document.querySelector(".v-hero h1.bloco");if(!h)return;const ls=[...h.querySelectorAll(".l")];
+const fit=()=>{const W=Math.min(h.parentNode.clientWidth-8,620);ls.forEach(l=>{l.style.fontSize="40px";l.style.display="inline-block";const w=l.getBoundingClientRect().width;l.style.fontSize=(40*W/w).toFixed(2)+"px";l.style.display="block"})};
+fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);})();</script>
   <p class="v-sub2">Dessa vez, você não vai estar sozinha.</p>
   <p class="v-dica"><span class="pulso"></span><span>Aperte o play: pode ser seu último recomeço, 2027 é nosso.</span></p>
   <div class="vsl" id="vsl">
