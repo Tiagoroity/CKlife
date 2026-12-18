@@ -340,6 +340,7 @@ const pgBarras = (L, total, rot) => L.map(x => { const w = total ? Math.round(10
 /* nomes das campanhas e anúncios da Meta (a página recebe só o número/ID pelos UTMs) */
 const NOMES_META = {
   "120249831067920574": "V03 · VSL · Micaela", "120249831068070574": "Vídeo cozinha (Micaela)", "120249831068090574": "Vídeo parede (Micaela)",
+  "120249833542010574": "V04 · VSL livre (sem trava) · Micaela", "120249833542020574": "Vídeo cozinha (V04 livre)", "120249833542030574": "Vídeo parede (V04 livre)",
   "120249815479380574": "V02 · Micaela", "120249815479390574": "Imagem toalha branca", "120249815639180574": "Imagem toalha verde", "120249815716960574": "Vídeo frontal (Micaela)", "120249815804060574": "Vídeo de costas (Micaela)",
   "120249814404530574": "V02 · Dez 2026", "120249814404540574": "Imagem treinos em casa", "120249814629660574": "Imagem 200 alunas", "120249814940290574": "Vídeo IMG_9505", "120249815297650574": "Vídeo IMG_9506",
   "120249785442030574": "Paraguai · Validação 01", "120249785673980574": "EUA · Validação 01"
