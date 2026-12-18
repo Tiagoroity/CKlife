@@ -364,6 +364,8 @@ body.solta main>section:not(.v-hero),body.solta .v-hero .ctas{animation:surge .7
 @keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .vsl video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vsl-play.fora{display:none}
+.vsl .vsl-som{z-index:7;font-size:15px;padding:13px 22px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.vsl .vsl-som.fora{display:none}
 body.trava .v-confia,body.trava footer,body.trava .nav nav{display:none!important}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
@@ -683,6 +685,8 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   /* se o navegador não deixar começar sozinho (modo economia do iPhone), mostra o botão de play */
   const tenta=()=>{ const p=v.play(); if(p && p.catch) p.catch(()=>{ play.classList.remove("fora"); }); };
   v.muted=true; tenta(); setTimeout(()=>{ if(v.paused && !comSom) play.classList.remove("fora"); },2500);
+  /* botão do som aparece logo de cara (o vídeo começa mudo) e some quando a pessoa liga o som */
+  som.classList.remove("fora"); v.addEventListener("volumechange",()=>{ if(v.muted && comSom){ comSom=false; som.classList.remove("fora"); box.classList.remove("som"); } });
   const ligaSom=()=>{ comSom=true; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(e){} tenta(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
   som.addEventListener("click",e=>{ e.stopPropagation(); ligaSom(); });
   box.addEventListener("click",()=>{ if(!comSom) return ligaSom(); if(v.paused) tenta(); else v.pause(); });
