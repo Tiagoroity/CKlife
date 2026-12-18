@@ -330,7 +330,7 @@ VIEWS.monetizacao = vMonetizacao; VIEWS.verificacoes = vVerificacoes; VIEWS.exer
 /* ---------- Página de vendas (cklife.com.br/vsl e /oferta) · 18/12/2026 ----------
    Medição anônima feita pela própria página (assets/medir.js do site): visitas, play e quanto do vídeo,
    rolagem, tempo e botões. Uma visita = um código aleatório por aba aberta. Banco: sql/pagina-metricas.sql */
-let PG = { dias: 1, pagina: "vsl" };
+let PG = { dias: 1, pagina: "vsl", camp: null, anu: null };
 const pgPct = (n, d) => d ? Math.round(100 * n / d) + "%" : "—";
 const pgMin = s => { s = Math.round(s || 0); return s >= 60 ? Math.floor(s / 60) + "min " + String(s % 60).padStart(2, "0") + "s" : s + "s"; };
 const pgBarras = (L, total, rot) => L.map(x => { const w = total ? Math.round(100 * x.n / total) : 0;
@@ -345,30 +345,47 @@ const NOMES_META = {
   "120249785442030574": "Paraguai · Validação 01", "120249785673980574": "EUA · Validação 01"
 };
 const nomeMeta = id => { if(!id) return id; const s = String(id); if(NOMES_META[s]) return NOMES_META[s]; return /^\d{10,}$/.test(s) ? "Nova (ID " + s.slice(-6) + ")" : s; };
+const pgMin2 = s => { s = Math.max(0, Math.round(+s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 async function moPagina(){
   const fim = today(), ini = addD(fim, -(PG.dias - 1));
-  const r = await sq(SB2().rpc("admin_pagina_metricas", { p_ini: ini, p_fim: fim, p_pagina: PG.pagina }));
+  const arg = { p_ini: ini, p_fim: fim, p_pagina: PG.pagina };
+  if(PG.camp != null){ arg.p_campanha = PG.camp; if(PG.anu != null) arg.p_anuncio = PG.anu; }
+  let r; try{ r = await sq(SB2().rpc("admin_pagina_metricas", arg)); }
+  catch(e){ if(PG.camp == null) throw e; PG.camp = PG.anu = null; toast("Filtro por campanha ainda não ativado no banco (pagina-metricas-v2.sql)"); return moPagina(); }
   if(!r) return MB().innerHTML = `<div class="card">Seu acesso não inclui Monetização.</div>`;
-  const V = +r.visitas || 0, P = +r.plays || 0, dur = +r.duracao || 0;
+  let trava = 100; if(PG.pagina === "vsl"){ try{ const c = await SB2().from("app_config").select("valor").eq("chave", "vsl").maybeSingle(); if(c.data && c.data.valor && c.data.valor.trava_seg != null) trava = +c.data.valor.trava_seg; }catch(e){} }
+  const V = +r.visitas || 0, P = +r.plays || 0, dur = +r.duracao || 0, L = r.campanhas || [];
+  const camps = [...new Set(L.map(c => c.campanha))];
   const filtros = `<div class="toolbar">${[["vsl", "Página VSL"], ["oferta", "Página /oferta"]].map(([k, n]) => `<button class="chip" data-pgp="${k}" aria-pressed="${PG.pagina === k}">${n}</button>`).join("")}
-    <span style="width:12px"></span>${[[1, "Hoje"], [2, "Ontem e hoje"], [7, "7 dias"], [30, "30 dias"]].map(([d, n]) => `<button class="chip" data-pgd="${d}" aria-pressed="${PG.dias === d}">${n}</button>`).join("")}</div>`;
-  if(!V){ MB().innerHTML = filtros + `<div class="card"><h3>Nenhuma visita medida nesse período</h3><p class="muted">A medição começa a contar a partir da primeira visita depois que o arquivo pagina-metricas.sql foi rodado no banco.</p></div>`; return liga(); }
+    <span style="width:12px"></span>${[[1, "Hoje"], [2, "Ontem e hoje"], [7, "7 dias"], [30, "30 dias"]].map(([d, n]) => `<button class="chip" data-pgd="${d}" aria-pressed="${PG.dias === d}">${n}</button>`).join("")}
+    <span style="width:12px"></span><select id="pg-camp" class="input" style="width:auto;min-width:220px;padding:8px 10px"><option value="">Todas as campanhas</option>${(PG.camp != null && !camps.includes(PG.camp) ? [PG.camp, ...camps] : camps).map(c => `<option value="${esc(c)}"${PG.camp === c ? " selected" : ""}>${esc(nomeMeta(c))}</option>`).join("")}</select></div>
+    ${PG.camp != null ? `<div class="card" style="padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--acc,#3BAE74)"><span>Mostrando só: <b>${esc(nomeMeta(PG.camp))}</b>${PG.anu != null ? ` · <b>${esc(nomeMeta(PG.anu) || "sem anúncio")}</b>` : ""}</span><button class="btn btn-line btn-sm" id="pg-todas">Ver todas as campanhas</button></div>` : ""}
+    ${PG.pagina === "vsl" ? `<div class="card" style="padding:14px 16px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>🔒 Trava da oferta no vídeo:</b><span>a página só mostra os botões de compra depois de</span><input id="pg-trava" class="input" style="width:90px;padding:8px 10px;text-align:center" value="${pgMin2(trava)}" inputmode="numeric" aria-label="Tempo da trava (minutos:segundos)"><span class="muted">minutos:segundos de vídeo</span><button class="btn btn-accent btn-sm needs-edit" id="pg-trava-ok">Salvar</button></div><p class="muted" style="font-size:12.5px;margin:8px 0 0">0:00 = sem trava. A mudança vale para quem abrir a página depois de salvar. Quem já liberou uma vez vê tudo direto.</p></div>` : ""}`;
+  if(!V){ MB().innerHTML = filtros + `<div class="card"><h3>Nenhuma visita medida nesse período${PG.camp != null ? " para essa campanha" : ""}</h3><p class="muted">Troque o período (7 dias, 30 dias) ou escolha "Todas as campanhas". Campanhas novas só aparecem depois da primeira visita vinda do anúncio.</p></div>`; return liga(); }
+  const lib = +r.liberou || 0;
   MB().innerHTML = filtros + `
-    <div class="grid g4">${kpi("Visitas", int(V), `${pgPct(r.celular, V)} no celular`, "metricas", 1)}${kpi("Deram play no vídeo", int(P), `${pgPct(P, V)} das visitas`)}${kpi("Clicaram em comprar", int(r.cliques), `${pgPct(r.cliques, V)} das visitas`)}${kpi("Tempo médio na página", pgMin(r.tempo_medio), "com a aba aberta")}</div>
+    <div class="grid g4">${kpi("Visitas", int(V), `${pgPct(r.celular, V)} no celular`, "metricas", 1)}${kpi("Deram play no vídeo", int(P), `${pgPct(P, V)} das visitas`)}${PG.pagina === "vsl" ? kpi(`Chegaram em ${pgMin2(trava)} (oferta liberada)`, int(lib), `${pgPct(lib, V)} das visitas`) : kpi("Tempo médio na página", pgMin(r.tempo_medio), "com a aba aberta")}${kpi("Clicaram em comprar", int(r.cliques), `${pgPct(r.cliques, V)} das visitas`)}</div>
     <div class="grid g2">
-      <div class="card"><h3>Vídeo: até onde assistem</h3><p class="muted" style="font-size:13px">De quem deu play (${int(P)}). ${dur ? `Vídeo de ${pgMin(dur)}.` : ""}</p>${P ? pgBarras(r.video || [], P, x => `${x.p}%${dur ? ` · ${pgMin(dur * x.p / 100)}` : ""}`) : `<p class="muted">Ninguém deu play ainda.</p>`}</div>
+      <div class="card"><h3>Vídeo: até onde assistem</h3><p class="muted" style="font-size:13px">De quem deu play com som (${int(P)}). ${dur ? `Vídeo de ${pgMin(dur)}.` : ""}${PG.pagina === "vsl" && dur ? ` A trava (${pgMin2(trava)}) fica em ${Math.round(100 * trava / dur)}% do vídeo.` : ""}</p>${P ? pgBarras(r.video || [], P, x => `${x.p}%${dur ? ` · ${pgMin(dur * x.p / 100)}` : ""}`) : `<p class="muted">Ninguém deu play ainda.</p>`}</div>
       <div class="card"><h3>Até onde rolam a página</h3><p class="muted" style="font-size:13px">De todas as visitas (${int(V)}).</p>${pgBarras(r.scroll || [], V, x => `${x.p}% da página`)}</div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Por campanha e anúncio</h3><p class="muted" style="font-size:13px">Toque numa linha para ver os números só daquele anúncio.</p><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th>${PG.pagina === "vsl" ? "<th>Liberou</th>" : ""}<th>Comprar</th></tr></thead><tbody>${L.map(c => { const on = PG.camp === c.campanha && PG.anu === c.anuncio;
+        return `<tr data-pc="${esc(c.campanha)}" data-pa="${esc(c.anuncio)}" style="cursor:pointer${on ? ";background:rgba(59,174,116,.14);font-weight:600" : ""}"><td>${esc(nomeMeta(c.campanha))}${c.anuncio ? `<br><small class="muted">${esc(nomeMeta(c.anuncio))}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td>${PG.pagina === "vsl" ? `<td class="num">${int(c.liberou)} <small class="muted">${pgPct(c.liberou, c.visitas)}</small></td>` : ""}<td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`; }).join("")}</tbody></table></div></div>
+      <div class="card"><h3>Por dia</h3><div class="tbl"><table><thead><tr><th>Dia</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.dias || []).map(d => `<tr><td>${esc(String(d.dia).split("-").reverse().join("/"))}</td><td class="num">${int(d.visitas)}</td><td class="num">${int(d.plays)}</td><td class="num">${int(d.cliques)} <small class="muted">${pgPct(d.cliques, d.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
     </div>
     <div class="grid g2">
       <div class="card"><h3>Quanto tempo ficam</h3><p class="muted" style="font-size:13px">Visitas que ficaram pelo menos esse tempo.</p>${pgBarras(r.tempo || [], V, x => pgMin(x.s))}</div>
       <div class="card"><h3>Botões mais clicados</h3><p class="muted" style="font-size:13px">Visitas que tocaram em cada botão de compra.</p>${(r.botoes || []).length ? pgBarras((r.botoes || []).map(b => ({ n: b.n, b: b.botao })), V, x => esc(x.b || "—")) : `<p class="muted">Nenhum clique ainda.</p>`}</div>
     </div>
-    <div class="grid g2">
-      <div class="card"><h3>Por campanha e anúncio</h3><div class="tbl"><table><thead><tr><th>Campanha · anúncio</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.campanhas || []).map(c => `<tr><td>${esc(nomeMeta(c.campanha))}${c.anuncio ? `<br><small class="muted">${esc(nomeMeta(c.anuncio))}</small>` : ""}</td><td class="num">${int(c.visitas)}</td><td class="num">${int(c.plays)} <small class="muted">${pgPct(c.plays, c.visitas)}</small></td><td class="num">${int(c.cliques)} <small class="muted">${pgPct(c.cliques, c.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
-      <div class="card"><h3>Por dia</h3><div class="tbl"><table><thead><tr><th>Dia</th><th>Visitas</th><th>Play</th><th>Comprar</th></tr></thead><tbody>${(r.dias || []).map(d => `<tr><td>${esc(String(d.dia).split("-").reverse().join("/"))}</td><td class="num">${int(d.visitas)}</td><td class="num">${int(d.plays)}</td><td class="num">${int(d.cliques)} <small class="muted">${pgPct(d.cliques, d.visitas)}</small></td></tr>`).join("")}</tbody></table></div></div>
-    </div>
-    <p class="muted" style="font-size:12.5px">Medição anônima: sem nome, e-mail ou IP. "Clicaram em comprar" conta quem tocou num botão; a venda em si aparece em Vendas por país e na Kiwify.</p>`;
+    <p class="muted" style="font-size:12.5px">Medição anônima: sem nome, e-mail ou IP. "Clicaram em comprar" conta quem tocou num botão; a venda em si aparece em Vendas. Quanto gastou e se a campanha está ligada: Gerenciador da Meta.</p>`;
   liga();
-  function liga(){ MB().querySelectorAll("[data-pgp]").forEach(b => b.onclick = () => { PG.pagina = b.dataset.pgp; moPagina(); });
-    MB().querySelectorAll("[data-pgd]").forEach(b => b.onclick = () => { PG.dias = +b.dataset.pgd; moPagina(); }); }
+  function liga(){ MB().querySelectorAll("[data-pgp]").forEach(b => b.onclick = () => { PG.pagina = b.dataset.pgp; PG.camp = PG.anu = null; moPagina(); });
+    MB().querySelectorAll("[data-pgd]").forEach(b => b.onclick = () => { PG.dias = +b.dataset.pgd; moPagina(); });
+    const s = $("pg-camp"); if(s) s.onchange = () => { PG.camp = s.value || null; PG.anu = null; moPagina(); };
+    const t = $("pg-todas"); if(t) t.onclick = () => { PG.camp = PG.anu = null; moPagina(); };
+    MB().querySelectorAll("tr[data-pc]").forEach(tr => tr.onclick = () => { const c = tr.dataset.pc, a = tr.dataset.pa; if(PG.camp === c && PG.anu === a){ PG.camp = PG.anu = null; } else { PG.camp = c; PG.anu = a; } moPagina(); });
+    const ok = $("pg-trava-ok"); if(ok) ok.onclick = async () => { const v = String(val("pg-trava") || "").trim(), m = v.match(/^(\d{1,2})(?::(\d{1,2}))?$/); if(!m) return toast("Use minutos:segundos, ex.: 1:40");
+      const seg = m[2] != null ? (+m[1]) * 60 + (+m[2]) : (+m[1] >= 10 ? +m[1] : (+m[1]) * 60); if(seg > 1200) return toast("Máximo 20:00");
+      try{ await sq(SB2().from("app_config").upsert({ chave: "vsl", valor: { trava_seg: seg }, atualizado: new Date().toISOString() })); toast(seg ? `Salvo: oferta aparece em ${pgMin2(seg)} de vídeo` : "Salvo: página sem trava"); moPagina(); }catch(e){ toast("Sem permissão para salvar"); } }; }
 }
