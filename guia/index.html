@@ -17,7 +17,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta property="og:image" content="https://cklife.com.br/guia/img/social.jpg">
 <meta property="og:url" content="https://cklife.com.br/guia/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/guia/img/mae-bebe.webp?v=2">
 <script>
 /* Colo Guia: configuração própria (nada do CK Life) */
@@ -208,12 +208,81 @@ footer p+p{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
 /* aviso de cookies acima da barra de compra */
 .ck{bottom:calc(84px + env(safe-area-inset-bottom))}
-@media (min-width:760px){.ck{bottom:16px;left:16px;right:auto;margin:0}}
+@media (min-width:760px){.ck{bottom:96px;right:16px;left:auto;margin:0}}
+
+/* v3 profissional */
+:root{--serif:"Fraunces",Georgia,serif;--txt:"Inter",system-ui,sans-serif;--tit:"Inter",system-ui,sans-serif}
+body{font:17px/1.6 var(--txt);letter-spacing:-.003em}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(38px,10vw,62px);line-height:1.02}
+h2{font-size:clamp(28px,7vw,42px);line-height:1.12}
+h3{font-family:var(--txt);font-weight:700;letter-spacing:-.01em}
+.eb{font:700 12px/1 var(--txt);letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.eb::before{content:"";width:22px;height:2px;background:var(--coral);display:inline-block}
+.btn{font:800 18px/1.1 var(--txt);letter-spacing:-.01em;border-radius:14px;color:#fff;background:linear-gradient(180deg,#FF7A5E,#F45B3E);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 28px rgba(244,91,62,.32)}
+.btn:hover{background:linear-gradient(180deg,#FF8468,#FF694D)}
+.alerta{background:#7A1F12;color:#FFE9E3}
+.alerta .w{display:flex;gap:10px;align-items:center;padding:9px 0}
+.alerta p{font:500 13.5px/1.35 var(--txt)}.alerta b{color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-right:4px}
+.alerta .ic{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FF694D;color:#fff;font:900 13px/1 var(--txt)}
+.topo{padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.topo .w{display:flex;justify-content:space-between;align-items:center}
+.topo img{height:40px}
+.topo .ed{font:600 12px/1 var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.hero{padding:26px 0 40px}
+.hero .sub{font:600 19px/1.45 var(--txt);color:var(--ink)}.hero .sub b{color:var(--pet);font-weight:800;box-shadow:inset 0 -.45em 0 rgba(255,105,77,.22)}
+.hero .sub2{font-size:16.5px}
+.dado{margin:4px 0 0;display:flex;gap:14px;align-items:flex-start;padding:16px 16px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);border-left:4px solid #C2412B;box-shadow:0 10px 30px rgba(0,62,60,.07)}
+.dado .num{flex:none;font:700 40px/1 var(--serif);color:#C2412B;letter-spacing:-.02em}
+.dado figcaption{font-size:14.5px;line-height:1.45;color:var(--mut)}.dado figcaption b{color:var(--ink);font-weight:700}
+.dado cite{display:block;margin-top:6px;font:500 11.5px/1.3 var(--txt);font-style:normal;color:#7C8E8C;letter-spacing:.01em}
+.hero .chk{font:600 15.5px/1.3 var(--txt);color:var(--ink);gap:8px}
+.hero .chk li{display:flex;gap:8px}.hero .chk li::before{content:"";flex:none;width:18px;height:18px;margin-top:-1px;border-radius:50%;background:var(--pet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero .por{font:600 15px/1.2 var(--txt);color:var(--mut)}.hero .por b{font:700 30px/1 var(--serif);color:var(--pet);margin-left:4px}
+.hero .foto{border-radius:20px;box-shadow:0 30px 60px rgba(0,62,60,.18)}
+.confia{background:#fff;border-block:1px solid var(--line)}
+.confia .w{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.confia .w div{padding:16px 10px;text-align:center;border-right:1px solid var(--line)}
+.confia .w div:nth-child(2n){border-right:0}
+.confia b{display:block;font:700 26px/1.1 var(--serif);color:var(--pet)}.confia span{font:500 13px/1.3 var(--txt);color:var(--mut)}
+@media (min-width:760px){.confia .w{grid-template-columns:repeat(4,1fr)}.confia .w div:nth-child(2n){border-right:1px solid var(--line)}.confia .w div:last-child{border-right:0}}
+.cena{padding:64px 0}.roteiro p{font:600 19px/1.45 var(--txt)}.cena .pergunta{font:700 clamp(26px,7vw,36px)/1.15 var(--serif)}
+.sec,.festas,.oferta{padding:64px 0}
+/* carrossel */
+.dentro{background:linear-gradient(180deg,#fff, var(--creme));overflow:hidden}
+.dentro h2,.dentro .l,.dentro .eb{text-align:center;justify-content:center}
+.trilho{gap:0;padding:28px 0 18px;margin:0;scroll-padding:0;scrollbar-width:none;perspective:1200px}
+.trilho::-webkit-scrollbar{display:none}
+.trilho figure{flex:0 0 min(62vw,260px);scroll-snap-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s;transform:scale(.82) rotateY(var(--ry,0deg));opacity:.55;margin:0 -8px}
+.trilho figure.ativo{transform:scale(1) rotateY(0);opacity:1;z-index:2}
+.trilho figure:first-child{margin-left:calc(50% - min(31vw,130px))}.trilho figure:last-child{margin-right:calc(50% - min(31vw,130px))}
+.trilho img{border-radius:12px;box-shadow:0 24px 50px rgba(0,62,60,.22)}
+.trilho figcaption{text-align:center;font:600 13.5px/1.35 var(--txt);opacity:0;transition:opacity .4s}
+.trilho figure.ativo figcaption{opacity:1}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px}
+.seta{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--pet);font:600 24px/1 var(--txt);cursor:pointer;box-shadow:0 4px 12px rgba(0,62,60,.08)}
+.pontos{display:flex;gap:6px}.pontos i{width:7px;height:7px;border-radius:99px;background:rgba(0,62,60,.2);transition:width .3s,background .3s}.pontos i.on{width:22px;background:var(--coral)}
+/* listas */
+.lista{gap:0;border-top:1px solid var(--line)}
+.lista li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 2px;font:600 16px/1.35 var(--txt);color:var(--ink)}
+.lista li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--coral)}
+@media (min-width:760px){.lista{column-gap:32px}}
+.bonus div{background:#fff;color:var(--ink);border:1px solid var(--line);font:600 14.5px/1.35 var(--txt)}
+.bonus b{font-size:22px}
+.presente{border-radius:14px;background:var(--pet);color:#fff}.presente b{color:var(--coral);font:800 11.5px/1 var(--txt);letter-spacing:.14em}.presente span{font:500 15px/1.4 var(--txt)}.presente strong{font-weight:700}
+.sub3{font:700 19px/1.3 var(--txt)}
+.festas .destaque{font:700 26px/1.2 var(--serif)}
+.refs li{font-size:14.5px}.refs a{font:700 15.5px/1.3 var(--txt)}
+.box{border-radius:22px}.box h2{font-family:var(--serif)}.preco{font:700 72px/1 var(--serif)}
+.faq summary{font:600 17px/1.35 var(--txt)}
+.fim .b{font:700 clamp(26px,7vw,36px)/1.2 var(--serif)}.fim .a,.fim .c{font-family:var(--txt);font-weight:600}
+.barra .p{font:800 15px/1.15 var(--txt)}.barra .btn{font-size:16px;border-radius:12px}
 </style>
 </head>
 <body>
 
-<header class="topo"><div class="w"><img src="/guia/img/logo.svg" alt="Colo Guia" width="89" height="46"></div></header>
+<div class="alerta"><div class="w"><span class="ic" aria-hidden="true">!</span><p><b>Alerta:</b> acidentes são a principal causa de morte de crianças de 1 a 14 anos no Brasil.</p></div></div>
+<header class="topo"><div class="w"><img src="/guia/img/logo.svg" alt="Colo Guia" width="89" height="46"><span class="ed">Guia digital · Edição 2026</span></div></header>
 
 <main>
 <section class="hero"><div class="w g">
@@ -221,6 +290,10 @@ footer p+p{margin-top:8px}
     <span class="eb">Primeiros socorros · 0 a 24 meses</span>
     <h1>Quanto vale a vida do seu filho?</h1>
     <p class="sub">Se a vida dele dependesse dos <b>seus primeiros segundos de reação</b>, você saberia o que fazer?</p>
+    <figure class="dado">
+      <div class="num">3.165</div>
+      <figcaption><b>crianças de até 14 anos morreram em acidentes no Brasil em 2019.</b> 54% tinham até 4 anos.<cite>Fonte: DATASUS / Ministério da Saúde · análise da ONG Criança Segura</cite></figcaption>
+    </figure>
     <p class="sub2">Aprenda a agir em engasgo, afogamento, quedas, queimaduras e outras emergências infantis.</p>
     <ul class="chk"><li><b>43 páginas</b> de orientações práticas</li><li>Do nascimento aos <b>2 anos</b></li><li>No celular, <b>mesmo sem internet</b> depois de baixar o PDF</li></ul>
     <p class="por">Por apenas <b>R$ 47</b></p>
@@ -228,6 +301,13 @@ footer p+p{margin-top:8px}
   </div>
   <div class="foto"><img src="/guia/img/mae-bebe.webp?v=2" alt="Mãe abraçando o bebê" width="560" height="1074" fetchpriority="high"></div>
 </div></section>
+
+<div class="confia"><div class="w">
+  <div><b>43</b><span>páginas práticas</span></div>
+  <div><b>0–24</b><span>meses, fase a fase</span></div>
+  <div><b>18</b><span>referências citadas</span></div>
+  <div><b>7 dias</b><span>de garantia</span></div>
+</div></div>
 
 <section class="cena"><div class="w">
   <span class="eb">Imagine agora</span>
@@ -250,7 +330,7 @@ footer p+p{margin-top:8px}
 <section class="sec dentro"><div class="w">
   <span class="eb">Veja por dentro</span>
   <h2>O que você recebe depois de pagar R$ 47</h2>
-  <p class="l">Páginas reais do Colo Guia. Arraste para o lado <span aria-hidden="true">→</span></p>
+  <p class="l">Páginas reais do Colo Guia. Deslize para ver mais.</p>
   <div class="trilho" tabindex="0" aria-label="Páginas do guia">
     <figure><img src="/guia/img/pag01.webp" alt="Capa do Colo Guia" width="520" height="800" loading="lazy"><figcaption>Capa</figcaption></figure>
     <figure><img src="/guia/img/pag02.webp" alt="Sumário de emergência" width="520" height="800" loading="lazy"><figcaption>Sumário de emergência: toque e vá direto</figcaption></figure>
@@ -260,6 +340,7 @@ footer p+p{margin-top:8px}
     <figure><img src="/guia/img/pag36.webp" alt="Ficha de troca de cuidador" width="520" height="800" loading="lazy"><figcaption>Ficha para avós e cuidadores</figcaption></figure>
     <figure><img src="/guia/img/pag39.webp" alt="Vistoria da casa" width="520" height="800" loading="lazy"><figcaption>Vistoria da casa</figcaption></figure>
   </div>
+  <div class="ctrl"><button type="button" class="seta" data-d="-1" aria-label="Página anterior">‹</button><div class="pontos" aria-hidden="true"></div><button type="button" class="seta" data-d="1" aria-label="Próxima página">›</button></div>
   <div class="c"><a class="btn compra" href="#oferta" data-cta="dentro">Quero estar preparada · R$ 47 <span aria-hidden="true">→</span></a></div>
 </div></section>
 <section class="sec produto"><div class="w">
@@ -386,6 +467,23 @@ footer p+p{margin-top:8px}
   const io=new IntersectionObserver(()=>{ const h=hero.getBoundingClientRect().bottom<0, o=of.getBoundingClientRect(); const naOferta=o.top<innerHeight&&o.bottom>0; barra.classList.toggle("on",h&&!naOferta); },{threshold:[0,1]});
   io.observe(hero); io.observe(of); addEventListener("scroll",()=>io.takeRecords(),{passive:true});
   addEventListener("scroll",()=>{ const h=hero.getBoundingClientRect().bottom<0, o=of.getBoundingClientRect(); barra.classList.toggle("on",h&&!(o.top<innerHeight&&o.bottom>0)); },{passive:true});
+
+  /* carrossel do guia: destaca a página do meio, avança sozinho */
+  (function(){ const t=document.querySelector(".trilho"); if(!t) return;
+    const fs=[...t.querySelectorAll("figure")], pts=document.querySelector(".pontos");
+    fs.forEach(()=>pts.appendChild(document.createElement("i")));
+    let at=0, user=false, timer;
+    const marca=()=>{ const c=t.scrollLeft+t.clientWidth/2; let best=0,d=1e9;
+      fs.forEach((f,i)=>{ const m=f.offsetLeft+f.offsetWidth/2, x=Math.abs(m-c); if(x<d){d=x;best=i}; f.style.setProperty("--ry",(m<c?18:-18)+"deg"); });
+      at=best; fs.forEach((f,i)=>f.classList.toggle("ativo",i===best)); [...pts.children].forEach((p,i)=>p.classList.toggle("on",i===best)); };
+    const vai=i=>{ i=(i+fs.length)%fs.length; const f=fs[i]; t.scrollTo({left:f.offsetLeft+f.offsetWidth/2-t.clientWidth/2,behavior:"smooth"}); };
+    t.addEventListener("scroll",()=>requestAnimationFrame(marca),{passive:true});
+    document.querySelectorAll(".seta").forEach(b=>b.onclick=()=>{ user=true; vai(at+ +b.dataset.d); });
+    ["pointerdown","touchstart","wheel"].forEach(e=>t.addEventListener(e,()=>{user=true},{passive:true}));
+    const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new IntersectionObserver(es=>{ es.forEach(e=>{ clearInterval(timer); if(e.isIntersecting&&!reduz) timer=setInterval(()=>{ if(!user) vai(at+1); },2800); }); },{threshold:.4}).observe(t);
+    addEventListener("resize",marca); vai(1); setTimeout(marca,50);
+  })();
 })();
 </script>
 </body>
