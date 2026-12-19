@@ -182,6 +182,33 @@ footer p+p{margin-top:8px}
 .fim .b{font:900 clamp(24px,6.6vw,32px)/1.2 var(--tit);color:var(--pet)}
 .fim .c{font:700 18px/1.4 var(--tit);color:var(--coral);margin-bottom:16px;max-width:520px}
 .box .selos li::before{content:none}.hero .btn{font-size:clamp(17px,4.9vw,20px);white-space:nowrap}.pill{font-size:clamp(12.5px,3.6vw,14.5px)}
+
+/* revisão 19/12 */
+.hero .chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font:700 16.5px/1.3 var(--tit);color:var(--pet)}
+.hero .chk li::before{content:"✓ ";color:var(--coral);font-weight:900}
+.hero .por{margin:14px 0 0;font:800 18px/1.2 var(--tit);color:var(--pet)}.hero .por b{font-size:26px;color:var(--coral)}
+.dentro{background:#fff}
+.dentro .l{margin-top:10px;color:var(--mut)}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+.trilho figure{flex:0 0 min(68vw,250px);margin:0;scroll-snap-align:start}
+.trilho img{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 28px rgba(0,62,60,.16);border:1px solid var(--line)}
+.trilho figcaption{margin-top:8px;font:700 14px/1.3 var(--tit);color:var(--pet)}
+.dentro .c,.fontes .c{margin-top:18px;display:flex;justify-content:center}
+.presente{display:grid;gap:4px;margin:22px 0 4px;padding:14px 16px;border-radius:16px;background:var(--coral);color:var(--pet)}
+.presente b{font:900 13px/1 var(--tit);letter-spacing:.08em;text-transform:uppercase}.presente span{font:700 16px/1.35 var(--tit)}
+.oferta .inc{font-weight:800}
+.fontes .l{margin-top:12px;color:var(--mut)}
+.refs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.refs li{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:15.5px;line-height:1.35;color:var(--mut)}
+.refs a{font:800 16px/1.3 var(--tit);color:var(--pet)}
+.fontes .aviso{margin-top:14px;font-size:14px;color:var(--mut)}
+.pulsa{animation:pulsa 3.5s ease-in-out infinite}
+@keyframes pulsa{0%,78%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(255,105,77,.28)}86%{transform:scale(1.03);box-shadow:0 0 0 12px rgba(255,105,77,0)}}
+.pulsa:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
+/* aviso de cookies acima da barra de compra */
+.ck{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.ck{bottom:16px;left:16px;right:auto;margin:0}}
 </style>
 </head>
 <body>
@@ -194,9 +221,10 @@ footer p+p{margin-top:8px}
     <span class="eb">Primeiros socorros · 0 a 24 meses</span>
     <h1>Quanto vale a vida do seu filho?</h1>
     <p class="sub">Se a vida dele dependesse dos <b>seus primeiros segundos de reação</b>, você saberia o que fazer?</p>
-    <p class="sub2">Uma emergência não avisa quando vai acontecer. E nem sempre haverá alguém por perto para ajudar.</p>
-    <span class="pill"><i></i>Guia digital do nascimento aos 2 anos · R$ 47</span>
-    <div class="cta"><a class="btn compra" href="#oferta" data-cta="hero">Quero estar preparada · R$ 47</a><p class="sob">Pagamento único · acesso pelo celular · <b>7 dias de garantia</b></p></div>
+    <p class="sub2">Aprenda a agir em engasgo, afogamento, quedas, queimaduras e outras emergências infantis.</p>
+    <ul class="chk"><li><b>43 páginas</b> de orientações práticas</li><li>Do nascimento aos <b>2 anos</b></li><li>No celular, <b>mesmo sem internet</b> depois de baixar o PDF</li></ul>
+    <p class="por">Por apenas <b>R$ 47</b></p>
+    <div class="cta"><a class="btn compra pulsa" href="#oferta" data-cta="hero">Quero estar preparada · R$ 47 <span aria-hidden="true">→</span></a><p class="sob">🔒 Compra segura · pagamento único · <b>7 dias de garantia</b></p></div>
   </div>
   <div class="foto"><img src="/guia/img/mae-bebe.webp?v=2" alt="Mãe abraçando o bebê" width="560" height="1074" fetchpriority="high"></div>
 </div></section>
@@ -215,14 +243,43 @@ footer p+p{margin-top:8px}
   <p class="nota">Em uma emergência, cada segundo pode fazer diferença. Aprender antes é estar preparada para agir enquanto o socorro não chega.</p>
 </div></section>
 
-<section class="sec quebra"><div class="w">
-  <h2>Você aprendeu a trocar fralda, dar banho, preparar a papinha e cuidar do sono.</h2>
-  <p class="l">Mas alguém já ensinou você a agir quando ele…</p>
-  <ul class="tags">
-    <li>não consegue respirar?</li><li>sofre uma queda?</li><li>se queima?</li><li>tem uma convulsão?</li><li>se afoga?</li>
+
+
+
+
+<section class="sec dentro"><div class="w">
+  <span class="eb">Veja por dentro</span>
+  <h2>O que você recebe depois de pagar R$ 47</h2>
+  <p class="l">Páginas reais do Colo Guia. Arraste para o lado <span aria-hidden="true">→</span></p>
+  <div class="trilho" tabindex="0" aria-label="Páginas do guia">
+    <figure><img src="/guia/img/pag01.webp" alt="Capa do Colo Guia" width="520" height="800" loading="lazy"><figcaption>Capa</figcaption></figure>
+    <figure><img src="/guia/img/pag02.webp" alt="Sumário de emergência" width="520" height="800" loading="lazy"><figcaption>Sumário de emergência: toque e vá direto</figcaption></figure>
+    <figure><img src="/guia/img/pag04.webp" alt="Página de engasgo antes de 1 ano" width="520" height="800" loading="lazy"><figcaption>Engasgo antes de 1 ano, passo a passo</figcaption></figure>
+    <figure><img src="/guia/img/pag06.webp" alt="Página de reanimação" width="520" height="800" loading="lazy"><figcaption>Reanimação (RCP)</figcaption></figure>
+    <figure><img src="/guia/img/pag35.webp" alt="Cartão de emergência" width="520" height="800" loading="lazy"><figcaption>Cartão de emergência para preencher</figcaption></figure>
+    <figure><img src="/guia/img/pag36.webp" alt="Ficha de troca de cuidador" width="520" height="800" loading="lazy"><figcaption>Ficha para avós e cuidadores</figcaption></figure>
+    <figure><img src="/guia/img/pag39.webp" alt="Vistoria da casa" width="520" height="800" loading="lazy"><figcaption>Vistoria da casa</figcaption></figure>
+  </div>
+  <div class="c"><a class="btn compra" href="#oferta" data-cta="dentro">Quero estar preparada · R$ 47 <span aria-hidden="true">→</span></a></div>
+</div></section>
+<section class="sec produto"><div class="w">
+  <span class="eb">Conheça o Colo Guia</span>
+  <h2>O guia para reconhecer o perigo, prevenir acidentes e saber agir.</h2>
+  <p class="l"><b>43 páginas</b> organizadas por idade e por situação, com linguagem simples, orientações práticas e acesso pelo celular. No engasgo grave, por exemplo, a manobra muda depois de 1 ano, e o guia mostra a diferença.</p>
+  <h3 class="sub3">O que você vai aprender</h3>
+  <ul class="lista">
+    <li>Engasgo em bebês e crianças</li><li>Primeiros socorros em afogamentos</li><li>Reanimação cardiopulmonar</li><li>Quedas e pancadas na cabeça</li><li>Queimaduras e choques elétricos</li><li>Convulsões e febre</li><li>Intoxicações e ingestão de objetos</li><li>Reações alérgicas graves</li><li>Cortes e sangramentos</li><li>Prevenção de acidentes em casa</li><li>Alimentação e sono seguro</li><li>Cuidados do nascimento aos 24 meses</li>
   </ul>
-  <p class="frase">Amar seu filho é natural.<br><b>Saber agir em uma emergência se aprende.</b></p>
-  <div class="c"><a class="btn compra" href="#oferta" data-cta="quebra">Quero aprender agora</a></div>
+  <div class="presente"><b>🎁 Bônus incluso</b><span><strong>Casa à Prova de Acidentes</strong> · guia extra de 14 páginas com checklist por cômodo, do berço à cozinha</span></div>
+  <h3 class="sub3">Dentro do guia você também encontra</h3>
+  <div class="bonus">
+    <div><b>🪪</b>Cartão de emergência personalizado</div>
+    <div><b>🏠</b>Checklist de segurança da casa</div>
+    <div><b>👵</b>Ficha para avós e cuidadores</div>
+    <div><b>🎯</b>Simulações de emergência</div>
+    <div><b>📅</b>Plano de preparação de 7 dias</div>
+    <div><b>⚡</b>Sumário para consulta rápida</div>
+  </div>
 </div></section>
 
 <section class="festas"><div class="w g">
@@ -236,23 +293,19 @@ footer p+p{margin-top:8px}
   </div>
 </div></section>
 
-<section class="sec produto"><div class="w">
-  <span class="eb">Conheça o Colo Guia</span>
-  <h2>O guia para reconhecer o perigo, prevenir acidentes e saber agir.</h2>
-  <p class="l"><b>43 páginas</b> organizadas por idade e por situação, com linguagem simples, orientações práticas e acesso pelo celular. No engasgo grave, por exemplo, a manobra muda depois de 1 ano, e o guia mostra a diferença.</p>
-  <h3 class="sub3">O que você vai aprender</h3>
-  <ul class="lista">
-    <li>Engasgo em bebês e crianças</li><li>Primeiros socorros em afogamentos</li><li>Reanimação cardiopulmonar</li><li>Quedas e pancadas na cabeça</li><li>Queimaduras e choques elétricos</li><li>Convulsões e febre</li><li>Intoxicações e ingestão de objetos</li><li>Reações alérgicas graves</li><li>Cortes e sangramentos</li><li>Prevenção de acidentes em casa</li><li>Alimentação e sono seguro</li><li>Cuidados do nascimento aos 24 meses</li>
+<section class="sec fontes"><div class="w">
+  <span class="eb">De onde vem o conteúdo</span>
+  <h2>Informação séria para os momentos que realmente importam</h2>
+  <p class="l">O Colo Guia foi organizado a partir das orientações publicadas por instituições de saúde e de socorro, em linguagem que mães, pais e cuidadores entendem. Dentro do guia, cada fonte tem o link para o material original.</p>
+  <ul class="refs">
+    <li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/acompanhamento-da-saude" target="_blank" rel="noopener">Ministério da Saúde</a> · Caderneta da Criança, consultas, alimentação e vacinas</li>
+    <li><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support/" target="_blank" rel="noopener">American Heart Association</a> · suporte básico de vida pediátrico</li>
+    <li><a href="https://www.redcross.org/take-a-class/resources/guidelines" target="_blank" rel="noopener">Cruz Vermelha</a> · convulsões e primeiros socorros</li>
+    <li><a href="https://www.secom.mt.gov.br/web/bombeiros/w/corpo-de-bombeiros-lista-a%C3%A7%C3%B5es-para-prevenir-e-agir-em-casos-de-afogamento" target="_blank" rel="noopener">Corpo de Bombeiros</a> · prevenção e resgate em afogamento</li>
+    <li><a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx" target="_blank" rel="noopener">Academia Americana de Pediatria</a> · sono seguro e febre</li>
+    <li><a href="https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao" target="_blank" rel="noopener">Anvisa</a> · Disque-Intoxicação</li>
   </ul>
-  <h3 class="sub3">Você também recebe</h3>
-  <div class="bonus">
-    <div><b>🪪</b>Cartão de emergência personalizado</div>
-    <div><b>🏠</b>Checklist de segurança da casa</div>
-    <div><b>👵</b>Ficha para avós e cuidadores</div>
-    <div><b>🎯</b>Simulações de emergência</div>
-    <div><b>📅</b>Plano de preparação de 7 dias</div>
-    <div><b>⚡</b>Sumário para consulta rápida</div>
-  </div>
+  <p class="aviso">Essas instituições não são parceiras nem endossam o Colo Guia. É um material educativo para estudar antes: não substitui consulta, curso prático ou atendimento de urgência.</p>
 </div></section>
 
 <section class="oferta" id="oferta"><div class="w">
@@ -262,8 +315,9 @@ footer p+p{margin-top:8px}
     <p class="uma" style="margin-top:12px">Você não precisa passar por um susto para começar a aprender. Prepare-se hoje.</p>
     <p class="lanc">Oferta de lançamento</p>
     <div class="preco"><small>R$</small>47</div>
-    <p class="uma">pagamento único · sem mensalidade · Pix ou cartão</p>
-    <a class="btn compra" href="#oferta" data-cta="oferta">Quero aprender primeiros socorros agora</a>
+    <p class="uma">pagamento único, à vista · Pix ou cartão</p>
+    <p class="uma inc">+ Bônus Casa à Prova de Acidentes incluso</p>
+    <a class="btn compra pulsa" href="#oferta" data-cta="oferta">Quero estar preparada · R$ 47 <span aria-hidden="true">→</span></a>
     <ul class="selos"><li>🔒 Compra segura</li><li>📱 Acesso pelo celular</li><li>⚡ Acesso após a aprovação</li><li>🛡️ Garantia de 7 dias</li></ul>
   </div>
 </div></section>
@@ -271,7 +325,7 @@ footer p+p{margin-top:8px}
 <section class="faq"><div class="w">
   <h2>Dúvidas</h2>
   <details><summary>Para quem é?</summary><p>Para gestantes, mães, pais e quem cuida de crianças até 2 anos. Dá para começar ainda na gravidez, preparando a casa e os contatos da família.</p></details>
-  <details><summary>Como recebo? É mensal?</summary><p>Você paga R$ 47 uma única vez. Depois da aprovação do pagamento, abra o e-mail de acesso da Kiwify e baixe o PDF. As fichas podem ser preenchidas no celular ou impressas.</p></details>
+  <details><summary>Como recebo? É mensal?</summary><p>Você paga R$ 47 uma única vez, à vista. Depois da aprovação do pagamento, abra o e-mail de acesso da Kiwify e baixe o guia e o bônus em PDF. As fichas podem ser preenchidas no celular ou impressas.</p></details>
   <details><summary>Substitui um curso prático?</summary><p>Não. É um guia educativo: não substitui consulta, treinamento prático ou atendimento de urgência. Em emergência, ligue 192 (SAMU) ou 193 (Bombeiros).</p></details>
   <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify ou pelo e-mail de suporte.</p></details>
 </div></section>
@@ -280,7 +334,7 @@ footer p+p{margin-top:8px}
   <p class="a">Que você nunca precise usar esse conhecimento.</p>
   <p class="b">Mas, se um dia precisar, que você saiba como agir.</p>
   <p class="c">Porque, naquele momento, seu filho pode precisar justamente de você.</p>
-  <a class="btn compra" href="#oferta" data-cta="final">Quero estar preparada por R$ 47</a>
+  <a class="btn compra" href="#oferta" data-cta="final">Quero estar preparada · R$ 47 <span aria-hidden="true">→</span></a>
 </div></section>
 </main>
 
@@ -292,7 +346,7 @@ footer p+p{margin-top:8px}
   <p>© 2026 Colo Guia · ROITY BUSINESS SOLUTIONS LTDA · CNPJ 53.472.596/0001-99</p>
 </div></footer>
 
-<div class="barra" id="barra"><div class="p">Colo Guia<small>R$ 47 · uma única vez</small></div><a class="btn compra" href="#oferta" data-cta="barra">Quero o guia</a></div>
+<div class="barra" id="barra"><div class="p">Colo Guia<small>R$ 47 · uma única vez</small></div><a class="btn compra" href="#oferta" data-cta="barra">Quero meu guia · R$ 47</a></div>
 
 <div class="ck" id="ck" role="dialog" aria-label="Cookies">Usamos cookies de marketing só com o seu aceite, para medir anúncios. Você compra normalmente se recusar.<div class="bs"><button type="button" id="ck-nao">Recusar</button><button type="button" class="ok" id="ck-sim">Aceitar</button></div></div>
 
