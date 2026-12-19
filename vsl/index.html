@@ -370,6 +370,15 @@ body.solta main>section:not(.v-hero),body.solta .v-hero .ctas{animation:surge .7
 .vsl .vsl-som{z-index:7;font-size:15px;padding:13px 22px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 .vsl .vsl-som.fora{display:none}
 body.trava .v-confia,body.trava footer,body.trava .nav nav{display:none!important}
+
+/* proposta 19/12: aviso de som grande em cima do vídeo (estilo VSL) */
+.vsl .vsl-som{position:absolute;inset:0;left:0;bottom:0;transform:none;width:100%;height:100%;padding:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;background:linear-gradient(180deg,rgba(4,25,15,0) 35%,rgba(4,25,15,.5));box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer;z-index:7;animation:none!important;transform:none!important}
+.vsl .vsl-som.fora{display:none}
+.ss-card{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;background:#E8D9AE;color:#04190F;box-shadow:0 12px 34px rgba(0,0,0,.55);animation:ssbrilho 1.8s ease-in-out infinite;text-align:left;max-width:86%}
+.ss-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#04190F;font-size:24px}
+.ss-tx small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.75}
+.ss-tx b{display:block;font-size:clamp(19px,5.6vw,26px);line-height:1.1;font-weight:800;white-space:nowrap}
+@keyframes ssbrilho{0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 0 rgba(232,217,174,.55)}50%{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 9px rgba(232,217,174,0)}}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
@@ -397,7 +406,7 @@ fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(f
   <div class="vsl" id="vsl">
     <video id="vsl-v" src="/vsl/video/vsl.mp4?v=2" poster="/vsl/img/vsl-capa.jpg?v=2" muted autoplay playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
     <button class="vsl-play fora" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
-    <button class="vsl-som fora" id="vsl-som" type="button"><span>🔊</span>Toque para ouvir do início</button>
+    <button class="vsl-som fora" id="vsl-som" type="button" aria-label="Toque para ouvir o vídeo do início"><span class="ss-card"><span class="ss-ic">🔊</span><span class="ss-tx"><small>SEU VÍDEO JÁ COMEÇOU</small><b>Toque para ouvir</b></span></span></button>
     <div class="vsl-bar" id="vsl-bar" aria-hidden="true"><i></i></div>
   </div>
   <div class="v-trava" id="v-trava" aria-live="polite"><b>🔒 Tem uma condição especial guardada pra você</b><small>Ela aparece aqui embaixo enquanto você assiste. Não sai do vídeo.</small><span class="t" id="v-trava-t">Libera em 1:40</span></div>
@@ -687,7 +696,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   v.addEventListener("error",()=>{ med("erro_video", 1); solta(); });
   /* se o navegador não deixar começar sozinho (modo economia do iPhone), mostra o botão de play */
   const tenta=()=>{ const p=v.play(); if(p && p.catch) p.catch(()=>{ play.classList.remove("fora"); }); };
-  v.muted=true; tenta(); setTimeout(()=>{ if(v.paused && !comSom) play.classList.remove("fora"); },2500);
+  v.muted=true; tenta(); /* mudo: repete só o começo (a pergunta da Micaela) até a pessoa ligar o som */ v.addEventListener("timeupdate",()=>{ if(!comSom && v.currentTime>7.5){ try{ v.currentTime=0; }catch(e){} } }); setTimeout(()=>{ if(v.paused && !comSom) play.classList.remove("fora"); },2500);
   /* botão do som aparece logo de cara (o vídeo começa mudo) e some quando a pessoa liga o som */
   som.classList.remove("fora"); v.addEventListener("volumechange",()=>{ if(v.muted && comSom){ comSom=false; som.classList.remove("fora"); box.classList.remove("som"); } });
   const ligaSom=()=>{ comSom=true; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(e){} tenta(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
