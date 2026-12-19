@@ -8,7 +8,7 @@ if(!window.CK_TESTE)return;document.addEventListener("DOMContentLoaded",function
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="app.cklife.com.br"]');if(a){try{var u=new URL(a.href);u.searchParams.set("teste","1");a.href=u.toString()}catch(_){}}},true)})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CK Life · Emagrecer em casa, sem academia todos os dias</title>
+<title>CK Life · Dessa vez você não vai estar sozinha</title>
 <meta name="description" content="CK Life PRO por 1 ano: treinos em casa, 200 receitas com foto, Coach todos os dias e comunidade só de mulheres. R$ 47,99 por 12 meses de acesso, pagamento único.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06231C">
@@ -34,9 +34,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <meta name="twitter:title" content="CK Life · Treinos em casa + 200 receitas por R$ 47,99">
 <meta name="twitter:description" content="12 meses de CK Life PRO por R$ 47,99: treinos em casa, 200 receitas, Coach e comunidade só de mulheres.">
 <meta name="twitter:image" content="https://cklife.com.br/assets/og-ck-life.jpg">
-<link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://pay.kiwify.com.br"><link rel="dns-prefetch" href="https://aws-assets.kiwify.com.br"><link rel="dns-prefetch" href="https://assets.kiwify.com.br"><link rel="dns-prefetch" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/oferta/img/app-inicio.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/vsl/img/vsl-capa.jpg?v=2" as="image" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"CK Life PRO · 1 ano","url":"https://cklife.com.br/oferta/","offers":{"@type":"Offer","price":"47.99","priceCurrency":"BRL"}}</script>
 <style>
@@ -237,57 +237,257 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .garante{margin:12px auto 0;max-width:520px;text-align:center;font-size:13.5px;line-height:1.45;font-weight:600;color:var(--muted)}
 .selos{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:18px;color:var(--muted);font-size:14px;font-weight:600}.selos span::before{content:"🔒";margin-right:6px}
 @media (max-width:560px){.unico .preco b{font-size:88px}.preco-dia{font-size:14px}.preco-dia b{font-size:22px}}
+
+/* ===== VSL ===== */
+.estreito{width:min(760px,100% - 40px)}
+.v-hero{padding:96px 0 40px;text-align:center}
+.v-hero h1{font-size:clamp(30px,7.6vw,60px);line-height:1.06;margin:14px auto 0;max-width:15em}
+.v-hero h1 em{font-style:normal;color:var(--champ)}
+.v-sub{color:var(--muted);font-size:17px;margin:14px auto 18px;max-width:32em}
+.vsl{position:relative;margin:0 auto 18px;width:min(100%,calc(68svh * 9 / 16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(232,217,174,.25)}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.vsl-som{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:12px 20px;background:rgba(4,25,15,.82);color:#fff;font-weight:800;font-size:15px;backdrop-filter:blur(6px);animation:pulsa 1.6s ease-in-out infinite}
+.vsl-som.fora{display:none}
+@keyframes pulsa{50%{transform:translateX(-50%) scale(1.06)}}
+.btn.grande{min-height:62px;font-size:17px;padding:0 26px;width:min(100%,460px);justify-content:center}
+.v-preco{font-size:14.5px;color:var(--muted);margin-top:10px}.v-preco b{color:var(--champ);font-size:17px}
+.garante.esq{text-align:left;margin-left:0}
+.dores{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dores li{position:relative;padding:14px 16px 14px 48px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:16.5px;line-height:1.45}
+.dores li::before{content:"✓";position:absolute;left:16px;top:13px;width:22px;height:22px;border-radius:50%;background:rgba(78,203,134,.18);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:13px}
+.verdade{margin:22px 0 6px;padding:18px 20px;border-left:4px solid var(--champ);background:rgba(232,217,174,.07);border-radius:0 16px 16px 0;font-size:18px;line-height:1.5}
+.verdade b{color:var(--champ)}
+.v-dupla{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.v-dupla p{color:#DCE7E0}
+.v-lista{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:10px}
+.v-lista li{padding-left:30px;position:relative}.v-lista li::before{content:"💚";position:absolute;left:0}
+.v-tela{margin:0;justify-self:center}.v-tela img{width:min(300px,72vw);border-radius:34px;border:8px solid #0a1712;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs-col{border-radius:20px;padding:18px;border:1px solid var(--line)}
+.vs-col h3{font-size:19px;margin-bottom:10px}
+.vs-col ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;line-height:1.4}
+.vs-col.nao{background:rgba(255,255,255,.03)}.vs-col.nao li::before{content:"✕ ";color:#E58B8B;font-weight:900}
+.vs-col.sim{background:rgba(78,203,134,.09);border-color:rgba(78,203,134,.35)}.vs-col.sim li::before{content:"✓ ";color:var(--acc);font-weight:900}
+.v-prod{width:100%;max-width:340px;margin:8px auto 14px;border-radius:18px}
+#oferta .plano{margin-inline:auto}
+#oferta .plano .btn{width:100%;justify-content:center}
+.v-garantia{display:flex;gap:18px;align-items:center;padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(232,217,174,.14),rgba(232,217,174,.04));border:1px solid rgba(232,217,174,.35)}
+.v-selo{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--champ);color:#06231C;box-shadow:0 0 0 6px rgba(232,217,174,.2)}
+.v-selo b{font-size:40px;line-height:1;font-family:var(--disp)}.v-selo span{font-size:12px;font-weight:900;letter-spacing:2px}
+.v-garantia h3{font-size:22px;margin-bottom:6px}.v-garantia p{margin:0;color:#DCE7E0;font-size:15.5px}
+@media (max-width:980px){.v-dupla{grid-template-columns:1fr;gap:28px}.v-dupla.inv>figure{order:2}.v-dupla .sec-h{text-align:left}}
+@media (max-width:560px){.v-hero{padding-top:84px}.vs{grid-template-columns:1fr}.v-garantia{flex-direction:column;text-align:center}.sec{padding-block:56px}}
+
+/* ===== VSL v2: primeira dobra, YouTube 16:9, botões ===== */
+.v-hero{padding:76px 0 26px}
+.v-hero h1{font-size:clamp(27px,7.2vw,56px);line-height:1.08;margin:0 auto}
+.v-sub{margin:10px auto 14px;font-size:15.5px;line-height:1.4}
+.vsl{width:min(100%,860px);aspect-ratio:16/9;border-radius:16px;margin:0 auto 14px;cursor:pointer}
+.vsl img{width:100%;height:100%;object-fit:cover}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-play{position:absolute;inset:0;margin:auto;width:76px;height:54px;border:0;border-radius:16px;background:#E10600;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulsa2 1.6s ease-in-out infinite}
+.vsl-play span{display:block;margin:auto;width:0;height:0;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;transform:translateX(3px)}
+@keyframes pulsa2{50%{transform:scale(1.08)}}
+.v-hero .garante{margin-top:8px}.v-hero .v-preco{margin-top:4px}
+.btn{white-space:normal;text-align:center;line-height:1.2;padding:12px 24px}
+.btn.grande{min-height:58px;font-size:16.5px}
+.ctas .btn,.final .btn{width:min(100%,460px)}
+.v-tela.gira img{width:min(230px,60vw)}
+@media (max-width:980px){
+ .v-virada .v-dupla>.palco{order:-1;margin:-10px auto 0}
+ .v-virada .v-dupla>div:first-child{display:contents}
+ .v-virada .sec-h{order:-2}
+ .v-virada .v-dupla{gap:12px}.v-virada p{margin:0}.v-lista{margin:4px 0 14px}
+ .v-virada .palco{height:470px}.v-virada .celular{scale:.8}
+}
+@media (max-width:560px){
+ .sec{padding-block:44px}
+ .v-hero{padding-top:70px}
+ .sec-h{margin-bottom:18px}
+ .final h2{font-size:28px}.final{padding-block:56px}.final .garante{font-size:13.5px}
+}
+
+/* ===== VSL v3: hierarquia da primeira tela ===== */
+.v-kicker{margin:0 auto 6px;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.v-hero h1{font-size:clamp(30px,8.4vw,58px);line-height:1.04;max-width:12em}
+.v-hero h1 em{display:block;color:var(--champ)}
+.v-dica{display:inline-flex;align-items:center;gap:8px;margin:14px auto 12px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13.5px;font-weight:600;color:#DCE7E0}
+.pulso{width:8px;height:8px;border-radius:50%;background:#E10600;box-shadow:0 0 0 0 rgba(225,6,0,.6);animation:bip 1.6s infinite;flex:none}
+@keyframes bip{70%{box-shadow:0 0 0 8px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}
+.v-confia{display:grid;grid-template-columns:repeat(3,1fr);margin:14px auto 0;max-width:460px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
+.v-confia div{padding:10px 6px;display:flex;flex-direction:column;gap:2px}
+.v-confia div+div{border-left:1px solid var(--line)}
+.v-confia b{font-size:14px;color:var(--ink);white-space:nowrap}.v-confia b s{color:var(--muted);font-weight:500;font-size:12px}
+.v-confia small{font-size:11.5px;color:var(--muted)}
+
+/* ===== VSL v4 ===== */
+.v-eb{margin:0 auto 12px;font-size:11px;white-space:nowrap}
+@media (max-width:560px){.v-eb{font-size:clamp(8.4px,2.45vw,11px);letter-spacing:.03em;padding:6px 10px;gap:6px}}
+.v-hero h1{font-size:clamp(34px,10vw,64px);line-height:1.02;max-width:11em;letter-spacing:-.03em}
+.v-hero h1 em{display:inline;color:var(--champ)}
+/* titulo em 2 linhas fixas, que cabem em qualquer celular */
+.v-hero h1{max-width:none;font-size:min(64px,calc((100vw - 36px) / 12.6))}.v-hero h1 .l{display:block;white-space:nowrap;line-height:1.05}
+.v-hero .v-sub2{white-space:nowrap;font-size:min(24px,calc((100vw - 36px) / 19.2))}
+.v-dica{white-space:nowrap;max-width:calc(100vw - 24px);font-size:min(13.5px,calc((100vw - 64px) / 27));padding:7px 12px;gap:7px}
+.v-sub2{margin:10px auto 0;font-size:clamp(18px,5vw,24px);font-weight:700;color:#F4EEDF;font-family:var(--disp)}
+.vsl .vsl-som{z-index:3;white-space:nowrap}
+.vsl iframe{pointer-events:none}
+.vsl.som iframe{pointer-events:auto}
+
+/* ===== VSL v4: distâncias no celular ===== */
+@media (max-width:980px){
+ .v-virada .v-dupla>.palco{height:520px;margin:4px auto 8px}
+ .v-virada .v-dupla .celular{width:min(230px,60vw);scale:1}
+}
+@media (max-width:560px){
+ .sec{padding-block:30px}
+ .v-hero{padding-bottom:6px}
+ .sec-h{margin-bottom:14px}.sec-h h2{margin:8px 0 10px}
+ #oferta .sec-h{margin-bottom:30px}
+ .ctas{margin-top:16px}
+ .garante{margin-top:12px}
+ .final{padding-block:40px}
+ .carrossel{height:470px;margin-top:0}
+ .v-dupla{gap:16px}
+ .faq details summary{padding-block:14px}
+}
+
+/* ===== VSL v5: barrinha do vídeo + oferta travada até 1:40 ===== */
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.35);z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;transform:translateZ(0)}
+.vsl-bar.on{opacity:1}
+.vsl-bar i{display:block;height:100%;width:0;background:#E10600;box-shadow:0 0 10px rgba(225,6,0,.7);transition:width .25s linear}
+.v-trava{display:none;margin:0 auto 4px;max-width:460px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px dashed rgba(232,217,174,.45);text-align:center}
+.v-trava b{display:block;font-family:var(--disp);font-size:16.5px;color:var(--champ)}
+.v-trava small{display:block;margin-top:4px;font-size:13px;color:#DCE7E0;line-height:1.35}
+.v-trava .t{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(225,6,0,.16);color:#fff;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+body.trava .v-trava{display:block}
+body.trava main>section:not(.v-hero),body.trava .v-hero .ctas,body.trava .barra,body.trava .nav .compra{display:none!important}
+body.solta main>section:not(.v-hero),body.solta .v-hero .ctas{animation:surge .7s ease both}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vsl-play.fora{display:none}
+.checkout.indo{opacity:.92;pointer-events:none}.roda{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;margin-right:6px;animation:gira .7s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.vsl .vsl-som{z-index:7;font-size:15px;padding:13px 22px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.vsl .vsl-som.fora{display:none}
+body.trava .v-confia,body.trava footer,body.trava .nav nav{display:none!important}
+
+/* proposta 19/12: aviso de som grande em cima do vídeo (estilo VSL) */
+.vsl .vsl-som{position:absolute;inset:0;left:0;bottom:0;transform:none;width:100%;height:100%;padding:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;background:linear-gradient(180deg,rgba(4,25,15,0) 35%,rgba(4,25,15,.5));box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer;z-index:7;animation:none!important;transform:none!important}
+.vsl .vsl-som.fora{display:none}
+.ss-card{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;background:#E8D9AE;color:#04190F;box-shadow:0 12px 34px rgba(0,0,0,.55);animation:ssbrilho 1.8s ease-in-out infinite;text-align:left;max-width:86%}
+.ss-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#04190F;font-size:24px}
+.ss-tx small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.75}
+.ss-tx b{display:block;font-size:clamp(19px,5.6vw,26px);line-height:1.1;font-weight:800;white-space:nowrap}
+@keyframes ssbrilho{0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 0 rgba(232,217,174,.55)}50%{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 9px rgba(232,217,174,0)}}
 </style>
 <link rel="preconnect" href="https://app.cklife.com.br">
 <link rel="prefetch" href="https://app.cklife.com.br/" as="document">
 </head>
 <body>
+<script>/* oferta travada até o tempo do painel; quem já liberou antes (ou ?livre=1) vê tudo direto. No modo teste começa SEMPRE travada */
+try{if(window.CK_TESTE)localStorage.removeItem("ck_vsl_livre");/* /oferta: VSL sempre desbloqueada */}catch(e){}</script>
 <canvas id="luz" aria-hidden="true"></canvas><div class="grao" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="marca" href="#topo" aria-label="CK Life"><img src="/assets/icone-192.png" alt="" width="40" height="40">CK <b>Life</b></a>
-  <nav aria-label="Seções"><a href="#como">Benefícios</a><a href="#app">O app</a><a href="#oferta">Oferta</a><a href="#duvidas">Dúvidas</a></nav>
-  <a class="btn btn-ouro btn-sm compra" href="#oferta" data-cta="nav">Entrar por R$ 47,99</a>
+  <a class="btn btn-ouro btn-sm compra" href="#oferta" data-cta="nav">Quero começar · R$ 47,99</a>
 </div></header>
 
 <main id="topo">
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="eyebrow rv"><i></i>Mais de 230 mulheres já se cadastraram no CK Life</span>
-    <h1 class="rv d1" style="font-size:clamp(36px,5.6vw,72px)">Emagrecer em casa, <em>sem precisar ir à academia todos os dias.</em></h1>
-    <p class="sub rv d2"><b style="display:block;font-size:1.3em;line-height:1.25;color:#F4EEDF;margin-bottom:8px">Treinos em casa e 200 receitas saudáveis.</b>Está na hora de mudar de verdade, começando pela sua rotina. Hoje, dê esse passo.</p>
-    <div class="ctas rv d3"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="hero">ENTRAR AGORA →</a></div><p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
-    <div class="oferta-topo rv d3"><span class="ot-de">12 meses no plano mensal: <s>R$ 239,88</s></span><span class="ot-por">por apenas <b>R$ 47,99</b></span><span class="ot-eco">12 meses de acesso · economize R$ 191,89</span><small>Pagamento único. Sem mensalidade. Entre agora e não perca essa chance.</small></div>
+<!-- 1. ABERTURA + VSL -->
+<section class="v-hero"><div class="wrap">
+  
+  <h1 class="bloco"><span class="l">Você, mulher, já se prometeu</span> <span class="l"><em>emagrecer</em> quantas vezes?</span></h1>
+  <script>(function(){const h=document.querySelector(".v-hero h1.bloco");if(!h)return;const ls=[...h.querySelectorAll(".l")];
+const fit=()=>{const W=Math.min(h.parentNode.clientWidth-8,620);ls.forEach(l=>{l.style.fontSize="40px";l.style.display="inline-block";const w=l.getBoundingClientRect().width;l.style.fontSize=(40*W/w).toFixed(2)+"px";l.style.display="block"})};
+fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);})();</script>
+  <p class="v-sub2">Dessa vez, você não vai estar sozinha.</p>
+  <p class="v-dica"><span class="pulso"></span><span>Aperte o play: pode ser seu último recomeço, 2027 é nosso.</span></p>
+  <div class="vsl" id="vsl">
+    <video id="vsl-v" src="/vsl/video/vsl.mp4?v=2" poster="/vsl/img/vsl-capa.jpg?v=2" muted autoplay playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+    <button class="vsl-play fora" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span></span></button>
+    <button class="vsl-som fora" id="vsl-som" type="button" aria-label="Toque para ouvir o vídeo do início"><span class="ss-card"><span class="ss-ic">🔊</span><span class="ss-tx"><small>SEU VÍDEO JÁ COMEÇOU</small><b>Toque para ouvir</b></span></span></button>
+    <div class="vsl-bar" id="vsl-bar" aria-hidden="true"><i></i></div>
   </div>
-  <div class="palco" id="palco" aria-label="App CK Life no celular">
-    <div class="halo"></div>
-    <div class="celular" id="celular"><div class="corpo"></div><div class="lateral"></div>
-      <div class="tela" id="tela"><img fetchpriority="high" class="on" src="/oferta/img/app-inicio.webp" alt="Tela inicial real do CK Life"><img data-src="/oferta/img/app-exec.webp" alt="Treino guiado com contagem de repetições"><img data-src="/oferta/img/app-nutricao.webp" alt="Receitas com foto"><img data-src="/oferta/img/app-receita.webp" alt="Receita com modo cozinha por voz"><img data-src="/oferta/img/app-jornada.webp" alt="Minha Jornada"></div>
-      <div class="ilha"></div><div class="reflexo"></div></div>
-    <div class="flutua f1"><span class="em">🎙️</span><span><b>Treino guiado por voz</b><small>Explica cada exercício e conta com você</small></span></div>
-    <div class="flutua f2"><span class="em">🥗</span><span><b>200 receitas</b><small>Cardápio para a sua meta de calorias</small></span></div>
-    <div class="flutua f3"><span class="em">📈</span><span><b>Sua evolução</b><small>Peso, medidas, água e treinos</small></span></div>
-  </div>
-</div></section>
-
-<div class="faixa" aria-hidden="true"><div><span>Alimentação</span><span>Treino em casa</span><span>Evolução</span><span>Um único aplicativo</span><span>R$ 47,99 por 12 meses</span><span>Alimentação</span><span>Treino em casa</span><span>Evolução</span><span>Um único aplicativo</span><span>R$ 47,99 por 12 meses</span></div></div>
-
-<section class="sec" id="como"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Três pilares</span><h2>Tudo o que sua rotina precisa, <span class="ouro">no mesmo lugar</span>.</h2></div>
-  <div class="tres">
-    <article class="card tilt rv"><div class="ic">🥗</div><h3>Alimentação</h3><p>200 receitas com foto e um cardápio do dia montado para a sua meta de calorias. Metas de proteína e água e diário de refeições.</p><div class="img mos rec"><figure><img src="/oferta/img/rec-caesar.webp" alt="Salada Caesar com frango grelhado" loading="lazy"><figcaption><b>Salada Caesar fit</b><span>280 kcal · 32 g proteína · 15 min</span></figcaption></figure><figure><img src="/oferta/img/rec-omelete.webp" alt="Omelete de espinafre e queijo branco" loading="lazy"><figcaption><b>Omelete de espinafre</b><span>260 kcal</span></figcaption></figure><figure><img src="/oferta/img/rec-iogurte.webp" alt="Iogurte com granola e frutas" loading="lazy"><figcaption><b>Iogurte com granola</b><span>300 kcal</span></figcaption></figure></div></article>
-    <article class="card tilt rv d1"><div class="ic">🏠</div><h3>Treino em casa</h3><p>Treinos de 5 a 45 minutos, sem equipamento, guiados por voz. Um Plano do Ano montado pelo seu objetivo, nível e tempo.</p><div class="img mos tre"><figure><img src="/oferta/img/tre-agachamento.webp" alt="Mulher fazendo agachamento sumô" loading="lazy"><figcaption><b>Agachamento sumô</b></figcaption></figure><figure><img src="/oferta/img/tre-afundo.webp" alt="Mulher fazendo afundo" loading="lazy"><figcaption><b>Afundo</b></figcaption></figure><figure><img src="/oferta/img/tre-prancha.webp" alt="Mulher fazendo prancha" loading="lazy"><figcaption><b>Prancha</b></figcaption></figure></div></article>
-    <article class="card tilt rv d2"><div class="ic">📈</div><h3>Evolução</h3><p>Peso, medidas, água, sequência de treinos e conquistas. Seu histórico fica salvo na sua conta, mesmo se trocar de celular.</p><div class="img evo" role="img" aria-label="Exemplo da Minha Jornada no app: dias ativos, treinos, minutos e conquistas"><div class="evo-n"><div><b>12</b><span>dias ativos</span></div><div><b>12</b><span>treinos</span></div><div><b>240</b><span>minutos</span></div><div><b>3</b><span>maior sequência</span></div></div><div class="evo-m"><span>🌱 Primeiro treino</span><span>💪 10 treinos</span><span>🔥 3 dias seguidos</span></div></div></article>
+  <div class="v-trava" id="v-trava" aria-live="polite"><b>🔒 Tem uma condição especial guardada pra você</b><small>Ela aparece aqui embaixo enquanto você assiste. Não sai do vídeo.</small><span class="t" id="v-trava-t">Libera em 1:40</span></div>
+  <div class="ctas c"><a class="btn btn-ouro brilho compra grande" href="#oferta" data-cta="v-hero">SIM, EU QUERO COMEÇAR HOJE →</a></div>
+  <div class="v-confia">
+    <div><b>🛡️ 7 dias</b><small>de garantia</small></div>
+    <div><b>💚 +230</b><small>já estão no CK Life</small></div>
+    <div><b><s>R$ 239</s> R$ 47,99</b><small>12 meses, à vista</small></div>
   </div>
 </div></section>
 
-<section class="sec" id="app" style="padding-top:0"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Tecnologia a seu favor</span><h2>Um app que <span class="ouro">treina com você</span>.</h2><p>Telas reais do CK Life.</p></div>
-  <div class="demos">
-    <article class="demo rv"><figure><img src="/oferta/img/app-expl.webp" alt="Explicação do exercício antes de começar" loading="lazy"></figure><div><span class="tag">Treino guiado por voz</span><h3>Uma voz te conduz do começo ao fim</h3><p>Antes de cada exercício o app explica como fazer. Depois conta "3, 2, 1, vai!", marca o tempo, avisa o descanso e te incentiva até o fim.</p></div></article>
-    <article class="demo rv"><figure><img src="/oferta/img/app-exec.webp" alt="Treino com o botão Contar com a câmera" loading="lazy"></figure><div><span class="tag">Câmera que conta repetições</span><h3>Apoie o celular e deixe a câmera contar</h3><p>O celular reconhece o movimento do seu corpo e conta as repetições por você, com dicas simples de postura. Tudo acontece no aparelho: nada é gravado nem enviado.</p></div></article>
-    <article class="demo rv"><figure><img src="/oferta/img/app-receita.webp" alt="Receita com modo cozinha por voz" loading="lazy"></figure><div><span class="tag">Cardápio pela sua meta</span><h3>Sua meta de calorias vira cardápio</h3><p>Com seu peso, altura e objetivo, o app calcula suas metas do dia e monta um cardápio com as receitas. No modo cozinha, ele lê o passo a passo em voz alta.</p></div></article>
+<!-- 2. DOR -->
+<section class="sec v-dor"><div class="wrap estreito">
+  <div class="sec-h c rv"><span class="eb">Seja sincera com você</span><h2>Quantas dessas <span class="ouro">já aconteceram com você?</span></h2></div>
+  <ul class="dores rv">
+    <li>Começa na segunda cheia de vontade… e na quarta já parou.</li>
+    <li>Chega em casa cansada, ainda tem casa, filho, trabalho. Sobra tempo pra todo mundo, menos pra você.</li>
+    <li>Academia é cara, longe, e dá vergonha de treinar na frente dos outros.</li>
+    <li>Já salvou mil vídeos de treino e receita. Não fez nenhum.</li>
+    <li>Não sabe o que comer. Cansou de dieta que dura três dias.</li>
+    <li>Olha no espelho e pensa: <i>“eu já fui mais eu”</i>.</li>
+  </ul>
+  <div class="verdade rv"><b>O problema nunca foi você.</b> Foi tentar sozinha, sem um plano, sem ninguém do seu lado nos dias em que a vontade some.</div>
+  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-dor">NÃO QUERO MAIS ESTAR SOZINHA →</a></div>
+  <p class="garante">🛡️ 7 dias de garantia · 💚 Mais de 230 mulheres já estão no CK Life</p>
+</div></section>
+
+<!-- 3. VIRADA + CELULAR -->
+<section class="sec v-virada"><div class="wrap">
+  <div class="v-dupla">
+    <div>
+      <div class="sec-h rv"><span class="eb">A virada</span><h2>Um app que <span class="ouro">pensa em você.</span></h2></div>
+      <p class="rv">Você abre e ele já diz o que fazer hoje: o treino, o que comer, quanta água beber. Sem academia e sem equipamento.</p>
+      <ul class="v-lista rv">
+        <li><b>Treino de 5 a 45 minutos em casa,</b> guiado por voz do começo ao fim.</li>
+        <li><b>Cardápio do dia pela sua meta,</b> com 200 receitas com foto.</li>
+        <li><b>Coach todos os dias</b> te lembrando de você.</li>
+        <li><b>Comunidade só de mulheres</b> passando pelo mesmo que você.</li>
+      </ul>
+    </div>
+    <div class="palco" id="palco" aria-label="App CK Life no celular">
+      <div class="halo"></div>
+      <div class="celular" id="celular"><div class="corpo"></div><div class="lateral"></div>
+        <div class="tela" id="tela"><img class="on" src="/oferta/img/app-inicio.webp" alt="Tela inicial real do CK Life"><img data-src="/oferta/img/app-exec.webp" alt="Treino guiado"><img data-src="/oferta/img/app-nutricao.webp" alt="Receitas com foto"><img data-src="/oferta/img/app-dificil.webp" alt="Hoje tá difícil?"><img data-src="/oferta/img/app-comunidade.webp" alt="Comunidade"></div>
+        <div class="ilha"></div><div class="reflexo"></div></div>
+      <div class="flutua f1"><span class="em">🎙️</span><span><b>Guiado por voz</b><small>Explica e conta com você</small></span></div>
+      <div class="flutua f2"><span class="em">🥗</span><span><b>200 receitas</b><small>Pela sua meta</small></span></div>
+      <div class="flutua f3"><span class="em">💚</span><span><b>Você não está só</b><small>Coach e comunidade</small></span></div>
+    </div>
   </div>
+</div></section>
+
+<!-- 4. DIAS DIFÍCEIS -->
+<section class="sec v-dificil"><div class="wrap">
+  <div class="v-dupla inv">
+    <figure class="v-tela gira rv"><img src="/oferta/img/app-dificil.webp" alt="Tela Hoje tá difícil? do CK Life" loading="lazy"></figure>
+    <div>
+      <div class="sec-h rv"><span class="eb">Os dias sem vontade</span><h2>Todo app funciona quando você está animada. <span class="ouro">O CK Life foi feito pros outros dias.</span></h2></div>
+      <p class="rv">Acordou cansada? Toque em <b>“Hoje tá difícil?”</b> e o app troca o treino por uma versão curta, possível pra hoje. Não é tudo ou nada. É não desistir de você.</p>
+      <p class="rv">E quando você some, o Coach chama. Sem culpa, sem cobrança, só lembrando da promessa que você fez.</p>
+      <div class="ctas rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="v-dificil">QUERO PARAR DE DESISTIR DE MIM →</a></div>
+      <p class="garante esq">🛡️ 7 dias de garantia · 💚 Mais de 230 mulheres já estão no CK Life</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5. COMUNIDADE -->
+<section class="sec v-comu"><div class="wrap">
+  <div class="v-dupla">
+    <div>
+      <div class="sec-h rv"><span class="eb">Você não está sozinha</span><h2>Aqui ninguém te julga. <span class="ouro">Todo mundo te entende.</span></h2></div>
+      <p class="rv">Uma comunidade só de mulheres, dentro do app. Gente que também tem filho, trabalho, pouco tempo e um dia ruim de vez em quando. Você posta seu treino, recebe apoio e apoia quem está começando.</p>
+      <p class="rv">E tem os <b>desafios em turma</b>: todo mundo começa no mesmo dia e uma puxa a outra.</p>
+    </div>
+    <figure class="v-tela gira rv"><img src="/oferta/img/app-comunidade.webp" alt="Comunidade do CK Life" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<!-- 6. POR DENTRO (carrossel) -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h c rv"><span class="eb">Por dentro do app</span><h2>Telas reais. <span class="ouro">Arraste pra ver.</span></h2></div>
   <div class="carrossel" id="carrossel"><div class="anel" id="anel">
     <figure><img src="/oferta/img/app-inicio.webp" alt="Seu dia" loading="lazy"><figcaption>Seu dia</figcaption></figure>
     <figure><img src="/oferta/img/app-treinos.webp" alt="Treinos" loading="lazy"><figcaption>Treinos</figcaption></figure>
@@ -299,60 +499,75 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <figure><img src="/oferta/img/app-comunidade.webp" alt="Comunidade" loading="lazy"><figcaption>Comunidade</figcaption></figure>
     <figure><img src="/oferta/img/app-jornada.webp" alt="Sua jornada" loading="lazy"><figcaption>Sua jornada</figcaption></figure>
   </div></div>
-  <div class="ctas c rv"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="demo">QUERO COMEÇAR AGORA →</a></div><p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Tudo incluído</span><h2>O que você recebe por <span class="ouro">R$ 47,99</span>.</h2></div>
-  <div class="tudo rv">
-    <div><h3>🥗 Alimentação</h3><ul><li>200 receitas com foto</li><li>Cardápio do dia para a sua meta</li><li>Metas de calorias, proteína e água</li><li>Diário de refeições</li><li>Modo cozinha por voz</li></ul></div>
-    <div><h3>🏠 Treinos</h3><ul><li>Plano do Ano com 52 semanas</li><li>Programas completos</li><li>Treinos de 5 a 45 minutos</li><li>Guiados por voz, sem equipamento</li><li>Câmera que conta repetições</li><li>Corrida e caminhada com cronômetro</li><li>Desafios de 21 e 30 dias</li></ul></div>
-    <div><h3>📈 Evolução</h3><ul><li>Peso com gráfico e medidas</li><li>Copos de água por dia</li><li>Sequência, recordes e 38 conquistas</li><li>Minha Jornada: sua história no app</li><li>Histórico salvo na sua conta</li></ul></div>
-    <div><h3>💚 Apoio</h3><ul><li>Coach CK Life todos os dias</li><li>Comunidade só de mulheres</li><li>Meu Ciclo, privado</li><li>Sem anúncios</li><li>Instala no iPhone e no Android</li></ul></div>
+<!-- 7. SOZINHA x COM CK LIFE -->
+<section class="sec" style="padding-top:0"><div class="wrap estreito">
+  <div class="sec-h c rv"><span class="eb">A diferença</span><h2>Tentando sozinha <span class="ouro">x</span> com o CK Life</h2></div>
+  <div class="vs rv">
+    <div class="vs-col nao"><h3>Sozinha</h3><ul><li>Não sabe por onde começar</li><li>Treino solto da internet</li><li>Dieta que ninguém aguenta</li><li>Um dia ruim e você larga tudo</li><li>Ninguém percebe quando você some</li></ul></div>
+    <div class="vs-col sim"><h3>Com o CK Life</h3><ul><li>O app diz o que fazer hoje</li><li>Plano do ano pelo seu nível e tempo</li><li>Cardápio com comida de verdade</li><li>“Hoje tá difícil?” e você segue</li><li>Coach e comunidade do seu lado</li></ul></div>
   </div>
 </div></section>
 
-<section class="sec" id="oferta" style="padding-top:0"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Oferta especial</span><h2>365 dias para construir uma <span class="ouro">rotina mais saudável</span>.</h2><p>Um único pagamento. Sem mensalidade. Sem renovação automática.</p></div>
-  <article class="plano top unico tilt rv"><span class="selo">VOCÊ ECONOMIZA R$ 191,89</span><h3>CK Life PRO · 12 meses</h3><p class="desc">Alimentação, treino e evolução em um único aplicativo.</p>
-    <p class="de">12 meses no plano mensal: <s>R$ 239,88</s></p><p class="hoje">Por apenas</p><div class="preco"><b><i>R$</i>47<i>,99</i></b></div><p class="dia">12 meses de acesso. Pague uma vez, menos de R$ 0,14 por dia.</p>
-    <ul><li>Acesso completo por 12 meses</li><li>200 receitas e cardápio pela sua meta</li><li>Treinos em casa guiados por voz</li><li>Acompanhamento de peso, medidas e água</li><li>Coach e comunidade</li><li>Sem mensalidade e sem renovação automática</li></ul>
-    <a class="btn btn-ouro brilho checkout" href="#oferta" data-plano="pro_anual_47" data-valor="47.99" target="_blank" rel="noopener" style="min-height:60px;font-size:17px">ENTRAR AGORA →</a><p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p></article>
-  <div class="selos rv"><span>Pagamento seguro pela Kiwify</span><span>7 dias de direito de arrependimento</span></div>
-  <p class="nota rv">Ao comprar, você concorda com os <a href="/termos/" style="color:var(--champ)">Termos de uso</a> e a <a href="/privacidade/" style="color:var(--champ)">Política de privacidade</a>. Dúvidas: <a href="mailto:suporte@cklife.com.br" style="color:var(--champ)">suporte@cklife.com.br</a>.</p>
+<!-- 8. OFERTA -->
+<section class="sec" id="oferta" style="padding-top:0"><div class="wrap estreito">
+  <div class="sec-h c rv"><span class="eb">Sua decisão de hoje</span><h2>Um ano inteiro cuidando de você <span class="ouro">por menos de R$ 0,14 por dia.</span></h2></div>
+  <article class="plano top unico rv"><span class="selo">VOCÊ ECONOMIZA R$ 191,89</span>
+    <img class="v-prod" src="/vsl/img/produto.jpg" alt="CK Life PRO 12 meses" loading="lazy">
+    <h3>CK Life PRO · 12 meses</h3>
+    <ul><li>Treinos em casa de 5 a 45 min, guiados por voz</li><li>Plano do Ano com 52 semanas</li><li>200 receitas e cardápio pela sua meta</li><li>Peso, medidas, água e sua jornada</li><li>Coach todos os dias</li><li>Comunidade e desafios só de mulheres</li><li>Sem mensalidade e sem renovação automática</li></ul>
+    <p class="de">12 meses no plano mensal: <s>R$ 239,88</s></p><p class="hoje">Hoje, pagamento único de</p><div class="preco"><b><i>R$</i>47<i>,99</i></b></div><p class="dia">Pix ou cartão. Acesso liberado na hora.</p>
+    <a class="btn btn-ouro brilho checkout grande" href="#oferta" data-plano="pro_anual_47" data-valor="47.99" target="_blank" rel="noopener">QUERO MEU ACESSO →</a>
+    <p class="garante">🛡️ 7 dias de garantia · 🔒 Pagamento seguro pela Kiwify</p></article>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Depois da compra</span><h2>Do pagamento ao <span class="ouro">primeiro treino</span>.</h2></div>
-  <div class="passos"><div class="passo rv"><h3>Pague com segurança</h3><p>Pix ou cartão de crédito à vista, pela Kiwify. Um pagamento único de R$ 47,99.</p></div><div class="passo rv d1"><h3>Crie sua conta</h3><p>Abra o app e use o mesmo e-mail da compra. O acesso PRO ativa sozinho.</p></div><div class="passo rv d2"><h3>Instale e comece</h3><p>O app mostra como colocar na tela inicial do iPhone ou do Android. Responda 7 perguntas e faça seu primeiro treino.</p></div></div>
+<!-- 9. GARANTIA -->
+<section class="sec" style="padding-top:0"><div class="wrap estreito">
+  <div class="v-garantia rv">
+    <div class="v-selo"><b>7</b><span>DIAS</span></div>
+    <div><h3>Risco zero pra você.</h3><p>Entre, treine, teste as receitas, fale com a comunidade. Se em 7 dias você sentir que não é pra você, é só pedir dentro do prazo e você recebe 100% do valor de volta.</p></div>
+  </div>
 </div></section>
 
-<section class="sec" id="duvidas" style="padding-top:0"><div class="wrap">
-  <div class="sec-h c rv"><span class="eb">Dúvidas</span><h2>Perguntas <span class="ouro">frequentes</span></h2></div>
+<!-- 10. PRA QUEM É -->
+<section class="sec" style="padding-top:0"><div class="wrap estreito">
+  <div class="sec-h c rv"><h2>O CK Life é <span class="ouro">pra você?</span></h2></div>
+  <div class="vs rv">
+    <div class="vs-col sim"><h3>É pra você se…</h3><ul><li>Quer treinar em casa, no seu horário</li><li>Está começando do zero ou recomeçando</li><li>Tem pouco tempo</li><li>Precisa de alguém do lado pra não desistir</li></ul></div>
+    <div class="vs-col nao"><h3>Não é pra você se…</h3><ul><li>Procura remédio ou fórmula mágica</li><li>Quer resultado sem fazer nada</li><li>Não está disposta a tentar por 7 dias</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 11. OBJEÇÕES -->
+<section class="sec" id="duvidas" style="padding-top:0"><div class="wrap estreito">
+  <div class="sec-h c rv"><span class="eb">Ainda com dúvida?</span><h2>A gente <span class="ouro">responde.</span></h2></div>
   <div class="faq rv">
-    <details><summary>É assinatura? Vai cobrar de novo?</summary><p>Não. É um pagamento único de R$ 47,99 que libera 12 meses de CK Life PRO. Não há mensalidade nem renovação automática. Depois dos 12 meses o acesso termina e nada é cobrado.</p></details>
-    <details><summary>Como recebo o acesso?</summary><p>Depois do pagamento, abra o app e entre (ou crie sua conta) com o mesmo e-mail usado na compra. O PRO ativa sozinho.</p></details>
-    <details><summary>Como instalo no celular?</summary><p>O CK Life abre pelo navegador e o próprio app mostra o passo a passo para colocar o ícone na tela inicial. No iPhone: Safari, Compartilhar, "Adicionar à Tela de Início". No Android: Chrome, Instalar. Não precisa de loja de aplicativos.</p></details>
-    <details><summary>O cardápio é uma dieta personalizada?</summary><p>O app calcula suas metas de calorias, proteína e água pelo seu peso, altura e objetivo, e monta o cardápio do dia com as 200 receitas. Ele não considera alergias ou restrições e não substitui nutricionista.</p></details>
+    <details><summary>Não tenho tempo. Funciona pra mim?</summary><p>Funciona. Tem treino de 5 minutos. E nos dias corridos, o “Hoje tá difícil?” monta uma versão curta pra você não zerar.</p></details>
+    <details><summary>Nunca treinei / estou muito fora de forma.</summary><p>O app começa perguntando seu nível e monta o plano a partir dele. Cada exercício é explicado antes, com a voz te guiando.</p></details>
+    <details><summary>Já baixei outros apps e larguei. Por que esse seria diferente?</summary><p>Porque o CK Life não te deixa sozinha: Coach todos os dias, comunidade de mulheres, desafios em turma e um plano que se adapta aos dias ruins.</p></details>
     <details><summary>Preciso de academia ou equipamento?</summary><p>Não. Os treinos são pensados para casa, com o peso do corpo.</p></details>
-    <details><summary>Se eu trocar de celular, perco meu histórico?</summary><p>Não. Seus treinos, peso, medidas e registros ficam salvos na sua conta. É só entrar com o mesmo e-mail.</p></details>
-    <details><summary>O pagamento é seguro? E se eu me arrepender?</summary><p>O pagamento é feito pela Kiwify, com Pix ou cartão. Você tem 7 dias de direito de arrependimento: pediu dentro do prazo, recebe o valor de volta.</p></details>
-    <details><summary>Vocês prometem que eu vou emagrecer?</summary><p>Não prometemos resultado mágico. Entregamos as ferramentas para você manter a constância: treino, alimentação, acompanhamento e comunidade.</p></details>
-    <details><summary>Preciso de ajuda. Com quem falo?</summary><p>Escreva para suporte@cklife.com.br que a gente te ajuda.</p></details>
+    <details><summary>É assinatura? Vai cobrar de novo?</summary><p>Não. É um pagamento único de R$ 47,99 que libera 12 meses de CK Life PRO. Sem mensalidade e sem renovação automática.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Depois do pagamento, abra o app e entre com o mesmo e-mail da compra. O PRO ativa sozinho. Funciona no iPhone e no Android, sem loja de aplicativos.</p></details>
+    <details><summary>Vocês prometem que eu vou emagrecer?</summary><p>Não prometemos resultado mágico. A gente entrega o plano, a rotina e as pessoas do seu lado pra você manter a constância. A constância é sua, e a gente segura sua mão.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias. Pediu dentro do prazo, recebe o valor de volta. Suporte: suporte@cklife.com.br</p></details>
   </div>
 </div></section>
 
+<!-- 12. FECHAMENTO -->
 <section class="final"><div class="wrap">
-  <h2 class="rv">Um ano inteiro cuidando de você <span class="ouro">por R$ 47,99.</span></h2>
-  <p class="rv d1">Alimentação, treino e evolução em um único aplicativo. Pagamento único, sem mensalidade.</p>
-  <a class="btn btn-ouro brilho compra rv d2" href="#oferta" data-cta="final" style="min-height:62px;font-size:18px;padding:0 36px">ENTRE AGORA E NÃO PERCA ESSA CHANCE →</a><p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
+  <h2 class="rv">Daqui a um ano, você vai lembrar <span class="ouro">do dia em que decidiu parar de adiar.</span></h2>
+  <p class="rv d1">Esse dia pode ser hoje. Você se prometeu. A gente está aqui pra te ajudar a cumprir.</p>
+  <a class="btn btn-ouro brilho compra rv d2 grande" href="#oferta" data-cta="final">EU ME ESCOLHO HOJE →</a>
+  <p class="garante">🛡️ 7 dias de garantia: não gostou, recebe o dinheiro de volta · 💚 Mais de 230 mulheres já estão no CK Life</p>
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="marca" href="#topo"><img src="/assets/icone-192.png" alt="" width="40" height="40">CK <b>Life</b></a>
-  <nav><a href="#oferta">Oferta</a><a href="#duvidas">Dúvidas</a><a href="#" data-app="/">Entrar no app</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade</a><a href="mailto:suporte@cklife.com.br?subject=Ajuda%20com%20o%20CK%20Life">Suporte: suporte@cklife.com.br</a></nav><span>© 2026 CK Life · Create. Keep. Live.</span></div></footer>
 
-<div class="barra" id="barra"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="barra">ENTRAR AGORA · R$ 47,99</a></div>
+<footer><div class="wrap"><a class="marca" href="#topo"><img src="/assets/icone-192.png" alt="" width="40" height="40">CK <b>Life</b></a>
+  <nav><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade</a><a href="mailto:suporte@cklife.com.br?subject=Ajuda%20com%20o%20CK%20Life">Suporte: suporte@cklife.com.br</a></nav><span>© 2026 CK Life · Create. Keep. Live.<br><small style="opacity:.7">ROITY BUSINESS SOLUTIONS LTDA · CNPJ 53.472.596/0001-99</small></span></div></footer>
+
+<div class="barra" id="barra"><a class="btn btn-ouro brilho compra" href="#oferta" data-cta="barra">QUERO COMEÇAR · R$ 47,99</a></div>
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies"><p>Usamos cookies para medir nossos anúncios. Nenhum dado de saúde é usado. <a href="/privacidade/" style="text-decoration:underline">Saiba mais</a>.</p><div><button class="btn btn-vidro btn-sm" id="ck-nao">Recusar</button><button class="btn btn-ouro btn-sm" id="ck-sim">Aceitar</button></div></div>
 
 <script>
@@ -377,7 +592,7 @@ function pixel(){ if(window.fbq || window.CK_TESTE) return; !function(f,b,e,v,n,
 const ev = (n, d) => { try{ window.fbq && fbq('track', n, d || {}, { eventID: n + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) }); }catch(e){} };
 let ck = null; try{ ck = localStorage.getItem(CK); }catch(e){}
 /* pixel liga na entrada (interesse legitimo, com aviso e opcao de recusa); quem recusou nao e medido */
-if(ck !== "nao") pixel(); if(!ck) setTimeout(() => $("#cookies").classList.add("on"), 1200);
+if(ck !== "nao") pixel(); if(!ck){ const mostraCk = () => $("#cookies").classList.add("on"); if(document.body.classList.contains("trava")){ const ob = new MutationObserver(() => { if(!document.body.classList.contains("trava")){ ob.disconnect(); setTimeout(mostraCk, 4000); } }); ob.observe(document.body, { attributes: true, attributeFilter: ["class"] }); } else setTimeout(mostraCk, 1200); }
 $("#ck-sim").onclick = () => { try{ localStorage.setItem(CK, "sim"); }catch(e){} $("#cookies").classList.remove("on"); pixel(); atualizaLinks(); };
 $("#ck-nao").onclick = () => { try{ localStorage.setItem(CK, "nao"); }catch(e){} try{ window.fbq && fbq("consent", "revoke"); ["_fbp","_fbc"].forEach(n => { document.cookie = n + "=; Max-Age=0; path=/"; document.cookie = n + "=; Max-Age=0; path=/; domain=." + location.hostname.replace(/^www\./, ""); }); }catch(e){} $("#cookies").classList.remove("on"); atualizaLinks(); };
 $$(".cta").forEach(a => a.addEventListener("click", e => {
@@ -389,11 +604,20 @@ $$(".cta").forEach(a => a.addEventListener("click", e => {
 addEventListener("pageshow", () => $$(".cta.indo").forEach(a => { a.classList.remove("indo"); if(a.dataset.txt) a.textContent = a.dataset.txt; }));
 /* checkout: leva os parâmetros do anúncio (utm) para a Kiwify */
 const linkCheckout = () => { if(!CHECKOUT_URL) return ""; const u = new URL(CHECKOUT_URL); if(utm) new URLSearchParams(utm).forEach((v, k) => { if(/^(utm_|src$|sck$)/.test(k)) u.searchParams.set(k, v); }); return u.toString(); };
-if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_blank"; a.rel = "noopener"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_47"; a.dataset.valor = a.dataset.valor || "47.99"; });
+if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_self"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_47"; a.dataset.valor = a.dataset.valor || "47.99"; });
 else $$(".checkout").forEach(a => a.removeAttribute("target"));
 let icUlt = 0; /* evita InitiateCheckout repetido por toque duplo */
 $$(".checkout").forEach(a => a.addEventListener("click", () => (Date.now() - icUlt > 15000) && (icUlt = Date.now()) && ev("InitiateCheckout", { content_name: a.dataset.plano, value: +a.dataset.valor, currency: "BRL" })));
-let viuPlanos = false; new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && !viuPlanos){ viuPlanos = true; ev("ViewContent", { content_name: "Oferta R$ 47,99", value: 47.99, currency: "BRL" }); } }), { threshold: .3 }).observe($("#oferta"));
+/* clique no checkout: resposta na hora (texto + rodinha) e abre na MESMA aba (mais rapido no celular e no navegador do Instagram) */
+$$(".checkout").forEach(a => a.addEventListener("click", e => {
+  if(!CHECKOUT_URL || !/^https:\/\/pay\.kiwify/.test(a.href) || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); if(a.classList.contains("indo")) return;
+  a.dataset.txt = a.dataset.txt || a.innerHTML; a.innerHTML = '<span class="roda"></span> ABRINDO PAGAMENTO SEGURO…'; a.classList.add("indo");
+  const href = a.href; setTimeout(() => location.href = href, 120);
+  setTimeout(() => { a.classList.remove("indo"); a.innerHTML = a.dataset.txt; }, 9000);
+}));
+addEventListener("pageshow", e => { if(e.persisted) $$(".checkout.indo").forEach(a => { a.classList.remove("indo"); a.innerHTML = a.dataset.txt; }); });
+let viuPlanos = false; new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && !viuPlanos){ viuPlanos = true; ev("ViewContent", { content_name: "VSL Oferta R$ 47,99", value: 47.99, currency: "BRL" }); } }), { threshold: .3 }).observe($("#oferta"));
 /* ===== Topo, barra fixa e revelar ao rolar ===== */
 const nav = $("#nav"), barra = $("#barra");
 /* a barra some em toda a área da oferta: não cobre preço, garantia nem termos */
@@ -404,11 +628,11 @@ const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting)
 $$(".rv").forEach(el => io.observe(el));
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ===== Celular 3D: segue o dedo/mouse e a rolagem; telas trocam sozinhas ===== */
-const cel = $("#celular"), palco = $("#palco"); let alvo = { x: -7, y: 4 }, atual = { x: -7, y: 4 };
+const cel = $("#celular"), palco = $("#palco"); cel.style.transform = "none"; let alvo = { x: -7, y: 4 }, atual = { x: -7, y: 4 };
 palco.addEventListener("pointermove", e => { const r = palco.getBoundingClientRect(); alvo.x = ((e.clientX - r.left) / r.width - .5) * 18; alvo.y = -((e.clientY - r.top) / r.height - .5) * 10; });
 palco.addEventListener("pointerleave", () => { alvo = { x: -7, y: 4 }; });
 let palcoVis = true; new IntersectionObserver(es => palcoVis = es[0].isIntersecting).observe(palco);
-(function anima(){ if(!calmo && palcoVis){ const t = performance.now() / 1000, sy = Math.min(1, scrollY / innerHeight);
+(function anima(){ if(false && !calmo && palcoVis){ const t = performance.now() / 1000, sy = Math.min(1, scrollY / innerHeight);
   atual.x += (alvo.x + Math.sin(t * .6) * 2 - atual.x) * .06; atual.y += (alvo.y + Math.cos(t * .5) * 1 - atual.y) * .06;
   cel.style.transform = `rotateY(${atual.x + sy * 7}deg) rotateX(${atual.y - sy * 4}deg) rotateZ(${1 - sy}deg) translateY(${-sy * 30}px)`; } requestAnimationFrame(anima); })();
 /* as outras telas do celular só carregam depois que a página abriu (página leve) */
@@ -457,11 +681,40 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   const tam = () => { const k = Math.min(1.5, devicePixelRatio) * .5; c.width = innerWidth * k; c.height = innerHeight * k; gl.viewport(0, 0, c.width, c.height); }; tam(); addEventListener("resize", tam);
   const t0 = performance.now(), passo = innerWidth < 981 ? 60 : 0; let ult = -1e3; (function q(){ const ag = performance.now(); if(!document.hidden && ag - ult >= passo){ ult = ag; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (performance.now() - t0) / 1000); gl.uniform1f(uS, Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(q); })();
 })();
+
+/* ===== VSL: vídeo próprio (arquivo no site, sem YouTube). Começa sozinho e mudo (regra dos navegadores); o toque liga o som e volta ao início ===== */
+(function(){ const box=$("#vsl"), som=$("#vsl-som"), v=$("#vsl-v"), play=$("#vsl-play"); if(!box || !v) return; let comSom=false, visto=0, TRAVA=100, t0=performance.now(), mediu=false;
+  /* tempo da trava vem do painel (Anúncios Meta › trava); se não responder, fica 1:40 */
+  try{ fetch("https://psxmyiudtuozasbqzvnu.supabase.co/rest/v1/app_config?chave=eq.vsl&select=valor",{ headers:{ apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzeG15aXVkdHVvemFzYnF6dm51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MDcxOTEsImV4cCI6MjEwODI4MzE5MX0.-uSUzK80Eh43YJzjLGh_yUN4tsw7DtejWiHqzQefPv8" } })
+    .then(r=>r.json()).then(a=>{ const t=a && a[0] && a[0].valor && a[0].valor.trava_seg; if(t!=null && isFinite(t)){ TRAVA=Math.max(0,+t); if(!TRAVA) document.body.classList.remove("trava"); } }).catch(()=>{}); }catch(e){}
+  const solta=(viu)=>{ const b=document.body; if(!b.classList.contains("trava")) return; b.classList.remove("trava"); b.classList.add("solta"); try{ if(!window.CK_TESTE) localStorage.setItem("ck_vsl_livre","1"); }catch(e){} if(viu) try{ window.ckMedir && ckMedir.ev("libera", TRAVA); }catch(e){} };
+  const med=(tipo,valor)=>{ try{ window.ckMedir && ckMedir.ev(tipo, valor); }catch(e){} };
+  /* carregamento: quanto tempo (ms) da abertura da página até a primeira imagem do vídeo andar; e quantas vezes travou pra carregar */
+  v.addEventListener("playing",()=>{ play.classList.add("fora"); if(!mediu){ mediu=true; const ms=Math.round(performance.now()-t0); med("carrega", Math.min(60000, ms)); } });
+  let travou=0; v.addEventListener("waiting",()=>{ if(mediu && travou<20){ travou++; med("travou", travou); } });
+  v.addEventListener("pause",()=>{ if(!v.ended) play.classList.remove("fora"); });
+  v.addEventListener("error",()=>{ med("erro_video", 1); solta(); });
+  /* se o navegador não deixar começar sozinho (modo economia do iPhone), mostra o botão de play */
+  const tenta=()=>{ const p=v.play(); if(p && p.catch) p.catch(()=>{ play.classList.remove("fora"); }); };
+  v.muted=true; tenta(); /* mudo: repete só o começo (a pergunta da Micaela) até a pessoa ligar o som */ v.addEventListener("timeupdate",()=>{ if(!comSom && v.currentTime>7.5){ try{ v.currentTime=0; }catch(e){} } }); setTimeout(()=>{ if(v.paused && !comSom) play.classList.remove("fora"); },2500);
+  /* botão do som aparece logo de cara (o vídeo começa mudo) e some quando a pessoa liga o som */
+  som.classList.remove("fora"); v.addEventListener("volumechange",()=>{ if(v.muted && comSom){ comSom=false; som.classList.remove("fora"); box.classList.remove("som"); } });
+  const ligaSom=()=>{ comSom=true; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(e){} tenta(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
+  som.addEventListener("click",e=>{ e.stopPropagation(); ligaSom(); });
+  box.addEventListener("click",()=>{ if(!comSom) return ligaSom(); if(v.paused) tenta(); else v.pause(); });
+  /* barrinha: anda mais rápido no começo e mais devagar no fim (não mostra o tempo real) + conta o tempo assistido para liberar a oferta */
+  const bar=$("#vsl-bar"), bi=bar.querySelector("i"), tt=$("#v-trava-t");
+  setInterval(()=>{ const t=v.currentTime||0, d=isFinite(v.duration)?v.duration:0; if(!v.paused) visto=Math.max(visto,t);
+    if(comSom && !v.paused && window.ckMedir && d) ckMedir.video(t, d);
+    if(d>0 && t>0){ bar.classList.add("on"); bi.style.width=(100*Math.pow(Math.min(1,t/d),.55)).toFixed(2)+"%"; }
+    if(document.body.classList.contains("trava")){ const lim=d>0?Math.min(TRAVA,Math.max(10,d-5)):TRAVA, falta=Math.max(0,Math.ceil(lim-visto));
+      if(!falta) solta(1); else tt.textContent="Libera em "+Math.floor(falta/60)+":"+String(falta%60).padStart(2,"0"); } },250);
+})();
 </script>
 <script src="/assets/medir.js?v=2" data-pagina="oferta" defer></script>
 <script id="ck-pre">/* pré-carrega o checkout: depois que a página carrega e a pessoa rola ou encosta num botão */
 (function(){let f=0;const pre=()=>{if(f)return;f=1;const l=document.createElement("link");l.rel="prefetch";const b=document.querySelector("a.checkout[href^='https://pay.kiwify']");l.href=b?b.href:"https://pay.kiwify.com.br/7O5Kris";l.as="document";document.head.appendChild(l);
- ["https://assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};
+ ["https://assets.kiwify.com.br","https://aws-assets.kiwify.com.br","https://www.gstatic.com"].forEach(h=>{const c=document.createElement("link");c.rel="preconnect";c.href=h;c.crossOrigin="";document.head.appendChild(c)});};
  const arma=()=>{addEventListener("scroll",pre,{once:true,passive:true});addEventListener("pointerdown",pre,{once:true});addEventListener("touchstart",pre,{once:true,passive:true});document.addEventListener("mouseover",e=>{if(e.target.closest&&e.target.closest(".compra,.checkout"))pre()});setTimeout(pre,6000)};
  if(document.readyState==="complete")arma();else addEventListener("load",arma);})();</script>
 </body>
