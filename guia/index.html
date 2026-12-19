@@ -140,6 +140,43 @@ footer p+p{margin-top:8px}
 .ck.on{display:block}.ck .bs{display:flex;gap:8px;margin-top:10px}
 .ck button{flex:1;min-height:40px;border-radius:999px;font:800 15px/1 var(--tit);cursor:pointer;border:1.5px solid var(--pet);background:#fff;color:var(--pet)}
 .ck button.ok{background:var(--pet);color:var(--creme)}
+
+/* v2: copy emocional */
+.hero .sub{font:800 21px/1.35 var(--tit);color:var(--pet)}.hero .sub b{color:var(--coral)}
+.hero .sub2{color:var(--mut);font-size:17.5px}
+.cena{background:var(--pet);color:var(--creme);padding:56px 0}
+.cena h2{color:var(--creme)}.cena h2 em{font-style:normal;color:var(--coral)}
+.roteiro{margin:24px 0 0;padding-left:16px;border-left:3px solid var(--coral);display:grid;gap:10px}
+.roteiro p{font:700 20px/1.4 var(--tit);color:var(--creme)}.roteiro p b{color:var(--coral)}
+.roteiro p.mini{font:400 17px/1.4 var(--txt);color:#BFD3CF}
+.cena .pergunta{margin-top:26px;font:900 clamp(26px,7vw,36px)/1.15 var(--tit);color:var(--creme)}
+.cena .nota{margin-top:12px;color:#CFE1DD;font-size:16.5px}
+.quebra{text-align:center}.quebra h2{font-size:clamp(24px,6.4vw,34px)}
+.quebra .l{margin-top:14px;color:var(--mut)}
+.tags{list-style:none;padding:0;margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px}
+.tags li{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--coral);font:800 16.5px/1.2 var(--tit);color:var(--pet)}
+.quebra .frase{margin:26px auto 0;font:700 21px/1.35 var(--tit);color:var(--mut)}.quebra .frase b{display:block;margin-top:4px;font-size:clamp(24px,6.6vw,32px);font-weight:900;color:var(--pet)}
+.quebra .c{display:grid;justify-items:center;margin-top:24px}
+.festas{background:#fff;padding:56px 0}
+.festas .destaque{margin-top:16px;font:900 24px/1.25 var(--tit);color:var(--coral)}
+.produto .l{margin-top:12px;color:var(--mut)}.produto .l b{color:var(--pet)}
+.sub3{margin:28px 0 12px;font-size:21px}
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lista li{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font:700 17px/1.3 var(--tit);color:var(--pet)}
+.lista li::before{content:"✓";color:var(--coral);font-weight:900}
+.bonus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bonus div{padding:14px 12px;border-radius:16px;background:var(--pet);color:var(--creme);font:800 15.5px/1.3 var(--tit)}
+.bonus b{display:block;font-size:24px;margin-bottom:6px}
+@media (min-width:760px){.lista{grid-template-columns:1fr 1fr}.bonus{grid-template-columns:repeat(3,1fr)}}
+.box h2{font-size:clamp(22px,6vw,28px);line-height:1.2}
+.lanc{margin-top:18px;display:inline-block;padding:6px 12px;border-radius:999px;background:var(--coral);color:var(--pet);font:900 13px/1 var(--tit);letter-spacing:.06em;text-transform:uppercase}
+.selos{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.selos li{font-size:14px;color:#CFE1DD}
+.box .btn{font-size:18px}
+.fim{padding:20px 0 64px;text-align:center}.fim .w{display:grid;justify-items:center;gap:8px}
+.fim .a{font:700 19px/1.35 var(--tit);color:var(--mut)}
+.fim .b{font:900 clamp(24px,6.6vw,32px)/1.2 var(--tit);color:var(--pet)}
+.fim .c{font:700 18px/1.4 var(--tit);color:var(--coral);margin-bottom:16px;max-width:520px}
 </style>
 </head>
 <body>
@@ -149,103 +186,96 @@ footer p+p{margin-top:8px}
 <main>
 <section class="hero"><div class="w g">
   <div class="txt">
-    <span class="eb">Primeiros socorros para bebês</span>
+    <span class="eb">Primeiros socorros · 0 a 24 meses</span>
     <h1>Quanto vale a vida do seu filho?</h1>
-    <p class="sub">Primeiros socorros que toda mãe precisa saber. Aprenda <b>o que fazer em caso de engasgo, queda, queimadura ou afogamento</b> e quando chamar ajuda.</p>
-    <span class="pill"><i></i>Guia digital de 0 a 24 meses · R$ 47 à vista</span>
-    <div class="cta"><a class="btn compra" href="#oferta" data-cta="hero">Quero o guia por R$ 47</a><p class="sob">Pagamento único · <b>acesso na hora</b> · 7 dias de garantia</p></div>
+    <p class="sub">Se a vida dele dependesse dos <b>seus primeiros segundos de reação</b>, você saberia o que fazer?</p>
+    <p class="sub2">Uma emergência não avisa quando vai acontecer. E nem sempre haverá alguém por perto para ajudar.</p>
+    <span class="pill"><i></i>Guia digital do nascimento aos 2 anos · R$ 47</span>
+    <div class="cta"><a class="btn compra" href="#oferta" data-cta="hero">Quero estar preparada · R$ 47</a><p class="sob">Pagamento único · acesso pelo celular · <b>7 dias de garantia</b></p></div>
   </div>
-  <div class="foto"><img src="/guia/img/mae-bebe.webp?v=2" alt="Mãe abraçando o bebê sorrindo" width="560" height="1074" fetchpriority="high"></div>
+  <div class="foto"><img src="/guia/img/mae-bebe.webp?v=2" alt="Mãe abraçando o bebê" width="560" height="1074" fetchpriority="high"></div>
 </div></section>
 
-<section class="dor"><div class="w">
-  <span class="eb">Seja sincera com você</span>
-  <h2>Você saberia o que fazer <em>agora</em>?</h2>
-  <p class="intro">Quando acontece, não dá tempo de pesquisar no celular. São segundos.</p>
-  <ul class="qs">
-    <li><span>1</span>Ele está tossindo forte. Você bate nas costas ou deixa tossir?</li>
-    <li><span>2</span>E se o engasgo não fizer barulho nenhum? Você reconhece o sinal?</li>
-    <li><span>3</span>Você sabe por que a manobra muda quando ele faz 1 ano?</li>
-    <li><span>4</span>Caiu e bateu a cabeça. Quais sinais pedem ajuda na hora?</li>
-    <li><span>5</span>Encostou em algo quente. O que fazer primeiro, e o que nunca fazer?</li>
-    <li><span>6</span>Na festa de família, quem está olhando ele de verdade?</li>
+<section class="cena"><div class="w">
+  <span class="eb">Imagine agora</span>
+  <h2>E se acontecer justamente quando você estiver <em>sozinha</em>?</h2>
+  <div class="roteiro">
+    <p>Seu filho engasga durante uma refeição.</p>
+    <p>Você olha para ele. Ele tenta respirar, <b>mas nenhum som sai.</b></p>
+    <p class="mini">A avó não está por perto.</p>
+    <p class="mini">Seu marido está trabalhando.</p>
+    <p class="mini">Não há ninguém para chamar naquele instante.</p>
+  </div>
+  <p class="pergunta">Você saberia exatamente o que fazer?</p>
+  <p class="nota">Em uma emergência, cada segundo pode fazer diferença. Aprender antes é estar preparada para agir enquanto o socorro não chega.</p>
+</div></section>
+
+<section class="sec quebra"><div class="w">
+  <h2>Você aprendeu a trocar fralda, dar banho, preparar a papinha e cuidar do sono.</h2>
+  <p class="l">Mas alguém já ensinou você a agir quando ele…</p>
+  <ul class="tags">
+    <li>não consegue respirar?</li><li>sofre uma queda?</li><li>se queima?</li><li>tem uma convulsão?</li><li>se afoga?</li>
   </ul>
-  <p class="fecho">Se você travou em uma dessas perguntas, <b>o Colo Guia foi feito para você.</b></p>
+  <p class="frase">Amar seu filho é natural.<br><b>Saber agir em uma emergência se aprende.</b></p>
+  <div class="c"><a class="btn compra" href="#oferta" data-cta="quebra">Quero aprender agora</a></div>
 </div></section>
 
-<section class="sec idade"><div class="w g">
-  <div>
-    <span class="eb">Separado por idade</span>
-    <h2>O que muda quando seu filho completa 1 ano?</h2>
-    <p class="l">No engasgo grave, a manobra muda. O Colo Guia separa as orientações por idade e mostra os sinais que pedem ação imediata. Você abre o guia, encontra a idade do seu filho e sabe o que fazer.</p>
-  </div>
-  <div class="sum" aria-label="Amostra do sumário">
-    <div class="cab"><span>Amostra do sumário</span><span>Colo Guia</span></div>
-    <ol>
-      <li>Engasgo: tosse forte ou engasgo grave?<small>0 a 12 meses<br>1 a 2 anos</small></li>
-      <li>Quedas e batidas<small>sinais de alerta</small></li>
-      <li>Queimaduras<small>o que fazer primeiro</small></li>
-      <li>Afogamento<small>prevenção e ação</small></li>
-      <li>Quando chamar ajuda<small>192 · 193</small></li>
-      <li>Ficha para quem cuida<small>preenchível</small></li>
-    </ol>
-  </div>
-</div></section>
-
-<section class="sec recebe"><div class="w">
-  <span class="eb">O que você recebe</span>
-  <h2>Para ler hoje e combinar com quem cuida amanhã.</h2>
-  <div class="itens">
-    <div class="it"><b class="n">⚡</b><div><h3>Atalhos por emergência</h3><p>Engasgo, queda, queimadura e afogamento: vá direto ao que importa.</p></div></div>
-    <div class="it"><b class="n">👶</b><div><h3>Cuidados por idade</h3><p>Dos primeiros dias aos 2 anos, com o que muda em cada fase.</p></div></div>
-    <div class="it"><b class="n">3</b><div><h3>Simulações comentadas</h3><p>Situações do dia a dia explicadas passo a passo.</p></div></div>
-    <div class="it"><b class="n">4</b><div><h3>Fichas preenchíveis</h3><p>Inclui a ficha para avós, babá ou escola terem tudo à mão.</p></div></div>
-    <div class="it"><b class="n">2</b><div><h3>Listas de verificação</h3><p>Para preparar a casa e os contatos da família.</p></div></div>
-    <div class="it"><b class="n">🎄</b><div><h3>Página das festas</h3><p>Como combinar quem fica com a criança antes de sair de casa.</p></div></div>
-  </div>
-</div></section>
-
-<section class="sec festas"><div class="w g">
+<section class="festas"><div class="w g">
   <div class="foto"><img src="/guia/img/festas.webp?v=2" alt="Mãe com o bebê no colo em festa de fim de ano" width="540" height="842" loading="lazy"></div>
   <div>
-    <span class="eb">Fim de ano</span>
-    <h2>Na casa cheia, todo mundo acha que alguém está olhando.</h2>
-    <p class="l">Antes da próxima festa, combine quem fica com a criança e saiba como agir em uma emergência. O Colo Guia tem uma página só para isso.</p>
-    <div style="margin-top:20px"><a class="btn compra" href="#oferta" data-cta="festas">Quero o guia por R$ 47</a></div>
+    <span class="eb">Mãe, é fim de ano</span>
+    <h2>Casa cheia. Todo mundo acha que alguém está olhando.</h2>
+    <p class="l">Piscina, festas, viagens, comidas diferentes, crianças brincando e a rotina toda fora do lugar.</p>
+    <p class="destaque">Mas quem está olhando de verdade?</p>
+    <p class="l">Um segundo de distração pode ter consequências graves. Prepare-se antes da próxima reunião em família.</p>
   </div>
 </div></section>
 
-<section class="agora"><div class="w">
-  <h2>Emergência não manda aviso.</h2>
-  <p>O melhor momento para aprender é antes de precisar. Garanta o seu agora e leia ainda hoje.</p>
+<section class="sec produto"><div class="w">
+  <span class="eb">Conheça o Colo Guia</span>
+  <h2>O guia para reconhecer o perigo, prevenir acidentes e saber agir.</h2>
+  <p class="l"><b>43 páginas</b> organizadas por idade e por situação, com linguagem simples, orientações práticas e acesso pelo celular. No engasgo grave, por exemplo, a manobra muda depois de 1 ano, e o guia mostra a diferença.</p>
+  <h3 class="sub3">O que você vai aprender</h3>
+  <ul class="lista">
+    <li>Engasgo em bebês e crianças</li><li>Primeiros socorros em afogamentos</li><li>Reanimação cardiopulmonar</li><li>Quedas e pancadas na cabeça</li><li>Queimaduras e choques elétricos</li><li>Convulsões e febre</li><li>Intoxicações e ingestão de objetos</li><li>Reações alérgicas graves</li><li>Cortes e sangramentos</li><li>Prevenção de acidentes em casa</li><li>Alimentação e sono seguro</li><li>Cuidados do nascimento aos 24 meses</li>
+  </ul>
+  <h3 class="sub3">Você também recebe</h3>
+  <div class="bonus">
+    <div><b>🪪</b>Cartão de emergência personalizado</div>
+    <div><b>🏠</b>Checklist de segurança da casa</div>
+    <div><b>👵</b>Ficha para avós e cuidadores</div>
+    <div><b>🎯</b>Simulações de emergência</div>
+    <div><b>📅</b>Plano de preparação de 7 dias</div>
+    <div><b>⚡</b>Sumário para consulta rápida</div>
+  </div>
 </div></section>
 
 <section class="oferta" id="oferta"><div class="w">
   <div class="box">
     <img class="lg" src="/guia/img/logo-clara.svg" alt="Colo Guia" width="124" height="64">
-    <h2>Primeiros socorros de 0 a 24 meses</h2>
-    <ul>
-      <li>Engasgo, queda, queimadura e afogamento</li>
-      <li>Orientações separadas por idade</li>
-      <li>3 simulações comentadas</li>
-      <li>4 fichas preenchíveis e 2 listas de verificação</li>
-      <li>Página das festas para combinar com a família</li>
-      <li>PDF para ler no celular ou imprimir</li>
-    </ul>
+    <h2>Quanto vale a tranquilidade de saber o que fazer quando seu filho precisar de você?</h2>
+    <p class="uma" style="margin-top:12px">Você não precisa passar por um susto para começar a aprender. Prepare-se hoje.</p>
+    <p class="lanc">Oferta de lançamento</p>
     <div class="preco"><small>R$</small>47</div>
-    <p class="uma">uma única vez · sem mensalidade · Pix ou cartão</p>
-    <a class="btn compra" href="#oferta" data-cta="oferta">Quero o guia por R$ 47</a>
-    <p class="sob">Acesso pelo e-mail logo após o pagamento · <b>7 dias de garantia</b></p>
+    <p class="uma">pagamento único · sem mensalidade · Pix ou cartão</p>
+    <a class="btn compra" href="#oferta" data-cta="oferta">Quero aprender primeiros socorros agora</a>
+    <ul class="selos"><li>🔒 Compra segura</li><li>📱 Acesso pelo celular</li><li>⚡ Acesso após a aprovação</li><li>🛡️ Garantia de 7 dias</li></ul>
   </div>
 </div></section>
 
 <section class="faq"><div class="w">
   <h2>Dúvidas</h2>
-  <details><summary>Para quem é?</summary><p>Para gestantes, mães, pais e pessoas que cuidam de crianças até 2 anos. Você pode começar ainda na gravidez, preparando a casa e os contatos da família.</p></details>
-  <details><summary>Como recebo? É mensal?</summary><p>Você paga R$ 47 uma única vez. Após a aprovação do pagamento, abra o e-mail de acesso da Kiwify e baixe o PDF. Para preencher os campos, use um leitor de PDF compatível ou imprima as fichas.</p></details>
-  <details><summary>Serve como curso prático?</summary><p>É um guia educativo. Ele não substitui consulta, treinamento prático ou atendimento de urgência. Em emergência, ligue 192 (SAMU) ou 193 (Bombeiros).</p></details>
-  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify ou pelo nosso e-mail de suporte, sem perguntas.</p></details>
-  <div class="fim"><a class="btn compra" href="#oferta" data-cta="faq">Quero o guia por R$ 47</a></div>
+  <details><summary>Para quem é?</summary><p>Para gestantes, mães, pais e quem cuida de crianças até 2 anos. Dá para começar ainda na gravidez, preparando a casa e os contatos da família.</p></details>
+  <details><summary>Como recebo? É mensal?</summary><p>Você paga R$ 47 uma única vez. Depois da aprovação do pagamento, abra o e-mail de acesso da Kiwify e baixe o PDF. As fichas podem ser preenchidas no celular ou impressas.</p></details>
+  <details><summary>Substitui um curso prático?</summary><p>Não. É um guia educativo: não substitui consulta, treinamento prático ou atendimento de urgência. Em emergência, ligue 192 (SAMU) ou 193 (Bombeiros).</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify ou pelo e-mail de suporte.</p></details>
+</div></section>
+
+<section class="fim"><div class="w">
+  <p class="a">Que você nunca precise usar esse conhecimento.</p>
+  <p class="b">Mas, se um dia precisar, que você saiba como agir.</p>
+  <p class="c">Porque, naquele momento, seu filho pode precisar justamente de você.</p>
+  <a class="btn compra" href="#oferta" data-cta="final">Quero estar preparada por R$ 47</a>
 </div></section>
 </main>
 
@@ -257,7 +287,7 @@ footer p+p{margin-top:8px}
   <p>© 2026 Colo Guia · ROITY BUSINESS SOLUTIONS LTDA · CNPJ 53.472.596/0001-99</p>
 </div></footer>
 
-<div class="barra" id="barra"><div class="p">Colo Guia<small>R$ 47 · uma única vez</small></div><a class="btn compra" href="#oferta" data-cta="barra">Quero o guia</a></div>
+<div class="barra" id="barra"><div class="p">Colo Guia<small>R$ 47 · uma única vez</small></div><a class="btn compra" href="#oferta" data-cta="barra">Quero estar preparada</a></div>
 
 <div class="ck" id="ck" role="dialog" aria-label="Cookies">Usamos cookies de marketing só com o seu aceite, para medir anúncios. Você compra normalmente se recusar.<div class="bs"><button type="button" id="ck-nao">Recusar</button><button type="button" class="ok" id="ck-sim">Aceitar</button></div></div>
 
