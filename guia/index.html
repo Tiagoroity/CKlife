@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <meta charset="utf-8">
 <script id="ck-teste">/* modo teste: abra qualquer página com ?teste=1 (desliga com ?teste=0). Nesse aparelho o Pixel e a medição não disparam. */
 (function(){try{var t=new URLSearchParams(location.search).get("teste");if(t==="1")localStorage.setItem("ck_teste","1");if(t==="0")localStorage.removeItem("ck_teste");window.CK_TESTE=localStorage.getItem("ck_teste")==="1";}catch(e){}
@@ -437,33 +438,33 @@ h3{font-family:var(--txt);font-weight:700;letter-spacing:-.01em}
   <img src="/guia/img/logo-clara.svg" alt="Colo Guia" width="85" height="44">
   <p>Guia educativo. Não substitui consulta médica, treinamento prático ou atendimento de urgência. Em emergência, ligue 192 ou 193.</p>
   <p>Suporte e arrependimento em até 7 dias: <a href="mailto:suporte@cklife.com.br?subject=Colo%20Guia">suporte@cklife.com.br</a></p>
-  <p>Não coletamos dados de saúde nem informações da criança. Cookies de marketing só com o seu aceite · <a href="#" id="ck-rever">rever cookies</a></p>
+  <p>Não coletamos dados de saúde nem informações da criança. Usamos cookies para medir anúncios · <a href="#" id="ck-rever">recusar ou rever cookies</a></p>
   <p>© 2026 Colo Guia · ROITY BUSINESS SOLUTIONS LTDA · CNPJ 53.472.596/0001-99</p>
 </div></footer>
 
 <div class="barra" id="barra"><div class="p">Colo Guia<small>R$ 47 · uma única vez</small></div><a class="btn compra" href="#oferta" data-cta="barra">Quero meu guia · R$ 47</a></div>
 
-<div class="ck" id="ck" role="dialog" aria-label="Cookies">Usamos cookies de marketing só com o seu aceite, para medir anúncios. Você compra normalmente se recusar.<div class="bs"><button type="button" id="ck-nao">Recusar</button><button type="button" class="ok" id="ck-sim">Aceitar</button></div></div>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies">Usamos cookies para medir nossos anúncios. Você pode recusar, e compra normalmente do mesmo jeito.<div class="bs"><button type="button" id="ck-nao">Recusar</button><button type="button" class="ok" id="ck-sim">Ok</button></div></div>
 
 <script>
 (function(){
   const C=window.COLO||{}, $=s=>document.querySelector(s);
   /* parâmetros de anúncio que seguem até o checkout */
   const P=new URLSearchParams(location.search), keep=new URLSearchParams();
-  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(k=>{ if(P.get(k)) keep.set(k,P.get(k)); });
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","src","sck","fbclid"].forEach(k=>{ if(P.get(k)) keep.set(k,P.get(k)); });
   const link=()=>{ if(!C.CHECKOUT_URL) return ""; const u=new URL(C.CHECKOUT_URL); keep.forEach((v,k)=>u.searchParams.set(k,v)); return u.toString(); };
 
-  /* Pixel do Colo Guia: só depois do aceite */
+  /* Pixel do Colo Guia: liga na entrada (aviso + opção de recusar); quem recusou não é medido; modo teste não conta */
   let px=false;
   function pixel(){ if(px||!C.PIXEL_ID||window.CK_TESTE) return; px=true;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init',C.PIXEL_ID); fbq('track','PageView'); fbq('track','ViewContent',{content_name:'Colo Guia',value:47,currency:'BRL'}); }
+    fbq('set','autoConfig',false,C.PIXEL_ID); fbq('init',C.PIXEL_ID); fbq('track','PageView'); fbq('track','ViewContent',{content_name:'Colo Guia',content_type:'product',content_ids:['colo-guia'],value:47,currency:'BRL'}); }
   const ev=(n,d)=>{ try{ if(px&&window.fbq) fbq('track',n,d||{}); }catch(e){} };
   let cons=null; try{ cons=localStorage.getItem("colo_cookies"); }catch(e){}
   const ck=$("#ck");
-  if(cons==="sim") pixel(); else if(cons!=="nao") setTimeout(()=>ck.classList.add("on"),900);
+  if(cons!=="nao") pixel(); if(!cons) setTimeout(()=>ck.classList.add("on"),1500);
   $("#ck-sim").onclick=()=>{ try{localStorage.setItem("colo_cookies","sim")}catch(e){} ck.classList.remove("on"); pixel(); };
-  $("#ck-nao").onclick=()=>{ try{localStorage.setItem("colo_cookies","nao")}catch(e){} ck.classList.remove("on"); };
+  $("#ck-nao").onclick=()=>{ try{localStorage.setItem("colo_cookies","nao")}catch(e){} try{ if(window.fbq) fbq("consent","revoke"); ["_fbp","_fbc"].forEach(n=>{ document.cookie=n+"=; Max-Age=0; path=/"; document.cookie=n+"=; Max-Age=0; path=/; domain=.cklife.com.br"; }); }catch(e){} px=false; ck.classList.remove("on"); };
   $("#ck-rever").onclick=e=>{ e.preventDefault(); try{localStorage.removeItem("colo_cookies")}catch(x){} ck.classList.add("on"); };
 
   /* botões de compra: abrem o checkout na mesma aba, com aviso imediato */
@@ -471,7 +472,7 @@ h3{font-family:var(--txt);font-weight:700;letter-spacing:-.01em}
     if(C.CHECKOUT_URL){ a.href=link(); a.classList.add("checkout"); }
     a.addEventListener("click",e=>{ if(!C.CHECKOUT_URL) return;
       e.preventDefault(); const txt=a.innerHTML; a.dataset.txt=txt; a.innerHTML='<span class="roda"></span> Abrindo pagamento seguro…';
-      ev("InitiateCheckout",{value:47,currency:'BRL',content_name:'Colo Guia'}); setTimeout(()=>location.href=a.href,120); });
+      try{ if(px&&window.fbq&&Date.now()-(window._cq||0)>15000){ window._cq=Date.now(); fbq('trackCustom','CliqueComprar',{origem:a.dataset.cta||'botao',value:47,currency:'BRL'}); } }catch(x){} setTimeout(()=>location.href=a.href,120); });
   });
   addEventListener("pageshow",()=>document.querySelectorAll("a.compra").forEach(a=>{ if(a.dataset.txt) a.innerHTML=a.dataset.txt; }));
   if(C.CHECKOUT_URL){ const l=document.createElement("link"); l.rel="preconnect"; l.href="https://pay.kiwify.com.br"; document.head.appendChild(l); }
@@ -500,5 +501,6 @@ h3{font-family:var(--txt);font-weight:700;letter-spacing:-.01em}
   })();
 })();
 </script>
+<script src="/assets/medir.js?v=2" data-pagina="guia" defer></script>
 </body>
 </html>
