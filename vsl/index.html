@@ -603,11 +603,11 @@ $$(".cta").forEach(a => a.addEventListener("click", e => {
 }));
 addEventListener("pageshow", () => $$(".cta.indo").forEach(a => { a.classList.remove("indo"); if(a.dataset.txt) a.textContent = a.dataset.txt; }));
 /* checkout: leva os parâmetros do anúncio (utm) para a Kiwify */
-const linkCheckout = () => { if(!CHECKOUT_URL) return ""; const u = new URL(CHECKOUT_URL); if(utm) new URLSearchParams(utm).forEach((v, k) => { if(/^(utm_|src$|sck$)/.test(k)) u.searchParams.set(k, v); }); return u.toString(); };
+const linkCheckout = () => { if(!CHECKOUT_URL) return ""; const u = new URL(CHECKOUT_URL); if(utm) new URLSearchParams(utm).forEach((v, k) => { if(/^(utm_|src$|sck$|fbclid$)/.test(k)) u.searchParams.set(k, v); }); return u.toString(); };
 if(CHECKOUT_URL) $$(".checkout,.compra").forEach(a => { a.href = linkCheckout(); a.target = "_self"; a.classList.add("checkout"); a.dataset.plano = a.dataset.plano || "pro_anual_47"; a.dataset.valor = a.dataset.valor || "47.99"; });
 else $$(".checkout").forEach(a => a.removeAttribute("target"));
 let icUlt = 0; /* evita InitiateCheckout repetido por toque duplo */
-$$(".checkout").forEach(a => a.addEventListener("click", () => (Date.now() - icUlt > 15000) && (icUlt = Date.now()) && ev("InitiateCheckout", { content_name: a.dataset.plano, value: +a.dataset.valor, currency: "BRL" })));
+$$(".checkout").forEach(a => a.addEventListener("click", () => (Date.now() - icUlt > 15000) && (icUlt = Date.now()) && (window.fbq && fbq("trackCustom", "CliqueComprar", { plano: a.dataset.plano, origem: a.dataset.cta || "botao", value: +a.dataset.valor, currency: "BRL" }))));
 /* clique no checkout: resposta na hora (texto + rodinha) e abre na MESMA aba (mais rapido no celular e no navegador do Instagram) */
 $$(".checkout").forEach(a => a.addEventListener("click", e => {
   if(!CHECKOUT_URL || !/^https:\/\/pay\.kiwify/.test(a.href) || e.metaKey || e.ctrlKey) return;
@@ -699,7 +699,7 @@ addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   v.muted=true; tenta(); /* mudo: repete só o começo (a pergunta da Micaela) até a pessoa ligar o som */ v.addEventListener("timeupdate",()=>{ if(!comSom && v.currentTime>7.5){ try{ v.currentTime=0; }catch(e){} } }); setTimeout(()=>{ if(v.paused && !comSom) play.classList.remove("fora"); },2500);
   /* botão do som aparece logo de cara (o vídeo começa mudo) e some quando a pessoa liga o som */
   som.classList.remove("fora"); v.addEventListener("volumechange",()=>{ if(v.muted && comSom){ comSom=false; som.classList.remove("fora"); box.classList.remove("som"); } });
-  const ligaSom=()=>{ comSom=true; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(e){} tenta(); som.classList.add("fora"); box.classList.add("som"); ev("ViewContent",{content_name:"VSL play"}); };
+  const ligaSom=()=>{ comSom=true; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(e){} tenta(); som.classList.add("fora"); box.classList.add("som"); (window.fbq && fbq("trackCustom","VSLSom")); };
   som.addEventListener("click",e=>{ e.stopPropagation(); ligaSom(); });
   box.addEventListener("click",()=>{ if(!comSom) return ligaSom(); if(v.paused) tenta(); else v.pause(); });
   /* barrinha: anda mais rápido no começo e mais devagar no fim (não mostra o tempo real) + conta o tempo assistido para liberar a oferta */
